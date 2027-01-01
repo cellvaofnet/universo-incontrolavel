@@ -1,0 +1,46 @@
+name: Publicar pacote
+on:
+  release:
+    types: [published]
+jobs:
+  publicar:
+    if: github.event.release.tag_name == 'pacote-v16-20270101'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Baixar e extrair pacote
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download "${{ github.event.release.tag_name }}" --pattern '*.zip' --dir /tmp/pacote
+          ls -la /tmp/pacote
+          mkdir -p /tmp/extraido
+          unzip -o /tmp/pacote/*.zip -d /tmp/extraido
+          find /tmp/extraido -maxdepth 2 | head -50
+      - name: Substituir conteudo do repositorio
+        run: |
+          SRC=/tmp/extraido
+          if [ ! -f "$SRC/package.json" ]; then
+            FOUND=$(find /tmp/extraido -maxdepth 3 -name package.json | head -1)
+            echo "package.json encontrado em: $FOUND"
+            SRC=$(dirname "$FOUND")
+          fi
+          echo "Origem: $SRC"
+          ls -la "$SRC"
+          find . -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
+          cp -a "$SRC"/. .
+          ls -la
+          test -f package.json
+          test -f public/index.html
+      - name: Commit e push
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short | head -100
+          git commit -m 'Icone 3D novo (v16)'
+          git push origin main
