@@ -1,0 +1,50 @@
+name: Publicar pacote v12
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  publicar:
+    if: github.event.release.tag_name == 'pacote-20270101k'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Baixar e descompactar o pacote
+        run: |
+          mkdir -p /tmp/pacote /tmp/novo
+          gh release download pacote-20270101k --repo "$GITHUB_REPOSITORY" --pattern 'universo-incontrolavel-web.zip' --dir /tmp/pacote
+          unzip -q /tmp/pacote/universo-incontrolavel-web.zip -d /tmp/novo || true
+          find /tmp/novo -maxdepth 2 -print | head -100
+          if [ ! -f /tmp/novo/package.json ]; then
+            RAIZ=$(dirname "$(find /tmp/novo -maxdepth 3 -name package.json -print | head -1)")
+            echo "Raiz encontrada: $RAIZ"
+            mkdir -p /tmp/raiz
+            cp -a "$RAIZ"/. /tmp/raiz/
+            rm -rf /tmp/novo
+            mv /tmp/raiz /tmp/novo
+          fi
+          test -f /tmp/novo/package.json
+          test -f /tmp/novo/public/index.html
+          ls -la /tmp/novo
+      - name: Substituir o conteudo do repositorio
+        run: |
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a /tmp/novo/. .
+          rm -rf .github
+          ls -la
+      - name: Commit e push
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Pontinho do sininho apaga ao abrir (v12)'
+          git push origin main
+      - name: Apagar a release temporaria
+        run: |
+          gh release delete pacote-20270101k --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes || true
