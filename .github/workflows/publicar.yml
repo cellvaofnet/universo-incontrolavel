@@ -1,0 +1,42 @@
+name: Publicar pacote
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  publicar:
+    if: github.event.release.tag_name == 'pacote-20270101f'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Baixar e extrair o pacote
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          gh release download pacote-20270101f --pattern '*.zip' --dir /tmp/pacote
+          ls -la /tmp/pacote
+          mkdir -p /tmp/extraido
+          unzip -q /tmp/pacote/*.zip -d /tmp/extraido
+          echo "--- conteudo extraido ---"
+          find /tmp/extraido -maxdepth 2 | head -50
+          RAIZ=$(find /tmp/extraido -maxdepth 3 -name 'render.yaml' -printf '%h\n' | head -1)
+          if [ -z "$RAIZ" ]; then RAIZ=$(find /tmp/extraido -maxdepth 3 -name 'package.json' -printf '%h\n' | head -1); fi
+          if [ -z "$RAIZ" ]; then echo 'render.yaml/package.json nao encontrado'; exit 1; fi
+          echo "Raiz do projeto: $RAIZ"
+          ls -la "$RAIZ"
+          test -f "$RAIZ/render.yaml"
+          test -f "$RAIZ/public/index.html"
+          grep -qi 'v8' "$RAIZ/public/atualizacao.js"
+          find . -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
+          cp -a "$RAIZ"/. .
+          rm -rf .github
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short | head -50
+          git commit -m 'Voo de nave em Marte e botoes das fases inteiros (v8)'
+          git push origin main
