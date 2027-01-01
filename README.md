@@ -19,3 +19,8 @@ dele no Render, sem faixa do Muse, sem cadastro.
 - Dentro do aplicativo/jogo NÃO aparece botão Baixar (ordem de Oliver):
   a pessoa recebe o link /baixar, baixa, instala e começa a jogar direto.
   Primeira tela só Estudos/Jogar e o resto aprovado.
+- 01/01/2027: Compartilhar só Oliver ao lado do sininho, compartilhando
+  somente /baixar (ponte nativa AndroidShare no APK). APK convidado v1.2
+  (versionCode 3) em /baixar; APK do Oliver v1.3-oliver (versionCode 4,
+  abre ?oliver=1) entregue direto a ele, nunca no /baixar público.
+  Próxima atualização: versionCode acima de 4 nos dois.
