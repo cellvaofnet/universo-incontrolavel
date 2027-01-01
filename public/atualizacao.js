@@ -1,4 +1,9 @@
-/* Universo Incontrolável — atualização pelo sininho (Oliver, 01/01/2027) v7.
+/* Universo Incontrolável — atualização pelo sininho (Oliver, 01/01/2027) v8.
+   Correção v8 (fotos do Oliver 19h48): Marte ganhou o cartão
+   "Voo de nave" igual aos outros planetas (decolagem, anéis,
+   pouso entre os cânions e volta para as fases de Marte) e as
+   telas de fases de todos os corpos não cortam mais cartão
+   nenhum embaixo — grade ocupando a altura toda do mapa.
    O conteúdo do jogo já vem do servidor: ao abrir, já está atualizado.
    Este script cuida do APLICATIVO e da marca do Oliver neste aparelho.
    Correção v7 (foto do Oliver 19h17, sem Compartilhar/Teste): ele instalou
