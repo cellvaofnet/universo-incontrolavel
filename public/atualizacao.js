@@ -1,4 +1,7 @@
-/* Universo Incontrolável — atualização pelo sininho (Oliver, 01/01/2027) v10.
+/* Universo Incontrolável — atualização pelo sininho (Oliver, 01/01/2027) v11.
+   Novidade v11 (pedido de Oliver 20h01): exercícios todos com
+   5 opções (A-E); Físico (médio) e Astronauta (difícil) com
+   perguntas reescritas mais exigentes, ligadas ao estudo.
    Novidade v10 (pedido de Oliver 19h59): logo no início do Manual,
    antes dos planetas, a explicação de que tem que estudar para
    abrir (nível, estudo, 5 perguntas sem ajuda, cadeadinho em
@@ -275,16 +278,16 @@
       else dialogo.appendChild(caixa);
     }
     preencher(caixa);
-    if (!dialogo.querySelector('#notaManualV10')) {
+    if (!dialogo.querySelector('#notaExerciciosV11')) {
       var nota = document.createElement('div');
-      nota.id = 'notaManualV10';
+      nota.id = 'notaExerciciosV11';
       nota.style.cssText = 'margin:0 0 14px;padding:14px;border-radius:18px;' +
         'background:rgba(56,189,248,.16);border:2px solid rgba(56,189,248,.5);' +
         'font-weight:700;line-height:1.45';
-      nota.innerHTML = '<div style="font-size:17px;font-weight:900">📖 Manual com estudar, níveis e prêmios</div>' +
-        '<div style="margin-top:4px">Logo no início do Manual, antes dos planetas: ' +
-        'tem que estudar para abrir cada planeta, os níveis Ajudante, Físico e Astronauta ' +
-        'e os prêmios no fim de Plutão. Depois vêm os planetas, um por um.</div>';
+      nota.innerHTML = '<div style="font-size:17px;font-weight:900">📝 Exercícios com 5 opções</div>' +
+        '<div style="margin-top:4px">Agora toda pergunta tem 5 opções (A, B, C, D e E). ' +
+        'Ajudante continua fácil; Físico (médio) e Astronauta (difícil) ficaram ' +
+        'mais exigentes, para pensar de verdade com o estudo.</div>';
       caixa.parentNode.insertBefore(nota, caixa.nextSibling);
     }
     arrumarPainel(dialogo);

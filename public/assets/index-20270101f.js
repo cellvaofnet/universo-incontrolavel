@@ -6,7 +6,7 @@ var NR=Object.defineProperty;var WR=(d,e,a)=>{for(var t in e)NR(d,t,{get:e[t],se
 `+n[t].replace(" at new "," at ");return d.displayName&&T.includes("<anonymous>")&&(T=T.replace("<anonymous>",d.displayName)),T}while(1<=t&&0<=r);break}}}finally{Ys=!1,Error.prepareStackTrace=a}return(a=d?d.displayName||d.name:"")?Sa(a):""}function Em(d,e){switch(d.tag){case 26:case 27:case 5:return Sa(d.type);case 16:return Sa("Lazy");case 13:return d.child!==e&&e!==null?Sa("Suspense Fallback"):Sa("Suspense");case 19:return Sa("SuspenseList");case 0:case 15:return zs(d.type,!1);case 11:return zs(d.type.render,!1);case 1:return zs(d.type,!0);case 31:return Sa("Activity");default:return""}}function fD(d){try{var e="",a=null;do e+=Em(d,a),a=d,d=d.return;while(d);return e}catch(t){return`
 Error generating stack: `+t.message+`
 `+t.stack}}var $n=Object.prototype.hasOwnProperty,Tc=Ya,Ss=ui,Bm=hi,Vm=Ti,Md=le,Am=bi,Yf=li,zf=fi,Ni=ya,xm=Di,Sf=ci,Lm=void 0,vm=void 0,To=null,_d=null;function sa(d){if(typeof Lm==="function"&&vm(d),_d&&typeof _d.setStrictMode==="function")try{_d.setStrictMode(To,d)}catch(e){}}var Kd=Math.clz32?Math.clz32:Im,{log:jm,LN2:Xm}=Math;function Im(d){return d>>>=0,d===0?32:31-(jm(d)/Xm|0)|0}var Ri=256,mi=262144,pi=4194304;function Za(d){var e=d&42;if(e!==0)return e;switch(d&-d){case 1:return 1;case 2:return 2;case 4:return 4;case 8:return 8;case 16:return 16;case 32:return 32;case 64:return 64;case 128:return 128;case 256:case 512:case 1024:case 2048:case 4096:case 8192:case 16384:case 32768:case 65536:case 131072:return d&261888;case 262144:case 524288:case 1048576:case 2097152:return d&3932160;case 4194304:case 8388608:case 16777216:case 33554432:return d&62914560;case 67108864:return 67108864;case 134217728:return 134217728;case 268435456:return 268435456;case 536870912:return 536870912;case 1073741824:return 0;default:return d}}function HU(d,e,a){var t=d.pendingLanes;if(t===0)return 0;var r=0,o=d.suspendedLanes,i=d.pingedLanes;d=d.warmLanes;var U=t&134217727;return U!==0?(t=U&~o,t!==0?r=Za(t):(i&=U,i!==0?r=Za(i):a||(a=U&~d,a!==0&&(r=Za(a))))):(U=t&~o,U!==0?r=Za(U):i!==0?r=Za(i):a||(a=t&~d,a!==0&&(r=Za(a)))),r===0?0:e!==0&&e!==r&&(e&o)===0&&(o=r&-r,a=e&-e,o>=a||o===32&&(a&4194048)!==0)?e:r}function ho(d,e){return(d.pendingLanes&~(d.suspendedLanes&~d.pingedLanes)&e)===0}function Qm(d,e){switch(d){case 1:case 2:case 4:case 8:case 64:return e+250;case 16:case 32:case 128:case 256:case 512:case 1024:case 2048:case 4096:case 8192:case 16384:case 32768:case 65536:case 131072:case 262144:case 524288:case 1048576:case 2097152:return e+5000;case 4194304:case 8388608:case 16777216:case 33554432:return-1;case 67108864:case 134217728:case 268435456:case 536870912:case 1073741824:return-1;default:return-1}}function Zf(){var d=pi;return pi<<=1,(pi&62914560)===0&&(pi=4194304),d}function Zs(d){for(var e=[],a=0;31>a;a++)e.push(d);return e}function $U(d,e){d.pendingLanes|=e,e!==268435456&&(d.suspendedLanes=0,d.pingedLanes=0,d.warmLanes=0)}function Fm(d,e,a,t,r,o){var i=d.pendingLanes;d.pendingLanes=a,d.suspendedLanes=0,d.pingedLanes=0,d.warmLanes=0,d.expiredLanes&=a,d.entangledLanes&=a,d.errorRecoveryDisabledLanes&=a,d.shellSuspendCounter=0;var{entanglements:U,expirationTimes:n,hiddenUpdates:D}=d;for(a=i&~a;0<a;){var T=31-Kd(a),R=1<<T;U[T]=0,n[T]=-1;var c=D[T];if(c!==null)for(D[T]=null,T=0;T<c.length;T++){var P=c[T];P!==null&&(P.lane&=-536870913)}a&=~R}t!==0&&Cf(d,t,0),o!==0&&r===0&&d.tag!==0&&(d.suspendedLanes|=o&~(i&~e))}function Cf(d,e,a){d.pendingLanes|=e,d.suspendedLanes&=~e;var t=31-Kd(e);d.entangledLanes|=e,d.entanglements[t]=d.entanglements[t]|1073741824|a&261930}function Mf(d,e){var a=d.entangledLanes|=e;for(d=d.entanglements;a;){var t=31-Kd(a),r=1<<t;r&e|d[t]&e&&(d[t]|=e),a&=~r}}function _f(d,e){var a=e&-e;return a=(a&42)!==0?1:Kf(a),(a&(d.suspendedLanes|e))!==0?0:a}function Kf(d){switch(d){case 2:d=1;break;case 8:d=4;break;case 32:d=16;break;case 256:case 512:case 1024:case 2048:case 4096:case 8192:case 16384:case 32768:case 65536:case 131072:case 262144:case 524288:case 1048576:case 2097152:case 4194304:case 8388608:case 16777216:case 33554432:d=128;break;case 268435456:d=134217728;break;default:d=0}return d}function hc(d){return d&=-d,2<d?8<d?(d&134217727)!==0?32:268435456:8:2}function kf(){var d=_.p;if(d!==0)return d;return d=window.event,d===void 0?32:D1(d.type)}function uD(d,e){var a=_.p;try{return _.p=d,e()}finally{_.p=a}}var $a=Math.random().toString(36).slice(2),Hd="__reactFiber$"+$a,Qd="__reactProps$"+$a,Po="__reactContainer$"+$a,gn="__reactEvents$"+$a,ym="__reactListeners$"+$a,Ym="__reactHandles$"+$a,bD="__reactResources$"+$a,Ro="__reactMarker$"+$a;function Pc(d){delete d[Hd],delete d[Qd],delete d[gn],delete d[ym],delete d[Ym]}function Et(d){var e=d[Hd];if(e)return e;for(var a=d.parentNode;a;){if(e=a[Po]||a[Hd]){if(a=e.alternate,e.child!==null||a!==null&&a.child!==null)for(d=Jf(d);d!==null;){if(a=d[Hd])return a;d=Jf(d)}return e}d=a,a=d.parentNode}return null}function dr(d){if(d=d[Hd]||d[Po]){var e=d.tag;if(e===5||e===6||e===13||e===31||e===26||e===27||e===3)return d}return null}function Xr(d){var e=d.tag;if(e===5||e===26||e===27||e===6)return d.stateNode;throw Error(p(33))}function Qt(d){var e=d[bD];return e||(e=d[bD]={hoistableStyles:new Map,hoistableScripts:new Map}),e}function Rd(d){d[Ro]=!0}var Gf=new Set,wf={};function rt(d,e){Mt(d,e),Mt(d+"Capture",e)}function Mt(d,e){wf[d]=e;for(d=0;d<e.length;d++)Gf.add(e[d])}var zm=RegExp("^[:A-Z_a-z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD][:A-Z_a-z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD\\-.0-9\\u00B7\\u0300-\\u036F\\u203F-\\u2040]*$"),TD={},hD={};function Sm(d){if($n.call(hD,d))return!0;if($n.call(TD,d))return!1;if(zm.test(d))return hD[d]=!0;return TD[d]=!0,!1}function vi(d,e,a){if(Sm(e))if(a===null)d.removeAttribute(e);else{switch(typeof a){case"undefined":case"function":case"symbol":d.removeAttribute(e);return;case"boolean":var t=e.toLowerCase().slice(0,5);if(t!=="data-"&&t!=="aria-"){d.removeAttribute(e);return}}d.setAttribute(e,""+a)}}function Ji(d,e,a){if(a===null)d.removeAttribute(e);else{switch(typeof a){case"undefined":case"function":case"symbol":case"boolean":d.removeAttribute(e);return}d.setAttribute(e,""+a)}}function Ve(d,e,a,t){if(t===null)d.removeAttribute(a);else{switch(typeof t){case"undefined":case"function":case"symbol":case"boolean":d.removeAttribute(a);return}d.setAttributeNS(e,a,""+t)}}function Od(d){switch(typeof d){case"bigint":case"boolean":case"number":case"string":case"undefined":return d;case"object":return d;default:return""}}function qf(d){var e=d.type;return(d=d.nodeName)&&d.toLowerCase()==="input"&&(e==="checkbox"||e==="radio")}function Zm(d,e,a){var t=Object.getOwnPropertyDescriptor(d.constructor.prototype,e);if(!d.hasOwnProperty(e)&&typeof t<"u"&&typeof t.get==="function"&&typeof t.set==="function"){var{get:r,set:o}=t;return Object.defineProperty(d,e,{configurable:!0,get:function(){return r.call(this)},set:function(i){a=""+i,o.call(this,i)}}),Object.defineProperty(d,e,{enumerable:t.enumerable}),{getValue:function(){return a},setValue:function(i){a=""+i},stopTracking:function(){d._valueTracker=null,delete d[e]}}}}function En(d){if(!d._valueTracker){var e=qf(d)?"checked":"value";d._valueTracker=Zm(d,e,""+d[e])}}function Nf(d){if(!d)return!1;var e=d._valueTracker;if(!e)return!0;var a=e.getValue(),t="";return d&&(t=qf(d)?d.checked?"true":"false":d.value),d=t,d!==a?(e.setValue(d),!0):!1}function Wi(d){if(d=d||(typeof document<"u"?document:void 0),typeof d>"u")return null;try{return d.activeElement||d.body}catch(e){return d.body}}var Cm=/[\n"\\]/g;function ae(d){return d.replace(Cm,function(e){return"\\"+e.charCodeAt(0).toString(16)+" "})}function Bn(d,e,a,t,r,o,i,U){if(d.name="",i!=null&&typeof i!=="function"&&typeof i!=="symbol"&&typeof i!=="boolean"?d.type=i:d.removeAttribute("type"),e!=null)if(i==="number"){if(e===0&&d.value===""||d.value!=e)d.value=""+Od(e)}else d.value!==""+Od(e)&&(d.value=""+Od(e));else i!=="submit"&&i!=="reset"||d.removeAttribute("value");e!=null?Vn(d,i,Od(e)):a!=null?Vn(d,i,Od(a)):t!=null&&d.removeAttribute("value"),r==null&&o!=null&&(d.defaultChecked=!!o),r!=null&&(d.checked=r&&typeof r!=="function"&&typeof r!=="symbol"),U!=null&&typeof U!=="function"&&typeof U!=="symbol"&&typeof U!=="boolean"?d.name=""+Od(U):d.removeAttribute("name")}function Wf(d,e,a,t,r,o,i,U){if(o!=null&&typeof o!=="function"&&typeof o!=="symbol"&&typeof o!=="boolean"&&(d.type=o),e!=null||a!=null){if(!(o!=="submit"&&o!=="reset"||e!==void 0&&e!==null)){En(d);return}a=a!=null?""+Od(a):"",e=e!=null?""+Od(e):a,U||e===d.value||(d.value=e),d.defaultValue=e}t=t!=null?t:r,t=typeof t!=="function"&&typeof t!=="symbol"&&!!t,d.checked=U?d.checked:!!t,d.defaultChecked=!!t,i!=null&&typeof i!=="function"&&typeof i!=="symbol"&&typeof i!=="boolean"&&(d.name=i),En(d)}function Vn(d,e,a){e==="number"&&Wi(d.ownerDocument)===d||d.defaultValue===""+a||(d.defaultValue=""+a)}function Ft(d,e,a,t){if(d=d.options,e){e={};for(var r=0;r<a.length;r++)e["$"+a[r]]=!0;for(a=0;a<d.length;a++)r=e.hasOwnProperty("$"+d[a].value),d[a].selected!==r&&(d[a].selected=r),r&&t&&(d[a].defaultSelected=!0)}else{a=""+Od(a),e=null;for(r=0;r<d.length;r++){if(d[r].value===a){d[r].selected=!0,t&&(d[r].defaultSelected=!0);return}e!==null||d[r].disabled||(e=d[r])}e!==null&&(e.selected=!0)}}function Of(d,e,a){if(e!=null&&(e=""+Od(e),e!==d.value&&(d.value=e),a==null)){d.defaultValue!==e&&(d.defaultValue=e);return}d.defaultValue=a!=null?""+Od(a):""}function d2(d,e,a,t){if(e==null){if(t!=null){if(a!=null)throw Error(p(92));if(jr(t)){if(1<t.length)throw Error(p(93));t=t[0]}a=t}a==null&&(a=""),e=a}a=Od(e),d.defaultValue=a,t=d.textContent,t===a&&t!==""&&t!==null&&(d.value=t),En(d)}function _t(d,e){if(e){var a=d.firstChild;if(a&&a===d.lastChild&&a.nodeType===3){a.nodeValue=e;return}}d.textContent=e}var Mm=new Set("animationIterationCount aspectRatio borderImageOutset borderImageSlice borderImageWidth boxFlex boxFlexGroup boxOrdinalGroup columnCount columns flex flexGrow flexPositive flexShrink flexNegative flexOrder gridArea gridRow gridRowEnd gridRowSpan gridRowStart gridColumn gridColumnEnd gridColumnSpan gridColumnStart fontWeight lineClamp lineHeight opacity order orphans scale tabSize widows zIndex zoom fillOpacity floodOpacity stopOpacity strokeDasharray strokeDashoffset strokeMiterlimit strokeOpacity strokeWidth MozAnimationIterationCount MozBoxFlex MozBoxFlexGroup MozLineClamp msAnimationIterationCount msFlex msZoom msFlexGrow msFlexNegative msFlexOrder msFlexPositive msFlexShrink msGridColumn msGridColumnSpan msGridRow msGridRowSpan WebkitAnimationIterationCount WebkitBoxFlex WebKitBoxFlexGroup WebkitBoxOrdinalGroup WebkitColumnCount WebkitColumns WebkitFlex WebkitFlexGrow WebkitFlexPositive WebkitFlexShrink WebkitLineClamp".split(" "));function PD(d,e,a){var t=e.indexOf("--")===0;a==null||typeof a==="boolean"||a===""?t?d.setProperty(e,""):e==="float"?d.cssFloat="":d[e]="":t?d.setProperty(e,a):typeof a!=="number"||a===0||Mm.has(e)?e==="float"?d.cssFloat=a:d[e]=(""+a).trim():d[e]=a+"px"}function e2(d,e,a){if(e!=null&&typeof e!=="object")throw Error(p(62));if(d=d.style,a!=null){for(var t in a)!a.hasOwnProperty(t)||e!=null&&e.hasOwnProperty(t)||(t.indexOf("--")===0?d.setProperty(t,""):t==="float"?d.cssFloat="":d[t]="");for(var r in e)t=e[r],e.hasOwnProperty(r)&&a[r]!==t&&PD(d,r,t)}else for(var o in e)e.hasOwnProperty(o)&&PD(d,o,e[o])}function Rc(d){if(d.indexOf("-")===-1)return!1;switch(d){case"annotation-xml":case"color-profile":case"font-face":case"font-face-src":case"font-face-uri":case"font-face-format":case"font-face-name":case"missing-glyph":return!1;default:return!0}}var _m=new Map([["acceptCharset","accept-charset"],["htmlFor","for"],["httpEquiv","http-equiv"],["crossOrigin","crossorigin"],["accentHeight","accent-height"],["alignmentBaseline","alignment-baseline"],["arabicForm","arabic-form"],["baselineShift","baseline-shift"],["capHeight","cap-height"],["clipPath","clip-path"],["clipRule","clip-rule"],["colorInterpolation","color-interpolation"],["colorInterpolationFilters","color-interpolation-filters"],["colorProfile","color-profile"],["colorRendering","color-rendering"],["dominantBaseline","dominant-baseline"],["enableBackground","enable-background"],["fillOpacity","fill-opacity"],["fillRule","fill-rule"],["floodColor","flood-color"],["floodOpacity","flood-opacity"],["fontFamily","font-family"],["fontSize","font-size"],["fontSizeAdjust","font-size-adjust"],["fontStretch","font-stretch"],["fontStyle","font-style"],["fontVariant","font-variant"],["fontWeight","font-weight"],["glyphName","glyph-name"],["glyphOrientationHorizontal","glyph-orientation-horizontal"],["glyphOrientationVertical","glyph-orientation-vertical"],["horizAdvX","horiz-adv-x"],["horizOriginX","horiz-origin-x"],["imageRendering","image-rendering"],["letterSpacing","letter-spacing"],["lightingColor","lighting-color"],["markerEnd","marker-end"],["markerMid","marker-mid"],["markerStart","marker-start"],["overlinePosition","overline-position"],["overlineThickness","overline-thickness"],["paintOrder","paint-order"],["panose-1","panose-1"],["pointerEvents","pointer-events"],["renderingIntent","rendering-intent"],["shapeRendering","shape-rendering"],["stopColor","stop-color"],["stopOpacity","stop-opacity"],["strikethroughPosition","strikethrough-position"],["strikethroughThickness","strikethrough-thickness"],["strokeDasharray","stroke-dasharray"],["strokeDashoffset","stroke-dashoffset"],["strokeLinecap","stroke-linecap"],["strokeLinejoin","stroke-linejoin"],["strokeMiterlimit","stroke-miterlimit"],["strokeOpacity","stroke-opacity"],["strokeWidth","stroke-width"],["textAnchor","text-anchor"],["textDecoration","text-decoration"],["textRendering","text-rendering"],["transformOrigin","transform-origin"],["underlinePosition","underline-position"],["underlineThickness","underline-thickness"],["unicodeBidi","unicode-bidi"],["unicodeRange","unicode-range"],["unitsPerEm","units-per-em"],["vAlphabetic","v-alphabetic"],["vHanging","v-hanging"],["vIdeographic","v-ideographic"],["vMathematical","v-mathematical"],["vectorEffect","vector-effect"],["vertAdvY","vert-adv-y"],["vertOriginX","vert-origin-x"],["vertOriginY","vert-origin-y"],["wordSpacing","word-spacing"],["writingMode","writing-mode"],["xmlnsXlink","xmlns:xlink"],["xHeight","x-height"]]),Km=/^[\u0000-\u001F ]*j[\r\n\t]*a[\r\n\t]*v[\r\n\t]*a[\r\n\t]*s[\r\n\t]*c[\r\n\t]*r[\r\n\t]*i[\r\n\t]*p[\r\n\t]*t[\r\n\t]*:/i;function ji(d){return Km.test(""+d)?"javascript:throw new Error('React has blocked a javascript: URL as a security precaution.')":d}function Qe(){}var An=null;function mc(d){return d=d.target||d.srcElement||window,d.correspondingUseElement&&(d=d.correspondingUseElement),d.nodeType===3?d.parentNode:d}var Bt=null,yt=null;function RD(d){var e=dr(d);if(e&&(d=e.stateNode)){var a=d[Qd]||null;d:switch(d=e.stateNode,e.type){case"input":if(Bn(d,a.value,a.defaultValue,a.defaultValue,a.checked,a.defaultChecked,a.type,a.name),e=a.name,a.type==="radio"&&e!=null){for(a=d;a.parentNode;)a=a.parentNode;a=a.querySelectorAll('input[name="'+ae(""+e)+'"][type="radio"]');for(e=0;e<a.length;e++){var t=a[e];if(t!==d&&t.form===d.form){var r=t[Qd]||null;if(!r)throw Error(p(90));Bn(t,r.value,r.defaultValue,r.defaultValue,r.checked,r.defaultChecked,r.type,r.name)}}for(e=0;e<a.length;e++)t=a[e],t.form===d.form&&Nf(t)}break d;case"textarea":Of(d,a.value,a.defaultValue);break d;case"select":e=a.value,e!=null&&Ft(d,!!a.multiple,e,!1)}}}var Cs=!1;function a2(d,e,a){if(Cs)return d(e,a);Cs=!0;try{var t=d(e);return t}finally{if(Cs=!1,Bt!==null||yt!==null){if(QU(),Bt&&(e=Bt,d=yt,yt=Bt=null,RD(e),d))for(e=0;e<d.length;e++)RD(d[e])}}}function ao(d,e){var a=d.stateNode;if(a===null)return null;var t=a[Qd]||null;if(t===null)return null;a=t[e];d:switch(e){case"onClick":case"onClickCapture":case"onDoubleClick":case"onDoubleClickCapture":case"onMouseDown":case"onMouseDownCapture":case"onMouseMove":case"onMouseMoveCapture":case"onMouseUp":case"onMouseUpCapture":case"onMouseEnter":(t=!t.disabled)||(d=d.type,t=!(d==="button"||d==="input"||d==="select"||d==="textarea")),d=!t;break d;default:d=!1}if(d)return null;if(a&&typeof a!=="function")throw Error(p(231,e,typeof a));return a}var Se=!(typeof window>"u"||typeof window.document>"u"||typeof window.document.createElement>"u"),xn=!1;if(Se)try{Ca={},Object.defineProperty(Ca,"passive",{get:function(){xn=!0}}),window.addEventListener("test",Ca,Ca),window.removeEventListener("test",Ca,Ca)}catch(d){xn=!1}var Ca,na=null,pc=null,Xi=null;function t2(){if(Xi)return Xi;var d,e=pc,a=e.length,t,r="value"in na?na.value:na.textContent,o=r.length;for(d=0;d<a&&e[d]===r[d];d++);var i=a-d;for(t=1;t<=i&&e[a-t]===r[o-t];t++);return Xi=r.slice(d,1<t?1-t:void 0)}function Ii(d){var e=d.keyCode;return"charCode"in d?(d=d.charCode,d===0&&e===13&&(d=13)):d=e,d===10&&(d=13),32<=d||d===13?d:0}function Hi(){return!0}function mD(){return!1}function Fd(d){function e(a,t,r,o,i){this._reactName=a,this._targetInst=r,this.type=t,this.nativeEvent=o,this.target=i,this.currentTarget=null;for(var U in d)d.hasOwnProperty(U)&&(a=d[U],this[U]=a?a(o):o[U]);return this.isDefaultPrevented=(o.defaultPrevented!=null?o.defaultPrevented:o.returnValue===!1)?Hi:mD,this.isPropagationStopped=mD,this}return ad(e.prototype,{preventDefault:function(){this.defaultPrevented=!0;var a=this.nativeEvent;a&&(a.preventDefault?a.preventDefault():typeof a.returnValue!=="unknown"&&(a.returnValue=!1),this.isDefaultPrevented=Hi)},stopPropagation:function(){var a=this.nativeEvent;a&&(a.stopPropagation?a.stopPropagation():typeof a.cancelBubble!=="unknown"&&(a.cancelBubble=!0),this.isPropagationStopped=Hi)},persist:function(){},isPersistent:Hi}),e}var ot={eventPhase:0,bubbles:0,cancelable:0,timeStamp:function(d){return d.timeStamp||Date.now()},defaultPrevented:0,isTrusted:0},gU=Fd(ot),mo=ad({},ot,{view:0,detail:0}),km=Fd(mo),Ms,_s,Br,EU=ad({},mo,{screenX:0,screenY:0,clientX:0,clientY:0,pageX:0,pageY:0,ctrlKey:0,shiftKey:0,altKey:0,metaKey:0,getModifierState:Jc,button:0,buttons:0,relatedTarget:function(d){return d.relatedTarget===void 0?d.fromElement===d.srcElement?d.toElement:d.fromElement:d.relatedTarget},movementX:function(d){if("movementX"in d)return d.movementX;return d!==Br&&(Br&&d.type==="mousemove"?(Ms=d.screenX-Br.screenX,_s=d.screenY-Br.screenY):_s=Ms=0,Br=d),Ms},movementY:function(d){return"movementY"in d?d.movementY:_s}}),pD=Fd(EU),Gm=ad({},EU,{dataTransfer:0}),wm=Fd(Gm),qm=ad({},mo,{relatedTarget:0}),Ks=Fd(qm),Nm=ad({},ot,{animationName:0,elapsedTime:0,pseudoElement:0}),Wm=Fd(Nm),Om=ad({},ot,{clipboardData:function(d){return"clipboardData"in d?d.clipboardData:window.clipboardData}}),dp=Fd(Om),ep=ad({},ot,{data:0}),JD=Fd(ep),ap={Esc:"Escape",Spacebar:" ",Left:"ArrowLeft",Up:"ArrowUp",Right:"ArrowRight",Down:"ArrowDown",Del:"Delete",Win:"OS",Menu:"ContextMenu",Apps:"ContextMenu",Scroll:"ScrollLock",MozPrintableKey:"Unidentified"},tp={8:"Backspace",9:"Tab",12:"Clear",13:"Enter",16:"Shift",17:"Control",18:"Alt",19:"Pause",20:"CapsLock",27:"Escape",32:" ",33:"PageUp",34:"PageDown",35:"End",36:"Home",37:"ArrowLeft",38:"ArrowUp",39:"ArrowRight",40:"ArrowDown",45:"Insert",46:"Delete",112:"F1",113:"F2",114:"F3",115:"F4",116:"F5",117:"F6",118:"F7",119:"F8",120:"F9",121:"F10",122:"F11",123:"F12",144:"NumLock",145:"ScrollLock",224:"Meta"},rp={Alt:"altKey",Control:"ctrlKey",Meta:"metaKey",Shift:"shiftKey"};function op(d){var e=this.nativeEvent;return e.getModifierState?e.getModifierState(d):(d=rp[d])?!!e[d]:!1}function Jc(){return op}var ip=ad({},mo,{key:function(d){if(d.key){var e=ap[d.key]||d.key;if(e!=="Unidentified")return e}return d.type==="keypress"?(d=Ii(d),d===13?"Enter":String.fromCharCode(d)):d.type==="keydown"||d.type==="keyup"?tp[d.keyCode]||"Unidentified":""},code:0,location:0,ctrlKey:0,shiftKey:0,altKey:0,metaKey:0,repeat:0,locale:0,getModifierState:Jc,charCode:function(d){return d.type==="keypress"?Ii(d):0},keyCode:function(d){return d.type==="keydown"||d.type==="keyup"?d.keyCode:0},which:function(d){return d.type==="keypress"?Ii(d):d.type==="keydown"||d.type==="keyup"?d.keyCode:0}}),Up=Fd(ip),sp=ad({},EU,{pointerId:0,width:0,height:0,pressure:0,tangentialPressure:0,tiltX:0,tiltY:0,twist:0,pointerType:0,isPrimary:0}),HD=Fd(sp),np=ad({},mo,{touches:0,targetTouches:0,changedTouches:0,altKey:0,metaKey:0,ctrlKey:0,shiftKey:0,getModifierState:Jc}),cp=Fd(np),lp=ad({},ot,{propertyName:0,elapsedTime:0,pseudoElement:0}),Dp=Fd(lp),fp=ad({},EU,{deltaX:function(d){return"deltaX"in d?d.deltaX:("wheelDeltaX"in d)?-d.wheelDeltaX:0},deltaY:function(d){return"deltaY"in d?d.deltaY:("wheelDeltaY"in d)?-d.wheelDeltaY:("wheelDelta"in d)?-d.wheelDelta:0},deltaZ:0,deltaMode:0}),up=Fd(fp),bp=ad({},ot,{newState:0,oldState:0}),Tp=Fd(bp),hp=[9,13,27,32],Hc=Se&&"CompositionEvent"in window,Sr=null;Se&&"documentMode"in document&&(Sr=document.documentMode);var Pp=Se&&"TextEvent"in window&&!Sr,r2=Se&&(!Hc||Sr&&8<Sr&&11>=Sr),$D=String.fromCharCode(32),gD=!1;function o2(d,e){switch(d){case"keyup":return hp.indexOf(e.keyCode)!==-1;case"keydown":return e.keyCode!==229;case"keypress":case"mousedown":case"focusout":return!0;default:return!1}}function i2(d){return d=d.detail,typeof d==="object"&&"data"in d?d.data:null}var Vt=!1;function Rp(d,e){switch(d){case"compositionend":return i2(e);case"keypress":if(e.which!==32)return null;return gD=!0,$D;case"textInput":return d=e.data,d===$D&&gD?null:d;default:return null}}function mp(d,e){if(Vt)return d==="compositionend"||!Hc&&o2(d,e)?(d=t2(),Xi=pc=na=null,Vt=!1,d):null;switch(d){case"paste":return null;case"keypress":if(!(e.ctrlKey||e.altKey||e.metaKey)||e.ctrlKey&&e.altKey){if(e.char&&1<e.char.length)return e.char;if(e.which)return String.fromCharCode(e.which)}return null;case"compositionend":return r2&&e.locale!=="ko"?null:e.data;default:return null}}var pp={color:!0,date:!0,datetime:!0,"datetime-local":!0,email:!0,month:!0,number:!0,password:!0,range:!0,search:!0,tel:!0,text:!0,time:!0,url:!0,week:!0};function ED(d){var e=d&&d.nodeName&&d.nodeName.toLowerCase();return e==="input"?!!pp[d.type]:e==="textarea"?!0:!1}function U2(d,e,a,t){Bt?yt?yt.push(t):yt=[t]:Bt=t,e=TU(e,"onChange"),0<e.length&&(a=new gU("onChange","change",null,a,t),d.push({event:a,listeners:e}))}var Zr=null,to=null;function Jp(d){Ou(d,0)}function BU(d){var e=Xr(d);if(Nf(e))return d}function BD(d,e){if(d==="change")return e}var s2=!1;if(Se){if(Se){if(Qr="oninput"in document,!Qr)Qi=document.createElement("div"),Qi.setAttribute("oninput","return;"),Qr=typeof Qi.oninput==="function";Ir=Qr}else Ir=!1;s2=Ir&&(!document.documentMode||9<document.documentMode)}var Ir,Qr,Qi;function VD(){Zr&&(Zr.detachEvent("onpropertychange",n2),to=Zr=null)}function n2(d){if(d.propertyName==="value"&&BU(to)){var e=[];U2(e,to,d,mc(d)),a2(Jp,e)}}function Hp(d,e,a){d==="focusin"?(VD(),Zr=e,to=a,Zr.attachEvent("onpropertychange",n2)):d==="focusout"&&VD()}function $p(d){if(d==="selectionchange"||d==="keyup"||d==="keydown")return BU(to)}function gp(d,e){if(d==="click")return BU(e)}function Ep(d,e){if(d==="input"||d==="change")return BU(e)}function Bp(d,e){return d===e&&(d!==0||1/d===1/e)||d!==d&&e!==e}var kd=typeof Object.is==="function"?Object.is:Bp;function ro(d,e){if(kd(d,e))return!0;if(typeof d!=="object"||d===null||typeof e!=="object"||e===null)return!1;var a=Object.keys(d),t=Object.keys(e);if(a.length!==t.length)return!1;for(t=0;t<a.length;t++){var r=a[t];if(!$n.call(e,r)||!kd(d[r],e[r]))return!1}return!0}function AD(d){for(;d&&d.firstChild;)d=d.firstChild;return d}function xD(d,e){var a=AD(d);d=0;for(var t;a;){if(a.nodeType===3){if(t=d+a.textContent.length,d<=e&&t>=e)return{node:a,offset:e-d};d=t}d:{for(;a;){if(a.nextSibling){a=a.nextSibling;break d}a=a.parentNode}a=void 0}a=AD(a)}}function c2(d,e){return d&&e?d===e?!0:d&&d.nodeType===3?!1:e&&e.nodeType===3?c2(d,e.parentNode):("contains"in d)?d.contains(e):d.compareDocumentPosition?!!(d.compareDocumentPosition(e)&16):!1:!1}function l2(d){d=d!=null&&d.ownerDocument!=null&&d.ownerDocument.defaultView!=null?d.ownerDocument.defaultView:window;for(var e=Wi(d.document);e instanceof d.HTMLIFrameElement;){try{var a=typeof e.contentWindow.location.href==="string"}catch(t){a=!1}if(a)d=e.contentWindow;else break;e=Wi(d.document)}return e}function $c(d){var e=d&&d.nodeName&&d.nodeName.toLowerCase();return e&&(e==="input"&&(d.type==="text"||d.type==="search"||d.type==="tel"||d.type==="url"||d.type==="password")||e==="textarea"||d.contentEditable==="true")}var Vp=Se&&"documentMode"in document&&11>=document.documentMode,At=null,Ln=null,Cr=null,vn=!1;function LD(d,e,a){var t=a.window===a?a.document:a.nodeType===9?a:a.ownerDocument;vn||At==null||At!==Wi(t)||(t=At,("selectionStart"in t)&&$c(t)?t={start:t.selectionStart,end:t.selectionEnd}:(t=(t.ownerDocument&&t.ownerDocument.defaultView||window).getSelection(),t={anchorNode:t.anchorNode,anchorOffset:t.anchorOffset,focusNode:t.focusNode,focusOffset:t.focusOffset}),Cr&&ro(Cr,t)||(Cr=t,t=TU(Ln,"onSelect"),0<t.length&&(e=new gU("onSelect","select",null,e,a),d.push({event:e,listeners:t}),e.target=At)))}function za(d,e){var a={};return a[d.toLowerCase()]=e.toLowerCase(),a["Webkit"+d]="webkit"+e,a["Moz"+d]="moz"+e,a}var xt={animationend:za("Animation","AnimationEnd"),animationiteration:za("Animation","AnimationIteration"),animationstart:za("Animation","AnimationStart"),transitionrun:za("Transition","TransitionRun"),transitionstart:za("Transition","TransitionStart"),transitioncancel:za("Transition","TransitionCancel"),transitionend:za("Transition","TransitionEnd")},ks={},D2={};Se&&(D2=document.createElement("div").style,("AnimationEvent"in window)||(delete xt.animationend.animation,delete xt.animationiteration.animation,delete xt.animationstart.animation),("TransitionEvent"in window)||delete xt.transitionend.transition);function it(d){if(ks[d])return ks[d];if(!xt[d])return d;var e=xt[d],a;for(a in e)if(e.hasOwnProperty(a)&&a in D2)return ks[d]=e[a];return d}var f2=it("animationend"),u2=it("animationiteration"),b2=it("animationstart"),Ap=it("transitionrun"),xp=it("transitionstart"),Lp=it("transitioncancel"),T2=it("transitionend"),h2=new Map,jn="abort auxClick beforeToggle cancel canPlay canPlayThrough click close contextMenu copy cut drag dragEnd dragEnter dragExit dragLeave dragOver dragStart drop durationChange emptied encrypted ended error gotPointerCapture input invalid keyDown keyPress keyUp load loadedData loadedMetadata loadStart lostPointerCapture mouseDown mouseMove mouseOut mouseOver mouseUp paste pause play playing pointerCancel pointerDown pointerMove pointerOut pointerOver pointerUp progress rateChange reset resize seeked seeking stalled submit suspend timeUpdate touchCancel touchEnd touchStart volumeChange scroll toggle touchMove waiting wheel".split(" ");jn.push("scrollEnd");function ue(d,e){h2.set(d,e),rt(e,[d])}var Oi=typeof reportError==="function"?reportError:function(d){if(typeof window==="object"&&typeof window.ErrorEvent==="function"){var e=new window.ErrorEvent("error",{bubbles:!0,cancelable:!0,message:typeof d==="object"&&d!==null&&typeof d.message==="string"?String(d.message):String(d),error:d});if(!window.dispatchEvent(e))return}else if(typeof process==="object"&&typeof process.emit==="function"){process.emit("uncaughtException",d);return}console.error(d)},Wd=[],Lt=0,gc=0;function VU(){for(var d=Lt,e=gc=Lt=0;e<d;){var a=Wd[e];Wd[e++]=null;var t=Wd[e];Wd[e++]=null;var r=Wd[e];Wd[e++]=null;var o=Wd[e];if(Wd[e++]=null,t!==null&&r!==null){var i=t.pending;i===null?r.next=r:(r.next=i.next,i.next=r),t.pending=r}o!==0&&P2(a,r,o)}}function AU(d,e,a,t){Wd[Lt++]=d,Wd[Lt++]=e,Wd[Lt++]=a,Wd[Lt++]=t,gc|=t,d.lanes|=t,d=d.alternate,d!==null&&(d.lanes|=t)}function Ec(d,e,a,t){return AU(d,e,a,t),dU(d)}function Ut(d,e){return AU(d,null,null,e),dU(d)}function P2(d,e,a){d.lanes|=a;var t=d.alternate;t!==null&&(t.lanes|=a);for(var r=!1,o=d.return;o!==null;)o.childLanes|=a,t=o.alternate,t!==null&&(t.childLanes|=a),o.tag===22&&(d=o.stateNode,d===null||d._visibility&1||(r=!0)),d=o,o=o.return;return d.tag===3?(o=d.stateNode,r&&e!==null&&(r=31-Kd(a),d=o.hiddenUpdates,t=d[r],t===null?d[r]=[e]:t.push(e),e.lane=a|536870912),o):null}function dU(d){if(50<Wr)throw Wr=0,dc=null,Error(p(185));for(var e=d.return;e!==null;)d=e,e=d.return;return d.tag===3?d.stateNode:null}var vt={};function vp(d,e,a,t){this.tag=d,this.key=a,this.sibling=this.child=this.return=this.stateNode=this.type=this.elementType=null,this.index=0,this.refCleanup=this.ref=null,this.pendingProps=e,this.dependencies=this.memoizedState=this.updateQueue=this.memoizedProps=null,this.mode=t,this.subtreeFlags=this.flags=0,this.deletions=null,this.childLanes=this.lanes=0,this.alternate=null}function Zd(d,e,a,t){return new vp(d,e,a,t)}function Bc(d){return d=d.prototype,!(!d||!d.isReactComponent)}function ye(d,e){var a=d.alternate;return a===null?(a=Zd(d.tag,e,d.key,d.mode),a.elementType=d.elementType,a.type=d.type,a.stateNode=d.stateNode,a.alternate=d,d.alternate=a):(a.pendingProps=e,a.type=d.type,a.flags=0,a.subtreeFlags=0,a.deletions=null),a.flags=d.flags&65011712,a.childLanes=d.childLanes,a.lanes=d.lanes,a.child=d.child,a.memoizedProps=d.memoizedProps,a.memoizedState=d.memoizedState,a.updateQueue=d.updateQueue,e=d.dependencies,a.dependencies=e===null?null:{lanes:e.lanes,firstContext:e.firstContext},a.sibling=d.sibling,a.index=d.index,a.ref=d.ref,a.refCleanup=d.refCleanup,a}function R2(d,e){d.flags&=65011714;var a=d.alternate;return a===null?(d.childLanes=0,d.lanes=e,d.child=null,d.subtreeFlags=0,d.memoizedProps=null,d.memoizedState=null,d.updateQueue=null,d.dependencies=null,d.stateNode=null):(d.childLanes=a.childLanes,d.lanes=a.lanes,d.child=a.child,d.subtreeFlags=0,d.deletions=null,d.memoizedProps=a.memoizedProps,d.memoizedState=a.memoizedState,d.updateQueue=a.updateQueue,d.type=a.type,e=a.dependencies,d.dependencies=e===null?null:{lanes:e.lanes,firstContext:e.firstContext}),d}function Fi(d,e,a,t,r,o){var i=0;if(t=d,typeof d==="function")Bc(d)&&(i=1);else if(typeof d==="string")i=yJ(d,a,Je.current)?26:d==="html"||d==="head"||d==="body"?27:5;else d:switch(d){case mn:return d=Zd(31,a,e,r),d.elementType=mn,d.lanes=o,d;case $t:return ka(a.children,r,o,e);case Ff:i=8,r|=24;break;case hn:return d=Zd(12,a,e,r|2),d.elementType=hn,d.lanes=o,d;case Pn:return d=Zd(13,a,e,r),d.elementType=Pn,d.lanes=o,d;case Rn:return d=Zd(19,a,e,r),d.elementType=Rn,d.lanes=o,d;default:if(typeof d==="object"&&d!==null)switch(d.$$typeof){case Ie:i=10;break d;case yf:i=9;break d;case uc:i=11;break d;case bc:i=14;break d;case aa:i=16,t=null;break d}i=29,a=Error(p(130,d===null?"null":typeof d,"")),t=null}return e=Zd(i,a,e,r),e.elementType=d,e.type=t,e.lanes=o,e}function ka(d,e,a,t){return d=Zd(7,d,t,e),d.lanes=a,d}function Gs(d,e,a){return d=Zd(6,d,null,e),d.lanes=a,d}function m2(d){var e=Zd(18,null,null,0);return e.stateNode=d,e}function ws(d,e,a){return e=Zd(4,d.children!==null?d.children:[],d.key,e),e.lanes=a,e.stateNode={containerInfo:d.containerInfo,pendingChildren:null,implementation:d.implementation},e}var vD=new WeakMap;function te(d,e){if(typeof d==="object"&&d!==null){var a=vD.get(d);if(a!==void 0)return a;return e={value:d,source:e,stack:fD(e)},vD.set(d,e),e}return{value:d,source:e,stack:fD(e)}}var jt=[],Xt=0,eU=null,oo=0,de=[],ee=0,ma=null,Re=1,me="";function je(d,e){jt[Xt++]=oo,jt[Xt++]=eU,eU=d,oo=e}function p2(d,e,a){de[ee++]=Re,de[ee++]=me,de[ee++]=ma,ma=d;var t=Re;d=me;var r=32-Kd(t)-1;t&=~(1<<r),a+=1;var o=32-Kd(e)+r;if(30<o){var i=r-r%5;o=(t&(1<<i)-1).toString(32),t>>=i,r-=i,Re=1<<32-Kd(e)+r|a<<r|t,me=o+d}else Re=1<<o|a<<r|t,me=d}function Vc(d){d.return!==null&&(je(d,1),p2(d,1,0))}function Ac(d){for(;d===eU;)eU=jt[--Xt],jt[Xt]=null,oo=jt[--Xt],jt[Xt]=null;for(;d===ma;)ma=de[--ee],de[ee]=null,me=de[--ee],de[ee]=null,Re=de[--ee],de[ee]=null}function J2(d,e){de[ee++]=Re,de[ee++]=me,de[ee++]=ma,Re=e.id,me=e.overflow,ma=d}var $d=null,ed=null,Z=!1,ua=null,re=!1,Xn=Error(p(519));function pa(d){var e=Error(p(418,1<arguments.length&&arguments[1]!==void 0&&arguments[1]?"text":"HTML",""));throw io(te(e,d)),Xn}function jD(d){var{stateNode:e,type:a,memoizedProps:t}=d;switch(e[Hd]=d,e[Qd]=t,a){case"dialog":y("cancel",e),y("close",e);break;case"iframe":case"object":case"embed":y("load",e);break;case"video":case"audio":for(a=0;a<co.length;a++)y(co[a],e);break;case"source":y("error",e);break;case"img":case"image":case"link":y("error",e),y("load",e);break;case"details":y("toggle",e);break;case"input":y("invalid",e),Wf(e,t.value,t.defaultValue,t.checked,t.defaultChecked,t.type,t.name,!0);break;case"select":y("invalid",e);break;case"textarea":y("invalid",e),d2(e,t.value,t.defaultValue,t.children)}a=t.children,typeof a!=="string"&&typeof a!=="number"&&typeof a!=="bigint"||e.textContent===""+a||t.suppressHydrationWarning===!0||a1(e.textContent,a)?(t.popover!=null&&(y("beforetoggle",e),y("toggle",e)),t.onScroll!=null&&y("scroll",e),t.onScrollEnd!=null&&y("scrollend",e),t.onClick!=null&&(e.onclick=Qe),e=!0):e=!1,e||pa(d,!0)}function XD(d){for($d=d.return;$d;)switch($d.tag){case 5:case 31:case 13:re=!1;return;case 27:case 3:re=!0;return;default:$d=$d.return}}function Rt(d){if(d!==$d)return!1;if(!Z)return XD(d),Z=!0,!1;var e=d.tag,a;if(a=e!==3&&e!==27){if(a=e===5)a=d.type,a=!(a!=="form"&&a!=="button")||Uc(d.type,d.memoizedProps);a=!a}if(a&&ed&&pa(d),XD(d),e===13){if(d=d.memoizedState,d=d!==null?d.dehydrated:null,!d)throw Error(p(317));ed=pf(d)}else if(e===31){if(d=d.memoizedState,d=d!==null?d.dehydrated:null,!d)throw Error(p(317));ed=pf(d)}else e===27?(e=ed,ga(d.type)?(d=lc,lc=null,ed=d):ed=e):ed=$d?Ue(d.stateNode.nextSibling):null;return!0}function Oa(){ed=$d=null,Z=!1}function qs(){var d=ua;return d!==null&&(Xd===null?Xd=d:Xd.push.apply(Xd,d),ua=null),d}function io(d){ua===null?ua=[d]:ua.push(d)}var In=He(null),st=null,Fe=null;function ra(d,e,a){O(In,e._currentValue),e._currentValue=a}function Ye(d){d._currentValue=In.current,md(In)}function Qn(d,e,a){for(;d!==null;){var t=d.alternate;if((d.childLanes&e)!==e?(d.childLanes|=e,t!==null&&(t.childLanes|=e)):t!==null&&(t.childLanes&e)!==e&&(t.childLanes|=e),d===a)break;d=d.return}}function Fn(d,e,a,t){var r=d.child;r!==null&&(r.return=d);for(;r!==null;){var o=r.dependencies;if(o!==null){var i=r.child;o=o.firstContext;d:for(;o!==null;){var U=o;o=r;for(var n=0;n<e.length;n++)if(U.context===e[n]){o.lanes|=a,U=o.alternate,U!==null&&(U.lanes|=a),Qn(o.return,a,d),t||(i=null);break d}o=U.next}}else if(r.tag===18){if(i=r.return,i===null)throw Error(p(341));i.lanes|=a,o=i.alternate,o!==null&&(o.lanes|=a),Qn(i,a,d),i=null}else i=r.child;if(i!==null)i.return=r;else for(i=r;i!==null;){if(i===d){i=null;break}if(r=i.sibling,r!==null){r.return=i.return,i=r;break}i=i.return}r=i}}function er(d,e,a,t){d=null;for(var r=e,o=!1;r!==null;){if(!o){if((r.flags&524288)!==0)o=!0;else if((r.flags&262144)!==0)break}if(r.tag===10){var i=r.alternate;if(i===null)throw Error(p(387));if(i=i.memoizedProps,i!==null){var U=r.type;kd(r.pendingProps.value,i.value)||(d!==null?d.push(U):d=[U])}}else if(r===Gi.current){if(i=r.alternate,i===null)throw Error(p(387));i.memoizedState.memoizedState!==r.memoizedState.memoizedState&&(d!==null?d.push(Do):d=[Do])}r=r.return}d!==null&&Fn(e,d,a,t),e.flags|=262144}function aU(d){for(d=d.firstContext;d!==null;){if(!kd(d.context._currentValue,d.memoizedValue))return!0;d=d.next}return!1}function dt(d){st=d,Fe=null,d=d.dependencies,d!==null&&(d.firstContext=null)}function gd(d){return H2(st,d)}function $i(d,e){return st===null&&dt(d),H2(d,e)}function H2(d,e){var a=e._currentValue;if(e={context:e,memoizedValue:a,next:null},Fe===null){if(d===null)throw Error(p(308));Fe=e,d.dependencies={lanes:0,firstContext:e},d.flags|=524288}else Fe=Fe.next=e;return a}var jp=typeof AbortController<"u"?AbortController:function(){var d=[],e=this.signal={aborted:!1,addEventListener:function(a,t){d.push(t)}};this.abort=function(){e.aborted=!0,d.forEach(function(a){return a()})}},Xp=Ya,Ip=ya,bd={$$typeof:Ie,Consumer:null,Provider:null,_currentValue:null,_currentValue2:null,_threadCount:0};function xc(){return{controller:new jp,data:new Map,refCount:0}}function po(d){d.refCount--,d.refCount===0&&Xp(Ip,function(){d.controller.abort()})}var Mr=null,yn=0,Kt=0,Yt=null;function Qp(d,e){if(Mr===null){var a=Mr=[];yn=0,Kt=e0(),Yt={status:"pending",value:void 0,then:function(t){a.push(t)}}}return yn++,e.then(ID,ID),e}function ID(){if(--yn===0&&Mr!==null){Yt!==null&&(Yt.status="fulfilled");var d=Mr;Mr=null,Kt=0,Yt=null;for(var e=0;e<d.length;e++)(0,d[e])()}}function Fp(d,e){var a=[],t={status:"pending",value:null,reason:null,then:function(r){a.push(r)}};return d.then(function(){t.status="fulfilled",t.value=e;for(var r=0;r<a.length;r++)(0,a[r])(e)},function(r){t.status="rejected",t.reason=r;for(r=0;r<a.length;r++)(0,a[r])(void 0)}),t}var QD=j.S;j.S=function(d,e){Xu=Md(),typeof e==="object"&&e!==null&&typeof e.then==="function"&&Qp(d,e),QD!==null&&QD(d,e)};var Ga=He(null);function Lc(){var d=Ga.current;return d!==null?d:W.pooledCache}function yi(d,e){e===null?O(Ga,Ga.current):O(Ga,e.pool)}function $2(){var d=Lc();return d===null?null:{parent:bd._currentValue,pool:d}}var ar=Error(p(460)),vc=Error(p(474)),xU=Error(p(542)),tU={then:function(){}};function FD(d){return d=d.status,d==="fulfilled"||d==="rejected"}function g2(d,e,a){switch(a=d[a],a===void 0?d.push(e):a!==e&&(e.then(Qe,Qe),e=a),e.status){case"fulfilled":return e.value;case"rejected":throw d=e.reason,YD(d),d;default:if(typeof e.status==="string")e.then(Qe,Qe);else{if(d=W,d!==null&&100<d.shellSuspendCounter)throw Error(p(482));d=e,d.status="pending",d.then(function(t){if(e.status==="pending"){var r=e;r.status="fulfilled",r.value=t}},function(t){if(e.status==="pending"){var r=e;r.status="rejected",r.reason=t}})}switch(e.status){case"fulfilled":return e.value;case"rejected":throw d=e.reason,YD(d),d}throw wa=e,ar}}function Ma(d){try{var e=d._init;return e(d._payload)}catch(a){if(a!==null&&typeof a==="object"&&typeof a.then==="function")throw wa=a,ar;throw a}}var wa=null;function yD(){if(wa===null)throw Error(p(459));var d=wa;return wa=null,d}function YD(d){if(d===ar||d===xU)throw Error(p(483))}var zt=null,Uo=0;function gi(d){var e=Uo;return Uo+=1,zt===null&&(zt=[]),g2(zt,d,e)}function Vr(d,e){e=e.props.ref,d.ref=e!==void 0?e:null}function Ei(d,e){if(e.$$typeof===Hm)throw Error(p(525));throw d=Object.prototype.toString.call(e),Error(p(31,d==="[object Object]"?"object with keys {"+Object.keys(e).join(", ")+"}":d))}function E2(d){function e(f,l){if(d){var h=f.deletions;h===null?(f.deletions=[l],f.flags|=16):h.push(l)}}function a(f,l){if(!d)return null;for(;l!==null;)e(f,l),l=l.sibling;return null}function t(f){for(var l=new Map;f!==null;)f.key!==null?l.set(f.key,f):l.set(f.index,f),f=f.sibling;return l}function r(f,l){return f=ye(f,l),f.index=0,f.sibling=null,f}function o(f,l,h){if(f.index=h,!d)return f.flags|=1048576,l;if(h=f.alternate,h!==null)return h=h.index,h<l?(f.flags|=67108866,l):h;return f.flags|=67108866,l}function i(f){return d&&f.alternate===null&&(f.flags|=67108866),f}function U(f,l,h,m){if(l===null||l.tag!==6)return l=Gs(h,f.mode,m),l.return=f,l;return l=r(l,h),l.return=f,l}function n(f,l,h,m){var B=h.type;if(B===$t)return T(f,l,h.props.children,m,h.key);if(l!==null&&(l.elementType===B||typeof B==="object"&&B!==null&&B.$$typeof===aa&&Ma(B)===l.type))return l=r(l,h.props),Vr(l,h),l.return=f,l;return l=Fi(h.type,h.key,h.props,null,f.mode,m),Vr(l,h),l.return=f,l}function D(f,l,h,m){if(l===null||l.tag!==4||l.stateNode.containerInfo!==h.containerInfo||l.stateNode.implementation!==h.implementation)return l=ws(h,f.mode,m),l.return=f,l;return l=r(l,h.children||[]),l.return=f,l}function T(f,l,h,m,B){if(l===null||l.tag!==7)return l=ka(h,f.mode,m,B),l.return=f,l;return l=r(l,h),l.return=f,l}function R(f,l,h){if(typeof l==="string"&&l!==""||typeof l==="number"||typeof l==="bigint")return l=Gs(""+l,f.mode,h),l.return=f,l;if(typeof l==="object"&&l!==null){switch(l.$$typeof){case Pi:return h=Fi(l.type,l.key,l.props,null,f.mode,h),Vr(h,l),h.return=f,h;case vr:return l=ws(l,f.mode,h),l.return=f,l;case aa:return l=Ma(l),R(f,l,h)}if(jr(l)||Er(l))return l=ka(l,f.mode,h,null),l.return=f,l;if(typeof l.then==="function")return R(f,gi(l),h);if(l.$$typeof===Ie)return R(f,$i(f,l),h);Ei(f,l)}return null}function c(f,l,h,m){var B=l!==null?l.key:null;if(typeof h==="string"&&h!==""||typeof h==="number"||typeof h==="bigint")return B!==null?null:U(f,l,""+h,m);if(typeof h==="object"&&h!==null){switch(h.$$typeof){case Pi:return h.key===B?n(f,l,h,m):null;case vr:return h.key===B?D(f,l,h,m):null;case aa:return h=Ma(h),c(f,l,h,m)}if(jr(h)||Er(h))return B!==null?null:T(f,l,h,m,null);if(typeof h.then==="function")return c(f,l,gi(h),m);if(h.$$typeof===Ie)return c(f,l,$i(f,h),m);Ei(f,h)}return null}function P(f,l,h,m,B){if(typeof m==="string"&&m!==""||typeof m==="number"||typeof m==="bigint")return f=f.get(h)||null,U(l,f,""+m,B);if(typeof m==="object"&&m!==null){switch(m.$$typeof){case Pi:return f=f.get(m.key===null?h:m.key)||null,n(l,f,m,B);case vr:return f=f.get(m.key===null?h:m.key)||null,D(l,f,m,B);case aa:return m=Ma(m),P(f,l,h,m,B)}if(jr(m)||Er(m))return f=f.get(h)||null,T(l,f,m,B,null);if(typeof m.then==="function")return P(f,l,h,gi(m),B);if(m.$$typeof===Ie)return P(f,l,h,$i(l,m),B);Ei(l,m)}return null}function J(f,l,h,m){for(var B=null,F=null,g=l,v=l=0,X=null;g!==null&&v<h.length;v++){g.index>v?(X=g,g=null):X=g.sibling;var I=c(f,g,h[v],m);if(I===null){g===null&&(g=X);break}d&&g&&I.alternate===null&&e(f,g),l=o(I,l,v),F===null?B=I:F.sibling=I,F=I,g=X}if(v===h.length)return a(f,g),Z&&je(f,v),B;if(g===null){for(;v<h.length;v++)g=R(f,h[v],m),g!==null&&(l=o(g,l,v),F===null?B=g:F.sibling=g,F=g);return Z&&je(f,v),B}for(g=t(g);v<h.length;v++)X=P(g,f,v,h[v],m),X!==null&&(d&&X.alternate!==null&&g.delete(X.key===null?v:X.key),l=o(X,l,v),F===null?B=X:F.sibling=X,F=X);return d&&g.forEach(function(yd){return e(f,yd)}),Z&&je(f,v),B}function H(f,l,h,m){if(h==null)throw Error(p(151));for(var B=null,F=null,g=l,v=l=0,X=null,I=h.next();g!==null&&!I.done;v++,I=h.next()){g.index>v?(X=g,g=null):X=g.sibling;var yd=c(f,g,I.value,m);if(yd===null){g===null&&(g=X);break}d&&g&&yd.alternate===null&&e(f,g),l=o(yd,l,v),F===null?B=yd:F.sibling=yd,F=yd,g=X}if(I.done)return a(f,g),Z&&je(f,v),B;if(g===null){for(;!I.done;v++,I=h.next())I=R(f,I.value,m),I!==null&&(l=o(I,l,v),F===null?B=I:F.sibling=I,F=I);return Z&&je(f,v),B}for(g=t(g);!I.done;v++,I=h.next())I=P(g,f,v,I.value,m),I!==null&&(d&&I.alternate!==null&&g.delete(I.key===null?v:I.key),l=o(I,l,v),F===null?B=I:F.sibling=I,F=I);return d&&g.forEach(function(ne){return e(f,ne)}),Z&&je(f,v),B}function L(f,l,h,m){if(typeof h==="object"&&h!==null&&h.type===$t&&h.key===null&&(h=h.props.children),typeof h==="object"&&h!==null){switch(h.$$typeof){case Pi:d:{for(var B=h.key;l!==null;){if(l.key===B){if(B=h.type,B===$t){if(l.tag===7){a(f,l.sibling),m=r(l,h.props.children),m.return=f,f=m;break d}}else if(l.elementType===B||typeof B==="object"&&B!==null&&B.$$typeof===aa&&Ma(B)===l.type){a(f,l.sibling),m=r(l,h.props),Vr(m,h),m.return=f,f=m;break d}a(f,l);break}else e(f,l);l=l.sibling}h.type===$t?(m=ka(h.props.children,f.mode,m,h.key),m.return=f,f=m):(m=Fi(h.type,h.key,h.props,null,f.mode,m),Vr(m,h),m.return=f,f=m)}return i(f);case vr:d:{for(B=h.key;l!==null;){if(l.key===B)if(l.tag===4&&l.stateNode.containerInfo===h.containerInfo&&l.stateNode.implementation===h.implementation){a(f,l.sibling),m=r(l,h.children||[]),m.return=f,f=m;break d}else{a(f,l);break}else e(f,l);l=l.sibling}m=ws(h,f.mode,m),m.return=f,f=m}return i(f);case aa:return h=Ma(h),L(f,l,h,m)}if(jr(h))return J(f,l,h,m);if(Er(h)){if(B=Er(h),typeof B!=="function")throw Error(p(150));return h=B.call(h),H(f,l,h,m)}if(typeof h.then==="function")return L(f,l,gi(h),m);if(h.$$typeof===Ie)return L(f,l,$i(f,h),m);Ei(f,h)}return typeof h==="string"&&h!==""||typeof h==="number"||typeof h==="bigint"?(h=""+h,l!==null&&l.tag===6?(a(f,l.sibling),m=r(l,h),m.return=f,f=m):(a(f,l),m=Gs(h,f.mode,m),m.return=f,f=m),i(f)):a(f,l)}return function(f,l,h,m){try{Uo=0;var B=L(f,l,h,m);return zt=null,B}catch(g){if(g===ar||g===xU)throw g;var F=Zd(29,g,null,f.mode);return F.lanes=m,F.return=f,F}finally{}}}var et=E2(!0),B2=E2(!1),ta=!1;function jc(d){d.updateQueue={baseState:d.memoizedState,firstBaseUpdate:null,lastBaseUpdate:null,shared:{pending:null,lanes:0,hiddenCallbacks:null},callbacks:null}}function Yn(d,e){d=d.updateQueue,e.updateQueue===d&&(e.updateQueue={baseState:d.baseState,firstBaseUpdate:d.firstBaseUpdate,lastBaseUpdate:d.lastBaseUpdate,shared:d.shared,callbacks:null})}function qa(d){return{lane:d,tag:0,payload:null,callback:null,next:null}}function Na(d,e,a){var t=d.updateQueue;if(t===null)return null;if(t=t.shared,(M&2)!==0){var r=t.pending;return r===null?e.next=e:(e.next=r.next,r.next=e),t.pending=e,e=dU(d),P2(d,null,a),e}return AU(d,t,e,a),dU(d)}function _r(d,e,a){if(e=e.updateQueue,e!==null&&(e=e.shared,(a&4194048)!==0)){var t=e.lanes;t&=d.pendingLanes,a|=t,e.lanes=a,Mf(d,a)}}function Ns(d,e){var a=d.updateQueue,t=d.alternate;if(t!==null&&(t=t.updateQueue,a===t)){var r=null,o=null;if(a=a.firstBaseUpdate,a!==null){do{var i={lane:a.lane,tag:a.tag,payload:a.payload,callback:null,next:null};o===null?r=o=i:o=o.next=i,a=a.next}while(a!==null);o===null?r=o=e:o=o.next=e}else r=o=e;a={baseState:t.baseState,firstBaseUpdate:r,lastBaseUpdate:o,shared:t.shared,callbacks:t.callbacks},d.updateQueue=a;return}d=a.lastBaseUpdate,d===null?a.firstBaseUpdate=e:d.next=e,a.lastBaseUpdate=e}var zn=!1;function Kr(){if(zn){var d=Yt;if(d!==null)throw d}}function kr(d,e,a,t){zn=!1;var r=d.updateQueue;ta=!1;var{firstBaseUpdate:o,lastBaseUpdate:i}=r,U=r.shared.pending;if(U!==null){r.shared.pending=null;var n=U,D=n.next;n.next=null,i===null?o=D:i.next=D,i=n;var T=d.alternate;T!==null&&(T=T.updateQueue,U=T.lastBaseUpdate,U!==i&&(U===null?T.firstBaseUpdate=D:U.next=D,T.lastBaseUpdate=n))}if(o!==null){var R=r.baseState;i=0,T=D=n=null,U=o;do{var c=U.lane&-536870913,P=c!==U.lane;if(P?(S&c)===c:(t&c)===c){c!==0&&c===Kt&&(zn=!0),T!==null&&(T=T.next={lane:0,tag:U.tag,payload:U.payload,callback:null,next:null});d:{var J=d,H=U;c=e;var L=a;switch(H.tag){case 1:if(J=H.payload,typeof J==="function"){R=J.call(L,R,c);break d}R=J;break d;case 3:J.flags=J.flags&-65537|128;case 0:if(J=H.payload,c=typeof J==="function"?J.call(L,R,c):J,c===null||c===void 0)break d;R=ad({},R,c);break d;case 2:ta=!0}}c=U.callback,c!==null&&(d.flags|=64,P&&(d.flags|=8192),P=r.callbacks,P===null?r.callbacks=[c]:P.push(c))}else P={lane:c,tag:U.tag,payload:U.payload,callback:U.callback,next:null},T===null?(D=T=P,n=R):T=T.next=P,i|=c;if(U=U.next,U===null)if(U=r.shared.pending,U===null)break;else P=U,U=P.next,P.next=null,r.lastBaseUpdate=P,r.shared.pending=null}while(1);T===null&&(n=R),r.baseState=n,r.firstBaseUpdate=D,r.lastBaseUpdate=T,o===null&&(r.shared.lanes=0),Ha|=i,d.lanes=i,d.memoizedState=R}}function V2(d,e){if(typeof d!=="function")throw Error(p(191,d));d.call(e)}function A2(d,e){var a=d.callbacks;if(a!==null)for(d.callbacks=null,d=0;d<a.length;d++)V2(a[d],e)}var kt=He(null),rU=He(0);function zD(d,e){d=_e,O(rU,d),O(kt,e),_e=d|e.baseLanes}function Sn(){O(rU,_e),O(kt,kt.current)}function Xc(){_e=rU.current,md(kt),md(rU)}var Gd=He(null),oe=null;function oa(d){var e=d.alternate;O(ld,ld.current&1),O(Gd,d),oe===null&&(e===null||kt.current!==null?oe=d:e.memoizedState!==null&&(oe=d))}function Zn(d){O(ld,ld.current),O(Gd,d),oe===null&&(oe=d)}function x2(d){d.tag===22?(O(ld,ld.current),O(Gd,d),oe===null&&(oe=d)):ia(d)}function ia(){O(ld,ld.current),O(Gd,Gd.current)}function Sd(d){md(Gd),oe===d&&(oe=null),md(ld)}var ld=He(0);function oU(d){for(var e=d;e!==null;){if(e.tag===13){var a=e.memoizedState;if(a!==null&&(a=a.dehydrated,a===null||nc(a)||cc(a)))return e}else if(e.tag===19&&(e.memoizedProps.revealOrder==="forwards"||e.memoizedProps.revealOrder==="backwards"||e.memoizedProps.revealOrder==="unstable_legacy-backwards"||e.memoizedProps.revealOrder==="together")){if((e.flags&128)!==0)return e}else if(e.child!==null){e.child.return=e,e=e.child;continue}if(e===d)break;for(;e.sibling===null;){if(e.return===null||e.return===d)return null;e=e.return}e.sibling.return=e.return,e=e.sibling}return null}var Ze=0,Q=null,N=null,fd=null,iU=!1,St=!1,at=!1,UU=0,so=0,Zt=null,yp=0;function Ud(){throw Error(p(321))}function Ic(d,e){if(e===null)return!1;for(var a=0;a<e.length&&a<d.length;a++)if(!kd(d[a],e[a]))return!1;return!0}function Qc(d,e,a,t,r,o){return Ze=o,Q=e,e.memoizedState=null,e.updateQueue=null,e.lanes=0,j.H=d===null||d.memoizedState===null?Uu:kc,at=!1,o=a(t,r),at=!1,St&&(o=v2(e,a,t,r)),L2(d),o}function L2(d){j.H=no;var e=N!==null&&N.next!==null;if(Ze=0,fd=N=Q=null,iU=!1,so=0,Zt=null,e)throw Error(p(300));d===null||Td||(d=d.dependencies,d!==null&&aU(d)&&(Td=!0))}function v2(d,e,a,t){Q=d;var r=0;do{if(St&&(Zt=null),so=0,St=!1,25<=r)throw Error(p(301));if(r+=1,fd=N=null,d.updateQueue!=null){var o=d.updateQueue;o.lastEffect=null,o.events=null,o.stores=null,o.memoCache!=null&&(o.memoCache.index=0)}j.H=su,o=e(a,t)}while(St);return o}function Yp(){var d=j.H,e=d.useState()[0];return e=typeof e.then==="function"?Jo(e):e,d=d.useState()[0],(N!==null?N.memoizedState:null)!==d&&(Q.flags|=1024),e}function Fc(){var d=UU!==0;return UU=0,d}function yc(d,e,a){e.updateQueue=d.updateQueue,e.flags&=-2053,d.lanes&=~a}function Yc(d){if(iU){for(d=d.memoizedState;d!==null;){var e=d.queue;e!==null&&(e.pending=null),d=d.next}iU=!1}Ze=0,fd=N=Q=null,St=!1,so=UU=0,Zt=null}function Ad(){var d={memoizedState:null,baseState:null,baseQueue:null,queue:null,next:null};return fd===null?Q.memoizedState=fd=d:fd=fd.next=d,fd}function Dd(){if(N===null){var d=Q.alternate;d=d!==null?d.memoizedState:null}else d=N.next;var e=fd===null?Q.memoizedState:fd.next;if(e!==null)fd=e,N=d;else{if(d===null){if(Q.alternate===null)throw Error(p(467));throw Error(p(310))}N=d,d={memoizedState:N.memoizedState,baseState:N.baseState,baseQueue:N.baseQueue,queue:N.queue,next:null},fd===null?Q.memoizedState=fd=d:fd=fd.next=d}return fd}function LU(){return{lastEffect:null,events:null,stores:null,memoCache:null}}function Jo(d){var e=so;return so+=1,Zt===null&&(Zt=[]),d=g2(Zt,d,e),e=Q,(fd===null?e.memoizedState:fd.next)===null&&(e=e.alternate,j.H=e===null||e.memoizedState===null?Uu:kc),d}function vU(d){if(d!==null&&typeof d==="object"){if(typeof d.then==="function")return Jo(d);if(d.$$typeof===Ie)return gd(d)}throw Error(p(438,String(d)))}function zc(d){var e=null,a=Q.updateQueue;if(a!==null&&(e=a.memoCache),e==null){var t=Q.alternate;t!==null&&(t=t.updateQueue,t!==null&&(t=t.memoCache,t!=null&&(e={data:t.data.map(function(r){return r.slice()}),index:0})))}if(e==null&&(e={data:[],index:0}),a===null&&(a=LU(),Q.updateQueue=a),a.memoCache=e,a=e.data[e.index],a===void 0)for(a=e.data[e.index]=Array(d),t=0;t<d;t++)a[t]=$m;return e.index++,a}function Ce(d,e){return typeof e==="function"?e(d):e}function Yi(d){var e=Dd();return Sc(e,N,d)}function Sc(d,e,a){var t=d.queue;if(t===null)throw Error(p(311));t.lastRenderedReducer=a;var r=d.baseQueue,o=t.pending;if(o!==null){if(r!==null){var i=r.next;r.next=o.next,o.next=i}e.baseQueue=r=o,t.pending=null}if(o=d.baseState,r===null)d.memoizedState=o;else{e=r.next;var U=i=null,n=null,D=e,T=!1;do{var R=D.lane&-536870913;if(R!==D.lane?(S&R)===R:(Ze&R)===R){var c=D.revertLane;if(c===0)n!==null&&(n=n.next={lane:0,revertLane:0,gesture:null,action:D.action,hasEagerState:D.hasEagerState,eagerState:D.eagerState,next:null}),R===Kt&&(T=!0);else if((Ze&c)===c){D=D.next,c===Kt&&(T=!0);continue}else R={lane:0,revertLane:D.revertLane,gesture:null,action:D.action,hasEagerState:D.hasEagerState,eagerState:D.eagerState,next:null},n===null?(U=n=R,i=o):n=n.next=R,Q.lanes|=c,Ha|=c;R=D.action,at&&a(o,R),o=D.hasEagerState?D.eagerState:a(o,R)}else c={lane:R,revertLane:D.revertLane,gesture:D.gesture,action:D.action,hasEagerState:D.hasEagerState,eagerState:D.eagerState,next:null},n===null?(U=n=c,i=o):n=n.next=c,Q.lanes|=R,Ha|=R;D=D.next}while(D!==null&&D!==e);if(n===null?i=o:n.next=U,!kd(o,d.memoizedState)&&(Td=!0,T&&(a=Yt,a!==null)))throw a;d.memoizedState=o,d.baseState=i,d.baseQueue=n,t.lastRenderedState=o}return r===null&&(t.lanes=0),[d.memoizedState,t.dispatch]}function Ws(d){var e=Dd(),a=e.queue;if(a===null)throw Error(p(311));a.lastRenderedReducer=d;var{dispatch:t,pending:r}=a,o=e.memoizedState;if(r!==null){a.pending=null;var i=r=r.next;do o=d(o,i.action),i=i.next;while(i!==r);kd(o,e.memoizedState)||(Td=!0),e.memoizedState=o,e.baseQueue===null&&(e.baseState=o),a.lastRenderedState=o}return[o,t]}function j2(d,e,a){var t=Q,r=Dd(),o=Z;if(o){if(a===void 0)throw Error(p(407));a=a()}else a=e();var i=!kd((N||r).memoizedState,a);if(i&&(r.memoizedState=a,Td=!0),r=r.queue,Zc(Q2.bind(null,t,r,d),[d]),r.getSnapshot!==e||i||fd!==null&&fd.memoizedState.tag&1){if(t.flags|=2048,Gt(9,{destroy:void 0},I2.bind(null,t,r,a,e),null),W===null)throw Error(p(349));o||(Ze&127)!==0||X2(t,e,a)}return a}function X2(d,e,a){d.flags|=16384,d={getSnapshot:e,value:a},e=Q.updateQueue,e===null?(e=LU(),Q.updateQueue=e,e.stores=[d]):(a=e.stores,a===null?e.stores=[d]:a.push(d))}function I2(d,e,a,t){e.value=a,e.getSnapshot=t,F2(e)&&y2(d)}function Q2(d,e,a){return a(function(){F2(e)&&y2(d)})}function F2(d){var e=d.getSnapshot;d=d.value;try{var a=e();return!kd(d,a)}catch(t){return!0}}function y2(d){var e=Ut(d,2);e!==null&&Id(e,d,2)}function Cn(d){var e=Ad();if(typeof d==="function"){var a=d;if(d=a(),at){sa(!0);try{a()}finally{sa(!1)}}}return e.memoizedState=e.baseState=d,e.queue={pending:null,lanes:0,dispatch:null,lastRenderedReducer:Ce,lastRenderedState:d},e}function Y2(d,e,a,t){return d.baseState=a,Sc(d,N,typeof t==="function"?t:Ce)}function zp(d,e,a,t,r){if(XU(d))throw Error(p(485));if(d=e.action,d!==null){var o={payload:r,action:d,next:null,isTransition:!0,status:"pending",value:null,reason:null,listeners:[],then:function(i){o.listeners.push(i)}};j.T!==null?a(!0):o.isTransition=!1,t(o),a=e.pending,a===null?(o.next=e.pending=o,z2(e,o)):(o.next=a.next,e.pending=a.next=o)}}function z2(d,e){var{action:a,payload:t}=e,r=d.state;if(e.isTransition){var o=j.T,i={};j.T=i;try{var U=a(r,t),n=j.S;n!==null&&n(i,U),SD(d,e,U)}catch(D){Mn(d,e,D)}finally{o!==null&&i.types!==null&&(o.types=i.types),j.T=o}}else try{o=a(r,t),SD(d,e,o)}catch(D){Mn(d,e,D)}}function SD(d,e,a){a!==null&&typeof a==="object"&&typeof a.then==="function"?a.then(function(t){ZD(d,e,t)},function(t){return Mn(d,e,t)}):ZD(d,e,a)}function ZD(d,e,a){e.status="fulfilled",e.value=a,S2(e),d.state=a,e=d.pending,e!==null&&(a=e.next,a===e?d.pending=null:(a=a.next,e.next=a,z2(d,a)))}function Mn(d,e,a){var t=d.pending;if(d.pending=null,t!==null){t=t.next;do e.status="rejected",e.reason=a,S2(e),e=e.next;while(e!==t)}d.action=null}function S2(d){d=d.listeners;for(var e=0;e<d.length;e++)(0,d[e])()}function Z2(d,e){return e}function CD(d,e){if(Z){var a=W.formState;if(a!==null){d:{var t=Q;if(Z){if(ed){e:{var r=ed;for(var o=re;r.nodeType!==8;){if(!o){r=null;break e}if(r=Ue(r.nextSibling),r===null){r=null;break e}}o=r.data,r=o==="F!"||o==="F"?r:null}if(r){ed=Ue(r.nextSibling),t=r.data==="F!";break d}}pa(t)}t=!1}t&&(e=a[0])}}return a=Ad(),a.memoizedState=a.baseState=e,t={pending:null,lanes:0,dispatch:null,lastRenderedReducer:Z2,lastRenderedState:e},a.queue=t,a=ru.bind(null,Q,t),t.dispatch=a,t=Cn(!1),o=Kc.bind(null,Q,!1,t.queue),t=Ad(),r={state:e,dispatch:null,action:d,pending:null},t.queue=r,a=zp.bind(null,Q,r,o,a),r.dispatch=a,t.memoizedState=d,[e,a,!1]}function MD(d){var e=Dd();return C2(e,N,d)}function C2(d,e,a){if(e=Sc(d,e,Z2)[0],d=Yi(Ce)[0],typeof e==="object"&&e!==null&&typeof e.then==="function")try{var t=Jo(e)}catch(i){if(i===ar)throw xU;throw i}else t=e;e=Dd();var r=e.queue,o=r.dispatch;return a!==e.memoizedState&&(Q.flags|=2048,Gt(9,{destroy:void 0},Sp.bind(null,r,a),null)),[t,o,d]}function Sp(d,e){d.action=e}function _D(d){var e=Dd(),a=N;if(a!==null)return C2(e,a,d);Dd(),e=e.memoizedState,a=Dd();var t=a.queue.dispatch;return a.memoizedState=d,[e,t,!1]}function Gt(d,e,a,t){return d={tag:d,create:a,deps:t,inst:e,next:null},e=Q.updateQueue,e===null&&(e=LU(),Q.updateQueue=e),a=e.lastEffect,a===null?e.lastEffect=d.next=d:(t=a.next,a.next=d,d.next=t,e.lastEffect=d),d}function M2(){return Dd().memoizedState}function zi(d,e,a,t){var r=Ad();Q.flags|=d,r.memoizedState=Gt(1|e,{destroy:void 0},a,t===void 0?null:t)}function jU(d,e,a,t){var r=Dd();t=t===void 0?null:t;var o=r.memoizedState.inst;N!==null&&t!==null&&Ic(t,N.memoizedState.deps)?r.memoizedState=Gt(e,o,a,t):(Q.flags|=d,r.memoizedState=Gt(1|e,o,a,t))}function KD(d,e){zi(8390656,8,d,e)}function Zc(d,e){jU(2048,8,d,e)}function Zp(d){Q.flags|=4;var e=Q.updateQueue;if(e===null)e=LU(),Q.updateQueue=e,e.events=[d];else{var a=e.events;a===null?e.events=[d]:a.push(d)}}function _2(d){var e=Dd().memoizedState;return Zp({ref:e,nextImpl:d}),function(){if((M&2)!==0)throw Error(p(440));return e.impl.apply(void 0,arguments)}}function K2(d,e){return jU(4,2,d,e)}function k2(d,e){return jU(4,4,d,e)}function G2(d,e){if(typeof e==="function"){d=d();var a=e(d);return function(){typeof a==="function"?a():e(null)}}if(e!==null&&e!==void 0)return d=d(),e.current=d,function(){e.current=null}}function w2(d,e,a){a=a!==null&&a!==void 0?a.concat([d]):null,jU(4,4,G2.bind(null,e,d),a)}function Cc(){}function q2(d,e){var a=Dd();e=e===void 0?null:e;var t=a.memoizedState;if(e!==null&&Ic(e,t[1]))return t[0];return a.memoizedState=[d,e],d}function N2(d,e){var a=Dd();e=e===void 0?null:e;var t=a.memoizedState;if(e!==null&&Ic(e,t[1]))return t[0];if(t=d(),at){sa(!0);try{d()}finally{sa(!1)}}return a.memoizedState=[t,e],t}function Mc(d,e,a){if(a===void 0||(Ze&1073741824)!==0&&(S&261930)===0)return d.memoizedState=e;return d.memoizedState=a,d=Qu(),Q.lanes|=d,Ha|=d,a}function W2(d,e,a,t){if(kd(a,e))return a;if(kt.current!==null)return d=Mc(d,a,t),kd(d,e)||(Td=!0),d;if((Ze&42)===0||(Ze&1073741824)!==0&&(S&261930)===0)return Td=!0,d.memoizedState=a;return d=Qu(),Q.lanes|=d,Ha|=d,e}function O2(d,e,a,t,r){var o=_.p;_.p=o!==0&&8>o?o:8;var i=j.T,U={};j.T=U,Kc(d,!1,e,a);try{var n=r(),D=j.S;if(D!==null&&D(U,n),n!==null&&typeof n==="object"&&typeof n.then==="function"){var T=Fp(n,t);Gr(d,e,T,ie(d))}else Gr(d,e,t,ie(d))}catch(R){Gr(d,e,{then:function(){},status:"rejected",reason:R},ie())}finally{_.p=o,i!==null&&U.types!==null&&(i.types=U.types),j.T=i}}function Cp(){}function _n(d,e,a,t){if(d.tag!==5)throw Error(p(476));var r=du(d).queue;O2(d,r,e,Ka,a===null?Cp:function(){return eu(d),a(t)})}function du(d){var e=d.memoizedState;if(e!==null)return e;e={memoizedState:Ka,baseState:Ka,baseQueue:null,queue:{pending:null,lanes:0,dispatch:null,lastRenderedReducer:Ce,lastRenderedState:Ka},next:null};var a={};return e.next={memoizedState:a,baseState:a,baseQueue:null,queue:{pending:null,lanes:0,dispatch:null,lastRenderedReducer:Ce,lastRenderedState:a},next:null},d.memoizedState=e,d=d.alternate,d!==null&&(d.memoizedState=e),e}function eu(d){var e=du(d);e.next===null&&(e=d.alternate.memoizedState),Gr(d,e.next.queue,{},ie())}function _c(){return gd(Do)}function au(){return Dd().memoizedState}function tu(){return Dd().memoizedState}function Mp(d){for(var e=d.return;e!==null;){switch(e.tag){case 24:case 3:var a=ie();d=qa(a);var t=Na(e,d,a);t!==null&&(Id(t,e,a),_r(t,e,a)),e={cache:xc()},d.payload=e;return}e=e.return}}function _p(d,e,a){var t=ie();a={lane:t,revertLane:0,gesture:null,action:a,hasEagerState:!1,eagerState:null,next:null},XU(d)?ou(e,a):(a=Ec(d,e,a,t),a!==null&&(Id(a,d,t),iu(a,e,t)))}function ru(d,e,a){var t=ie();Gr(d,e,a,t)}function Gr(d,e,a,t){var r={lane:t,revertLane:0,gesture:null,action:a,hasEagerState:!1,eagerState:null,next:null};if(XU(d))ou(e,r);else{var o=d.alternate;if(d.lanes===0&&(o===null||o.lanes===0)&&(o=e.lastRenderedReducer,o!==null))try{var i=e.lastRenderedState,U=o(i,a);if(r.hasEagerState=!0,r.eagerState=U,kd(U,i))return AU(d,e,r,0),W===null&&VU(),!1}catch(n){}finally{}if(a=Ec(d,e,r,t),a!==null)return Id(a,d,t),iu(a,e,t),!0}return!1}function Kc(d,e,a,t){if(t={lane:2,revertLane:e0(),gesture:null,action:t,hasEagerState:!1,eagerState:null,next:null},XU(d)){if(e)throw Error(p(479))}else e=Ec(d,a,t,2),e!==null&&Id(e,d,2)}function XU(d){var e=d.alternate;return d===Q||e!==null&&e===Q}function ou(d,e){St=iU=!0;var a=d.pending;a===null?e.next=e:(e.next=a.next,a.next=e),d.pending=e}function iu(d,e,a){if((a&4194048)!==0){var t=e.lanes;t&=d.pendingLanes,a|=t,e.lanes=a,Mf(d,a)}}var no={readContext:gd,use:vU,useCallback:Ud,useContext:Ud,useEffect:Ud,useImperativeHandle:Ud,useLayoutEffect:Ud,useInsertionEffect:Ud,useMemo:Ud,useReducer:Ud,useRef:Ud,useState:Ud,useDebugValue:Ud,useDeferredValue:Ud,useTransition:Ud,useSyncExternalStore:Ud,useId:Ud,useHostTransitionStatus:Ud,useFormState:Ud,useActionState:Ud,useOptimistic:Ud,useMemoCache:Ud,useCacheRefresh:Ud};no.useEffectEvent=Ud;var Uu={readContext:gd,use:vU,useCallback:function(d,e){return Ad().memoizedState=[d,e===void 0?null:e],d},useContext:gd,useEffect:KD,useImperativeHandle:function(d,e,a){a=a!==null&&a!==void 0?a.concat([d]):null,zi(4194308,4,G2.bind(null,e,d),a)},useLayoutEffect:function(d,e){return zi(4194308,4,d,e)},useInsertionEffect:function(d,e){zi(4,2,d,e)},useMemo:function(d,e){var a=Ad();e=e===void 0?null:e;var t=d();if(at){sa(!0);try{d()}finally{sa(!1)}}return a.memoizedState=[t,e],t},useReducer:function(d,e,a){var t=Ad();if(a!==void 0){var r=a(e);if(at){sa(!0);try{a(e)}finally{sa(!1)}}}else r=e;return t.memoizedState=t.baseState=r,d={pending:null,lanes:0,dispatch:null,lastRenderedReducer:d,lastRenderedState:r},t.queue=d,d=d.dispatch=_p.bind(null,Q,d),[t.memoizedState,d]},useRef:function(d){var e=Ad();return d={current:d},e.memoizedState=d},useState:function(d){d=Cn(d);var e=d.queue,a=ru.bind(null,Q,e);return e.dispatch=a,[d.memoizedState,a]},useDebugValue:Cc,useDeferredValue:function(d,e){var a=Ad();return Mc(a,d,e)},useTransition:function(){var d=Cn(!1);return d=O2.bind(null,Q,d.queue,!0,!1),Ad().memoizedState=d,[!1,d]},useSyncExternalStore:function(d,e,a){var t=Q,r=Ad();if(Z){if(a===void 0)throw Error(p(407));a=a()}else{if(a=e(),W===null)throw Error(p(349));(S&127)!==0||X2(t,e,a)}r.memoizedState=a;var o={value:a,getSnapshot:e};return r.queue=o,KD(Q2.bind(null,t,o,d),[d]),t.flags|=2048,Gt(9,{destroy:void 0},I2.bind(null,t,o,a,e),null),a},useId:function(){var d=Ad(),e=W.identifierPrefix;if(Z){var a=me,t=Re;a=(t&~(1<<32-Kd(t)-1)).toString(32)+a,e="_"+e+"R_"+a,a=UU++,0<a&&(e+="H"+a.toString(32)),e+="_"}else a=yp++,e="_"+e+"r_"+a.toString(32)+"_";return d.memoizedState=e},useHostTransitionStatus:_c,useFormState:CD,useActionState:CD,useOptimistic:function(d){var e=Ad();e.memoizedState=e.baseState=d;var a={pending:null,lanes:0,dispatch:null,lastRenderedReducer:null,lastRenderedState:null};return e.queue=a,e=Kc.bind(null,Q,!0,a),a.dispatch=e,[d,e]},useMemoCache:zc,useCacheRefresh:function(){return Ad().memoizedState=Mp.bind(null,Q)},useEffectEvent:function(d){var e=Ad(),a={impl:d};return e.memoizedState=a,function(){if((M&2)!==0)throw Error(p(440));return a.impl.apply(void 0,arguments)}}},kc={readContext:gd,use:vU,useCallback:q2,useContext:gd,useEffect:Zc,useImperativeHandle:w2,useInsertionEffect:K2,useLayoutEffect:k2,useMemo:N2,useReducer:Yi,useRef:M2,useState:function(){return Yi(Ce)},useDebugValue:Cc,useDeferredValue:function(d,e){var a=Dd();return W2(a,N.memoizedState,d,e)},useTransition:function(){var d=Yi(Ce)[0],e=Dd().memoizedState;return[typeof d==="boolean"?d:Jo(d),e]},useSyncExternalStore:j2,useId:au,useHostTransitionStatus:_c,useFormState:MD,useActionState:MD,useOptimistic:function(d,e){var a=Dd();return Y2(a,N,d,e)},useMemoCache:zc,useCacheRefresh:tu};kc.useEffectEvent=_2;var su={readContext:gd,use:vU,useCallback:q2,useContext:gd,useEffect:Zc,useImperativeHandle:w2,useInsertionEffect:K2,useLayoutEffect:k2,useMemo:N2,useReducer:Ws,useRef:M2,useState:function(){return Ws(Ce)},useDebugValue:Cc,useDeferredValue:function(d,e){var a=Dd();return N===null?Mc(a,d,e):W2(a,N.memoizedState,d,e)},useTransition:function(){var d=Ws(Ce)[0],e=Dd().memoizedState;return[typeof d==="boolean"?d:Jo(d),e]},useSyncExternalStore:j2,useId:au,useHostTransitionStatus:_c,useFormState:_D,useActionState:_D,useOptimistic:function(d,e){var a=Dd();if(N!==null)return Y2(a,N,d,e);return a.baseState=d,[d,a.queue.dispatch]},useMemoCache:zc,useCacheRefresh:tu};su.useEffectEvent=_2;function Os(d,e,a,t){e=d.memoizedState,a=a(t,e),a=a===null||a===void 0?e:ad({},e,a),d.memoizedState=a,d.lanes===0&&(d.updateQueue.baseState=a)}var Kn={enqueueSetState:function(d,e,a){d=d._reactInternals;var t=ie(),r=qa(t);r.payload=e,a!==void 0&&a!==null&&(r.callback=a),e=Na(d,r,t),e!==null&&(Id(e,d,t),_r(e,d,t))},enqueueReplaceState:function(d,e,a){d=d._reactInternals;var t=ie(),r=qa(t);r.tag=1,r.payload=e,a!==void 0&&a!==null&&(r.callback=a),e=Na(d,r,t),e!==null&&(Id(e,d,t),_r(e,d,t))},enqueueForceUpdate:function(d,e){d=d._reactInternals;var a=ie(),t=qa(a);t.tag=2,e!==void 0&&e!==null&&(t.callback=e),e=Na(d,t,a),e!==null&&(Id(e,d,a),_r(e,d,a))}};function kD(d,e,a,t,r,o,i){return d=d.stateNode,typeof d.shouldComponentUpdate==="function"?d.shouldComponentUpdate(t,o,i):e.prototype&&e.prototype.isPureReactComponent?!ro(a,t)||!ro(r,o):!0}function GD(d,e,a,t){d=e.state,typeof e.componentWillReceiveProps==="function"&&e.componentWillReceiveProps(a,t),typeof e.UNSAFE_componentWillReceiveProps==="function"&&e.UNSAFE_componentWillReceiveProps(a,t),e.state!==d&&Kn.enqueueReplaceState(e,e.state,null)}function tt(d,e){var a=e;if("ref"in e){a={};for(var t in e)t!=="ref"&&(a[t]=e[t])}if(d=d.defaultProps){a===e&&(a=ad({},a));for(var r in d)a[r]===void 0&&(a[r]=d[r])}return a}function Kp(d){Oi(d)}function kp(d){console.error(d)}function Gp(d){Oi(d)}function sU(d,e){try{var a=d.onUncaughtError;a(e.value,{componentStack:e.stack})}catch(t){setTimeout(function(){throw t})}}function wD(d,e,a){try{var t=d.onCaughtError;t(a.value,{componentStack:a.stack,errorBoundary:e.tag===1?e.stateNode:null})}catch(r){setTimeout(function(){throw r})}}function kn(d,e,a){return a=qa(a),a.tag=3,a.payload={element:null},a.callback=function(){sU(d,e)},a}function nu(d){return d=qa(d),d.tag=3,d}function cu(d,e,a,t){var r=a.type.getDerivedStateFromError;if(typeof r==="function"){var o=t.value;d.payload=function(){return r(o)},d.callback=function(){wD(e,a,t)}}var i=a.stateNode;i!==null&&typeof i.componentDidCatch==="function"&&(d.callback=function(){wD(e,a,t),typeof r!=="function"&&(ba===null?ba=new Set([this]):ba.add(this));var U=t.stack;this.componentDidCatch(t.value,{componentStack:U!==null?U:""})})}function wp(d,e,a,t,r){if(a.flags|=32768,t!==null&&typeof t==="object"&&typeof t.then==="function"){if(e=a.alternate,e!==null&&er(e,a,r,!0),a=Gd.current,a!==null){switch(a.tag){case 31:case 13:return oe===null?fU():a.alternate===null&&sd===0&&(sd=3),a.flags&=-257,a.flags|=65536,a.lanes=r,t===tU?a.flags|=16384:(e=a.updateQueue,e===null?a.updateQueue=new Set([t]):e.add(t),ln(d,t,r)),!1;case 22:return a.flags|=65536,t===tU?a.flags|=16384:(e=a.updateQueue,e===null?(e={transitions:null,markerInstances:null,retryQueue:new Set([t])},a.updateQueue=e):(a=e.retryQueue,a===null?e.retryQueue=new Set([t]):a.add(t)),ln(d,t,r)),!1}throw Error(p(435,a.tag))}return ln(d,t,r),fU(),!1}if(Z)return e=Gd.current,e!==null?((e.flags&65536)===0&&(e.flags|=256),e.flags|=65536,e.lanes=r,t!==Xn&&(d=Error(p(422),{cause:t}),io(te(d,a)))):(t!==Xn&&(e=Error(p(423),{cause:t}),io(te(e,a))),d=d.current.alternate,d.flags|=65536,r&=-r,d.lanes|=r,t=te(t,a),r=kn(d.stateNode,t,r),Ns(d,r),sd!==4&&(sd=2)),!1;var o=Error(p(520),{cause:t});if(o=te(o,a),Nr===null?Nr=[o]:Nr.push(o),sd!==4&&(sd=2),e===null)return!0;t=te(t,a),a=e;do{switch(a.tag){case 3:return a.flags|=65536,d=r&-r,a.lanes|=d,d=kn(a.stateNode,t,d),Ns(a,d),!1;case 1:if(e=a.type,o=a.stateNode,(a.flags&128)===0&&(typeof e.getDerivedStateFromError==="function"||o!==null&&typeof o.componentDidCatch==="function"&&(ba===null||!ba.has(o))))return a.flags|=65536,r&=-r,a.lanes|=r,r=nu(r),cu(r,d,a,t),Ns(a,r),!1}a=a.return}while(a!==null);return!1}var Gc=Error(p(461)),Td=!1;function Jd(d,e,a,t){e.child=d===null?B2(e,null,a,t):et(e,d.child,a,t)}function qD(d,e,a,t,r){a=a.render;var o=e.ref;if("ref"in t){var i={};for(var U in t)U!=="ref"&&(i[U]=t[U])}else i=t;if(dt(e),t=Qc(d,e,a,i,o,r),U=Fc(),d!==null&&!Td)return yc(d,e,r),Me(d,e,r);return Z&&U&&Vc(e),e.flags|=1,Jd(d,e,t,r),e.child}function ND(d,e,a,t,r){if(d===null){var o=a.type;if(typeof o==="function"&&!Bc(o)&&o.defaultProps===void 0&&a.compare===null)return e.tag=15,e.type=o,lu(d,e,o,t,r);return d=Fi(a.type,null,t,e,e.mode,r),d.ref=e.ref,d.return=e,e.child=d}if(o=d.child,!wc(d,r)){var i=o.memoizedProps;if(a=a.compare,a=a!==null?a:ro,a(i,t)&&d.ref===e.ref)return Me(d,e,r)}return e.flags|=1,d=ye(o,t),d.ref=e.ref,d.return=e,e.child=d}function lu(d,e,a,t,r){if(d!==null){var o=d.memoizedProps;if(ro(o,t)&&d.ref===e.ref)if(Td=!1,e.pendingProps=t=o,wc(d,r))(d.flags&131072)!==0&&(Td=!0);else return e.lanes=d.lanes,Me(d,e,r)}return Gn(d,e,a,t,r)}function Du(d,e,a,t){var r=t.children,o=d!==null?d.memoizedState:null;if(d===null&&e.stateNode===null&&(e.stateNode={_visibility:1,_pendingMarkers:null,_retryCache:null,_transitions:null}),t.mode==="hidden"){if((e.flags&128)!==0){if(o=o!==null?o.baseLanes|a:a,d!==null){t=e.child=d.child;for(r=0;t!==null;)r=r|t.lanes|t.childLanes,t=t.sibling;t=r&~o}else t=0,e.child=null;return WD(d,e,o,a,t)}if((a&536870912)!==0)e.memoizedState={baseLanes:0,cachePool:null},d!==null&&yi(e,o!==null?o.cachePool:null),o!==null?zD(e,o):Sn(),x2(e);else return t=e.lanes=536870912,WD(d,e,o!==null?o.baseLanes|a:a,a,t)}else o!==null?(yi(e,o.cachePool),zD(e,o),ia(e),e.memoizedState=null):(d!==null&&yi(e,null),Sn(),ia(e));return Jd(d,e,r,a),e.child}function Fr(d,e){return d!==null&&d.tag===22||e.stateNode!==null||(e.stateNode={_visibility:1,_pendingMarkers:null,_retryCache:null,_transitions:null}),e.sibling}function WD(d,e,a,t,r){var o=Lc();return o=o===null?null:{parent:bd._currentValue,pool:o},e.memoizedState={baseLanes:a,cachePool:o},d!==null&&yi(e,null),Sn(),x2(e),d!==null&&er(d,e,t,!0),e.childLanes=r,null}function Si(d,e){return e=nU({mode:e.mode,children:e.children},d.mode),e.ref=d.ref,d.child=e,e.return=d,e}function OD(d,e,a){return et(e,d.child,null,a),d=Si(e,e.pendingProps),d.flags|=2,Sd(e),e.memoizedState=null,d}function qp(d,e,a){var t=e.pendingProps,r=(e.flags&128)!==0;if(e.flags&=-129,d===null){if(Z){if(t.mode==="hidden")return d=Si(e,t),e.lanes=536870912,Fr(null,d);if(Zn(e),(d=ed)?(d=o1(d,re),d=d!==null&&d.data==="&"?d:null,d!==null&&(e.memoizedState={dehydrated:d,treeContext:ma!==null?{id:Re,overflow:me}:null,retryLane:536870912,hydrationErrors:null},a=m2(d),a.return=e,e.child=a,$d=e,ed=null)):d=null,d===null)throw pa(e);return e.lanes=536870912,null}return Si(e,t)}var o=d.memoizedState;if(o!==null){var i=o.dehydrated;if(Zn(e),r)if(e.flags&256)e.flags&=-257,e=OD(d,e,a);else if(e.memoizedState!==null)e.child=d.child,e.flags|=128,e=null;else throw Error(p(558));else if(Td||er(d,e,a,!1),r=(a&d.childLanes)!==0,Td||r){if(t=W,t!==null&&(i=_f(t,a),i!==0&&i!==o.retryLane))throw o.retryLane=i,Ut(d,i),Id(t,d,i),Gc;fU(),e=OD(d,e,a)}else d=o.treeContext,ed=Ue(i.nextSibling),$d=e,Z=!0,ua=null,re=!1,d!==null&&J2(e,d),e=Si(e,t),e.flags|=4096;return e}return d=ye(d.child,{mode:t.mode,children:t.children}),d.ref=e.ref,e.child=d,d.return=e,d}function Zi(d,e){var a=e.ref;if(a===null)d!==null&&d.ref!==null&&(e.flags|=4194816);else{if(typeof a!=="function"&&typeof a!=="object")throw Error(p(284));if(d===null||d.ref!==a)e.flags|=4194816}}function Gn(d,e,a,t,r){if(dt(e),a=Qc(d,e,a,t,void 0,r),t=Fc(),d!==null&&!Td)return yc(d,e,r),Me(d,e,r);return Z&&t&&Vc(e),e.flags|=1,Jd(d,e,a,r),e.child}function df(d,e,a,t,r,o){if(dt(e),e.updateQueue=null,a=v2(e,t,a,r),L2(d),t=Fc(),d!==null&&!Td)return yc(d,e,o),Me(d,e,o);return Z&&t&&Vc(e),e.flags|=1,Jd(d,e,a,o),e.child}function ef(d,e,a,t,r){if(dt(e),e.stateNode===null){var o=vt,i=a.contextType;typeof i==="object"&&i!==null&&(o=gd(i)),o=new a(t,o),e.memoizedState=o.state!==null&&o.state!==void 0?o.state:null,o.updater=Kn,e.stateNode=o,o._reactInternals=e,o=e.stateNode,o.props=t,o.state=e.memoizedState,o.refs={},jc(e),i=a.contextType,o.context=typeof i==="object"&&i!==null?gd(i):vt,o.state=e.memoizedState,i=a.getDerivedStateFromProps,typeof i==="function"&&(Os(e,a,i,t),o.state=e.memoizedState),typeof a.getDerivedStateFromProps==="function"||typeof o.getSnapshotBeforeUpdate==="function"||typeof o.UNSAFE_componentWillMount!=="function"&&typeof o.componentWillMount!=="function"||(i=o.state,typeof o.componentWillMount==="function"&&o.componentWillMount(),typeof o.UNSAFE_componentWillMount==="function"&&o.UNSAFE_componentWillMount(),i!==o.state&&Kn.enqueueReplaceState(o,o.state,null),kr(e,t,o,r),Kr(),o.state=e.memoizedState),typeof o.componentDidMount==="function"&&(e.flags|=4194308),t=!0}else if(d===null){o=e.stateNode;var U=e.memoizedProps,n=tt(a,U);o.props=n;var D=o.context,T=a.contextType;i=vt,typeof T==="object"&&T!==null&&(i=gd(T));var R=a.getDerivedStateFromProps;T=typeof R==="function"||typeof o.getSnapshotBeforeUpdate==="function",U=e.pendingProps!==U,T||typeof o.UNSAFE_componentWillReceiveProps!=="function"&&typeof o.componentWillReceiveProps!=="function"||(U||D!==i)&&GD(e,o,t,i),ta=!1;var c=e.memoizedState;o.state=c,kr(e,t,o,r),Kr(),D=e.memoizedState,U||c!==D||ta?(typeof R==="function"&&(Os(e,a,R,t),D=e.memoizedState),(n=ta||kD(e,a,n,t,c,D,i))?(T||typeof o.UNSAFE_componentWillMount!=="function"&&typeof o.componentWillMount!=="function"||(typeof o.componentWillMount==="function"&&o.componentWillMount(),typeof o.UNSAFE_componentWillMount==="function"&&o.UNSAFE_componentWillMount()),typeof o.componentDidMount==="function"&&(e.flags|=4194308)):(typeof o.componentDidMount==="function"&&(e.flags|=4194308),e.memoizedProps=t,e.memoizedState=D),o.props=t,o.state=D,o.context=i,t=n):(typeof o.componentDidMount==="function"&&(e.flags|=4194308),t=!1)}else{o=e.stateNode,Yn(d,e),i=e.memoizedProps,T=tt(a,i),o.props=T,R=e.pendingProps,c=o.context,D=a.contextType,n=vt,typeof D==="object"&&D!==null&&(n=gd(D)),U=a.getDerivedStateFromProps,(D=typeof U==="function"||typeof o.getSnapshotBeforeUpdate==="function")||typeof o.UNSAFE_componentWillReceiveProps!=="function"&&typeof o.componentWillReceiveProps!=="function"||(i!==R||c!==n)&&GD(e,o,t,n),ta=!1,c=e.memoizedState,o.state=c,kr(e,t,o,r),Kr();var P=e.memoizedState;i!==R||c!==P||ta||d!==null&&d.dependencies!==null&&aU(d.dependencies)?(typeof U==="function"&&(Os(e,a,U,t),P=e.memoizedState),(T=ta||kD(e,a,T,t,c,P,n)||d!==null&&d.dependencies!==null&&aU(d.dependencies))?(D||typeof o.UNSAFE_componentWillUpdate!=="function"&&typeof o.componentWillUpdate!=="function"||(typeof o.componentWillUpdate==="function"&&o.componentWillUpdate(t,P,n),typeof o.UNSAFE_componentWillUpdate==="function"&&o.UNSAFE_componentWillUpdate(t,P,n)),typeof o.componentDidUpdate==="function"&&(e.flags|=4),typeof o.getSnapshotBeforeUpdate==="function"&&(e.flags|=1024)):(typeof o.componentDidUpdate!=="function"||i===d.memoizedProps&&c===d.memoizedState||(e.flags|=4),typeof o.getSnapshotBeforeUpdate!=="function"||i===d.memoizedProps&&c===d.memoizedState||(e.flags|=1024),e.memoizedProps=t,e.memoizedState=P),o.props=t,o.state=P,o.context=n,t=T):(typeof o.componentDidUpdate!=="function"||i===d.memoizedProps&&c===d.memoizedState||(e.flags|=4),typeof o.getSnapshotBeforeUpdate!=="function"||i===d.memoizedProps&&c===d.memoizedState||(e.flags|=1024),t=!1)}return o=t,Zi(d,e),t=(e.flags&128)!==0,o||t?(o=e.stateNode,a=t&&typeof a.getDerivedStateFromError!=="function"?null:o.render(),e.flags|=1,d!==null&&t?(e.child=et(e,d.child,null,r),e.child=et(e,null,a,r)):Jd(d,e,a,r),e.memoizedState=o.state,d=e.child):d=Me(d,e,r),d}function af(d,e,a,t){return Oa(),e.flags|=256,Jd(d,e,a,t),e.child}var dn={dehydrated:null,treeContext:null,retryLane:0,hydrationErrors:null};function en(d){return{baseLanes:d,cachePool:$2()}}function an(d,e,a){return d=d!==null?d.childLanes&~a:0,e&&(d|=Cd),d}function fu(d,e,a){var t=e.pendingProps,r=!1,o=(e.flags&128)!==0,i;if((i=o)||(i=d!==null&&d.memoizedState===null?!1:(ld.current&2)!==0),i&&(r=!0,e.flags&=-129),i=(e.flags&32)!==0,e.flags&=-33,d===null){if(Z){if(r?oa(e):ia(e),(d=ed)?(d=o1(d,re),d=d!==null&&d.data!=="&"?d:null,d!==null&&(e.memoizedState={dehydrated:d,treeContext:ma!==null?{id:Re,overflow:me}:null,retryLane:536870912,hydrationErrors:null},a=m2(d),a.return=e,e.child=a,$d=e,ed=null)):d=null,d===null)throw pa(e);return cc(d)?e.lanes=32:e.lanes=536870912,null}var U=t.children;if(t=t.fallback,r)return ia(e),r=e.mode,U=nU({mode:"hidden",children:U},r),t=ka(t,r,a,null),U.return=e,t.return=e,U.sibling=t,e.child=U,t=e.child,t.memoizedState=en(a),t.childLanes=an(d,i,a),e.memoizedState=dn,Fr(null,t);return oa(e),wn(e,U)}var n=d.memoizedState;if(n!==null&&(U=n.dehydrated,U!==null)){if(o)e.flags&256?(oa(e),e.flags&=-257,e=tn(d,e,a)):e.memoizedState!==null?(ia(e),e.child=d.child,e.flags|=128,e=null):(ia(e),U=t.fallback,r=e.mode,t=nU({mode:"visible",children:t.children},r),U=ka(U,r,a,null),U.flags|=2,t.return=e,U.return=e,t.sibling=U,e.child=t,et(e,d.child,null,a),t=e.child,t.memoizedState=en(a),t.childLanes=an(d,i,a),e.memoizedState=dn,e=Fr(null,t));else if(oa(e),cc(U)){if(i=U.nextSibling&&U.nextSibling.dataset,i)var D=i.dgst;i=D,t=Error(p(419)),t.stack="",t.digest=i,io({value:t,source:null,stack:null}),e=tn(d,e,a)}else if(Td||er(d,e,a,!1),i=(a&d.childLanes)!==0,Td||i){if(i=W,i!==null&&(t=_f(i,a),t!==0&&t!==n.retryLane))throw n.retryLane=t,Ut(d,t),Id(i,d,t),Gc;nc(U)||fU(),e=tn(d,e,a)}else nc(U)?(e.flags|=192,e.child=d.child,e=null):(d=n.treeContext,ed=Ue(U.nextSibling),$d=e,Z=!0,ua=null,re=!1,d!==null&&J2(e,d),e=wn(e,t.children),e.flags|=4096);return e}if(r)return ia(e),U=t.fallback,r=e.mode,n=d.child,D=n.sibling,t=ye(n,{mode:"hidden",children:t.children}),t.subtreeFlags=n.subtreeFlags&65011712,D!==null?U=ye(D,U):(U=ka(U,r,a,null),U.flags|=2),U.return=e,t.return=e,t.sibling=U,e.child=t,Fr(null,t),t=e.child,U=d.child.memoizedState,U===null?U=en(a):(r=U.cachePool,r!==null?(n=bd._currentValue,r=r.parent!==n?{parent:n,pool:n}:r):r=$2(),U={baseLanes:U.baseLanes|a,cachePool:r}),t.memoizedState=U,t.childLanes=an(d,i,a),e.memoizedState=dn,Fr(d.child,t);return oa(e),a=d.child,d=a.sibling,a=ye(a,{mode:"visible",children:t.children}),a.return=e,a.sibling=null,d!==null&&(i=e.deletions,i===null?(e.deletions=[d],e.flags|=16):i.push(d)),e.child=a,e.memoizedState=null,a}function wn(d,e){return e=nU({mode:"visible",children:e},d.mode),e.return=d,d.child=e}function nU(d,e){return d=Zd(22,d,null,e),d.lanes=0,d}function tn(d,e,a){return et(e,d.child,null,a),d=wn(e,e.pendingProps.children),d.flags|=2,e.memoizedState=null,d}function tf(d,e,a){d.lanes|=e;var t=d.alternate;t!==null&&(t.lanes|=e),Qn(d.return,e,a)}function rn(d,e,a,t,r,o){var i=d.memoizedState;i===null?d.memoizedState={isBackwards:e,rendering:null,renderingStartTime:0,last:t,tail:a,tailMode:r,treeForkCount:o}:(i.isBackwards=e,i.rendering=null,i.renderingStartTime=0,i.last=t,i.tail=a,i.tailMode=r,i.treeForkCount=o)}function uu(d,e,a){var t=e.pendingProps,r=t.revealOrder,o=t.tail;t=t.children;var i=ld.current,U=(i&2)!==0;if(U?(i=i&1|2,e.flags|=128):i&=1,O(ld,i),Jd(d,e,t,a),t=Z?oo:0,!U&&d!==null&&(d.flags&128)!==0)d:for(d=e.child;d!==null;){if(d.tag===13)d.memoizedState!==null&&tf(d,a,e);else if(d.tag===19)tf(d,a,e);else if(d.child!==null){d.child.return=d,d=d.child;continue}if(d===e)break d;for(;d.sibling===null;){if(d.return===null||d.return===e)break d;d=d.return}d.sibling.return=d.return,d=d.sibling}switch(r){case"forwards":a=e.child;for(r=null;a!==null;)d=a.alternate,d!==null&&oU(d)===null&&(r=a),a=a.sibling;a=r,a===null?(r=e.child,e.child=null):(r=a.sibling,a.sibling=null),rn(e,!1,r,a,o,t);break;case"backwards":case"unstable_legacy-backwards":a=null,r=e.child;for(e.child=null;r!==null;){if(d=r.alternate,d!==null&&oU(d)===null){e.child=r;break}d=r.sibling,r.sibling=a,a=r,r=d}rn(e,!0,a,null,o,t);break;case"together":rn(e,!1,null,null,void 0,t);break;default:e.memoizedState=null}return e.child}function Me(d,e,a){if(d!==null&&(e.dependencies=d.dependencies),Ha|=e.lanes,(a&e.childLanes)===0)if(d!==null){if(er(d,e,a,!1),(a&e.childLanes)===0)return null}else return null;if(d!==null&&e.child!==d.child)throw Error(p(153));if(e.child!==null){d=e.child,a=ye(d,d.pendingProps),e.child=a;for(a.return=e;d.sibling!==null;)d=d.sibling,a=a.sibling=ye(d,d.pendingProps),a.return=e;a.sibling=null}return e.child}function wc(d,e){if((d.lanes&e)!==0)return!0;return d=d.dependencies,d!==null&&aU(d)?!0:!1}function Np(d,e,a){switch(e.tag){case 3:wi(e,e.stateNode.containerInfo),ra(e,bd,d.memoizedState.cache),Oa();break;case 27:case 5:Hn(e);break;case 4:wi(e,e.stateNode.containerInfo);break;case 10:ra(e,e.type,e.memoizedProps.value);break;case 31:if(e.memoizedState!==null)return e.flags|=128,Zn(e),null;break;case 13:var t=e.memoizedState;if(t!==null){if(t.dehydrated!==null)return oa(e),e.flags|=128,null;if((a&e.child.childLanes)!==0)return fu(d,e,a);return oa(e),d=Me(d,e,a),d!==null?d.sibling:null}oa(e);break;case 19:var r=(d.flags&128)!==0;if(t=(a&e.childLanes)!==0,t||(er(d,e,a,!1),t=(a&e.childLanes)!==0),r){if(t)return uu(d,e,a);e.flags|=128}if(r=e.memoizedState,r!==null&&(r.rendering=null,r.tail=null,r.lastEffect=null),O(ld,ld.current),t)break;else return null;case 22:return e.lanes=0,Du(d,e,a,e.pendingProps);case 24:ra(e,bd,d.memoizedState.cache)}return Me(d,e,a)}function bu(d,e,a){if(d!==null)if(d.memoizedProps!==e.pendingProps)Td=!0;else{if(!wc(d,a)&&(e.flags&128)===0)return Td=!1,Np(d,e,a);Td=(d.flags&131072)!==0?!0:!1}else Td=!1,Z&&(e.flags&1048576)!==0&&p2(e,oo,e.index);switch(e.lanes=0,e.tag){case 16:d:{var t=e.pendingProps;if(d=Ma(e.elementType),e.type=d,typeof d==="function")Bc(d)?(t=tt(d,t),e.tag=1,e=ef(null,e,d,t,a)):(e.tag=0,e=Gn(null,e,d,t,a));else{if(d!==void 0&&d!==null){var r=d.$$typeof;if(r===uc){e.tag=11,e=qD(null,e,d,t,a);break d}else if(r===bc){e.tag=14,e=ND(null,e,d,t,a);break d}}throw e=pn(d)||d,Error(p(306,e,""))}}return e;case 0:return Gn(d,e,e.type,e.pendingProps,a);case 1:return t=e.type,r=tt(t,e.pendingProps),ef(d,e,t,r,a);case 3:d:{if(wi(e,e.stateNode.containerInfo),d===null)throw Error(p(387));t=e.pendingProps;var o=e.memoizedState;r=o.element,Yn(d,e),kr(e,t,null,a);var i=e.memoizedState;if(t=i.cache,ra(e,bd,t),t!==o.cache&&Fn(e,[bd],a,!0),Kr(),t=i.element,o.isDehydrated)if(o={element:t,isDehydrated:!1,cache:i.cache},e.updateQueue.baseState=o,e.memoizedState=o,e.flags&256){e=af(d,e,t,a);break d}else if(t!==r){r=te(Error(p(424)),e),io(r),e=af(d,e,t,a);break d}else{switch(d=e.stateNode.containerInfo,d.nodeType){case 9:d=d.body;break;default:d=d.nodeName==="HTML"?d.ownerDocument.body:d}ed=Ue(d.firstChild),$d=e,Z=!0,ua=null,re=!0,a=B2(e,null,t,a);for(e.child=a;a;)a.flags=a.flags&-3|4096,a=a.sibling}else{if(Oa(),t===r){e=Me(d,e,a);break d}Jd(d,e,t,a)}e=e.child}return e;case 26:return Zi(d,e),d===null?(a=$f(e.type,null,e.pendingProps,null))?e.memoizedState=a:Z||(a=e.type,d=e.pendingProps,t=hU(fa.current).createElement(a),t[Hd]=e,t[Qd]=d,Ed(t,a,d),Rd(t),e.stateNode=t):e.memoizedState=$f(e.type,d.memoizedProps,e.pendingProps,d.memoizedState),null;case 27:return Hn(e),d===null&&Z&&(t=e.stateNode=i1(e.type,e.pendingProps,fa.current),$d=e,re=!0,r=ed,ga(e.type)?(lc=r,ed=Ue(t.firstChild)):ed=r),Jd(d,e,e.pendingProps.children,a),Zi(d,e),d===null&&(e.flags|=4194304),e.child;case 5:if(d===null&&Z){if(r=t=ed)t=gJ(t,e.type,e.pendingProps,re),t!==null?(e.stateNode=t,$d=e,ed=Ue(t.firstChild),re=!1,r=!0):r=!1;r||pa(e)}return Hn(e),r=e.type,o=e.pendingProps,i=d!==null?d.memoizedProps:null,t=o.children,Uc(r,o)?t=null:i!==null&&Uc(r,i)&&(e.flags|=32),e.memoizedState!==null&&(r=Qc(d,e,Yp,null,null,a),Do._currentValue=r),Zi(d,e),Jd(d,e,t,a),e.child;case 6:if(d===null&&Z){if(d=a=ed)a=EJ(a,e.pendingProps,re),a!==null?(e.stateNode=a,$d=e,ed=null,d=!0):d=!1;d||pa(e)}return null;case 13:return fu(d,e,a);case 4:return wi(e,e.stateNode.containerInfo),t=e.pendingProps,d===null?e.child=et(e,null,t,a):Jd(d,e,t,a),e.child;case 11:return qD(d,e,e.type,e.pendingProps,a);case 7:return Jd(d,e,e.pendingProps,a),e.child;case 8:return Jd(d,e,e.pendingProps.children,a),e.child;case 12:return Jd(d,e,e.pendingProps.children,a),e.child;case 10:return t=e.pendingProps,ra(e,e.type,t.value),Jd(d,e,t.children,a),e.child;case 9:return r=e.type._context,t=e.pendingProps.children,dt(e),r=gd(r),t=t(r),e.flags|=1,Jd(d,e,t,a),e.child;case 14:return ND(d,e,e.type,e.pendingProps,a);case 15:return lu(d,e,e.type,e.pendingProps,a);case 19:return uu(d,e,a);case 31:return qp(d,e,a);case 22:return Du(d,e,a,e.pendingProps);case 24:return dt(e),t=gd(bd),d===null?(r=Lc(),r===null&&(r=W,o=xc(),r.pooledCache=o,o.refCount++,o!==null&&(r.pooledCacheLanes|=a),r=o),e.memoizedState={parent:t,cache:r},jc(e),ra(e,bd,r)):((d.lanes&a)!==0&&(Yn(d,e),kr(e,null,null,a),Kr()),r=d.memoizedState,o=e.memoizedState,r.parent!==t?(r={parent:t,cache:t},e.memoizedState=r,e.lanes===0&&(e.memoizedState=e.updateQueue.baseState=r),ra(e,bd,t)):(t=o.cache,ra(e,bd,t),t!==r.cache&&Fn(e,[bd],a,!0))),Jd(d,e,e.pendingProps.children,a),e.child;case 29:throw e.pendingProps}throw Error(p(156,e.tag))}function Ae(d){d.flags|=4}function on(d,e,a,t,r){if(e=(d.mode&32)!==0)e=!1;if(e){if(d.flags|=16777216,(r&335544128)===r)if(d.stateNode.complete)d.flags|=8192;else if(Yu())d.flags|=8192;else throw wa=tU,vc}else d.flags&=-16777217}function rf(d,e){if(e.type!=="stylesheet"||(e.state.loading&4)!==0)d.flags&=-16777217;else if(d.flags|=16777216,!n1(e))if(Yu())d.flags|=8192;else throw wa=tU,vc}function Bi(d,e){e!==null&&(d.flags|=4),d.flags&16384&&(e=d.tag!==22?Zf():536870912,d.lanes|=e,wt|=e)}function Ar(d,e){if(!Z)switch(d.tailMode){case"hidden":e=d.tail;for(var a=null;e!==null;)e.alternate!==null&&(a=e),e=e.sibling;a===null?d.tail=null:a.sibling=null;break;case"collapsed":a=d.tail;for(var t=null;a!==null;)a.alternate!==null&&(t=a),a=a.sibling;t===null?e||d.tail===null?d.tail=null:d.tail.sibling=null:t.sibling=null}}function dd(d){var e=d.alternate!==null&&d.alternate.child===d.child,a=0,t=0;if(e)for(var r=d.child;r!==null;)a|=r.lanes|r.childLanes,t|=r.subtreeFlags&65011712,t|=r.flags&65011712,r.return=d,r=r.sibling;else for(r=d.child;r!==null;)a|=r.lanes|r.childLanes,t|=r.subtreeFlags,t|=r.flags,r.return=d,r=r.sibling;return d.subtreeFlags|=t,d.childLanes=a,e}function Wp(d,e,a){var t=e.pendingProps;switch(Ac(e),e.tag){case 16:case 15:case 0:case 11:case 7:case 8:case 12:case 9:case 14:return dd(e),null;case 1:return dd(e),null;case 3:if(a=e.stateNode,t=null,d!==null&&(t=d.memoizedState.cache),e.memoizedState.cache!==t&&(e.flags|=2048),Ye(bd),Ct(),a.pendingContext&&(a.context=a.pendingContext,a.pendingContext=null),d===null||d.child===null)Rt(e)?Ae(e):d===null||d.memoizedState.isDehydrated&&(e.flags&256)===0||(e.flags|=1024,qs());return dd(e),null;case 26:var{type:r,memoizedState:o}=e;return d===null?(Ae(e),o!==null?(dd(e),rf(e,o)):(dd(e),on(e,r,null,t,a))):o?o!==d.memoizedState?(Ae(e),dd(e),rf(e,o)):(dd(e),e.flags&=-16777217):(d=d.memoizedProps,d!==t&&Ae(e),dd(e),on(e,r,d,t,a)),null;case 27:if(qi(e),a=fa.current,r=e.type,d!==null&&e.stateNode!=null)d.memoizedProps!==t&&Ae(e);else{if(!t){if(e.stateNode===null)throw Error(p(166));return dd(e),null}d=Je.current,Rt(e)?jD(e,d):(d=i1(r,t,a),e.stateNode=d,Ae(e))}return dd(e),null;case 5:if(qi(e),r=e.type,d!==null&&e.stateNode!=null)d.memoizedProps!==t&&Ae(e);else{if(!t){if(e.stateNode===null)throw Error(p(166));return dd(e),null}if(o=Je.current,Rt(e))jD(e,o);else{var i=hU(fa.current);switch(o){case 1:o=i.createElementNS("http://www.w3.org/2000/svg",r);break;case 2:o=i.createElementNS("http://www.w3.org/1998/Math/MathML",r);break;default:switch(r){case"svg":o=i.createElementNS("http://www.w3.org/2000/svg",r);break;case"math":o=i.createElementNS("http://www.w3.org/1998/Math/MathML",r);break;case"script":o=i.createElement("div"),o.innerHTML="<script></script>",o=o.removeChild(o.firstChild);break;case"select":o=typeof t.is==="string"?i.createElement("select",{is:t.is}):i.createElement("select"),t.multiple?o.multiple=!0:t.size&&(o.size=t.size);break;default:o=typeof t.is==="string"?i.createElement(r,{is:t.is}):i.createElement(r)}}o[Hd]=e,o[Qd]=t;d:for(i=e.child;i!==null;){if(i.tag===5||i.tag===6)o.appendChild(i.stateNode);else if(i.tag!==4&&i.tag!==27&&i.child!==null){i.child.return=i,i=i.child;continue}if(i===e)break d;for(;i.sibling===null;){if(i.return===null||i.return===e)break d;i=i.return}i.sibling.return=i.return,i=i.sibling}e.stateNode=o;d:switch(Ed(o,r,t),r){case"button":case"input":case"select":case"textarea":t=!!t.autoFocus;break d;case"img":t=!0;break d;default:t=!1}t&&Ae(e)}}return dd(e),on(e,e.type,d===null?null:d.memoizedProps,e.pendingProps,a),null;case 6:if(d&&e.stateNode!=null)d.memoizedProps!==t&&Ae(e);else{if(typeof t!=="string"&&e.stateNode===null)throw Error(p(166));if(d=fa.current,Rt(e)){if(d=e.stateNode,a=e.memoizedProps,t=null,r=$d,r!==null)switch(r.tag){case 27:case 5:t=r.memoizedProps}d[Hd]=e,d=d.nodeValue===a||t!==null&&t.suppressHydrationWarning===!0||a1(d.nodeValue,a)?!0:!1,d||pa(e,!0)}else d=hU(d).createTextNode(t),d[Hd]=e,e.stateNode=d}return dd(e),null;case 31:if(a=e.memoizedState,d===null||d.memoizedState!==null){if(t=Rt(e),a!==null){if(d===null){if(!t)throw Error(p(318));if(d=e.memoizedState,d=d!==null?d.dehydrated:null,!d)throw Error(p(557));d[Hd]=e}else Oa(),(e.flags&128)===0&&(e.memoizedState=null),e.flags|=4;dd(e),d=!1}else a=qs(),d!==null&&d.memoizedState!==null&&(d.memoizedState.hydrationErrors=a),d=!0;if(!d){if(e.flags&256)return Sd(e),e;return Sd(e),null}if((e.flags&128)!==0)throw Error(p(558))}return dd(e),null;case 13:if(t=e.memoizedState,d===null||d.memoizedState!==null&&d.memoizedState.dehydrated!==null){if(r=Rt(e),t!==null&&t.dehydrated!==null){if(d===null){if(!r)throw Error(p(318));if(r=e.memoizedState,r=r!==null?r.dehydrated:null,!r)throw Error(p(317));r[Hd]=e}else Oa(),(e.flags&128)===0&&(e.memoizedState=null),e.flags|=4;dd(e),r=!1}else r=qs(),d!==null&&d.memoizedState!==null&&(d.memoizedState.hydrationErrors=r),r=!0;if(!r){if(e.flags&256)return Sd(e),e;return Sd(e),null}}if(Sd(e),(e.flags&128)!==0)return e.lanes=a,e;return a=t!==null,d=d!==null&&d.memoizedState!==null,a&&(t=e.child,r=null,t.alternate!==null&&t.alternate.memoizedState!==null&&t.alternate.memoizedState.cachePool!==null&&(r=t.alternate.memoizedState.cachePool.pool),o=null,t.memoizedState!==null&&t.memoizedState.cachePool!==null&&(o=t.memoizedState.cachePool.pool),o!==r&&(t.flags|=2048)),a!==d&&a&&(e.child.flags|=8192),Bi(e,e.updateQueue),dd(e),null;case 4:return Ct(),d===null&&d1(e.stateNode.containerInfo),dd(e),null;case 10:return Ye(e.type),dd(e),null;case 19:if(md(ld),t=e.memoizedState,t===null)return dd(e),null;if(r=(e.flags&128)!==0,o=t.rendering,o===null)if(r)Ar(t,!1);else{if(sd!==0||d!==null&&(d.flags&128)!==0)for(d=e.child;d!==null;){if(o=oU(d),o!==null){e.flags|=128,Ar(t,!1),d=o.updateQueue,e.updateQueue=d,Bi(e,d),e.subtreeFlags=0,d=a;for(a=e.child;a!==null;)R2(a,d),a=a.sibling;return O(ld,ld.current&1|2),Z&&je(e,t.treeForkCount),e.child}d=d.sibling}t.tail!==null&&Md()>lU&&(e.flags|=128,r=!0,Ar(t,!1),e.lanes=4194304)}else{if(!r)if(d=oU(o),d!==null){if(e.flags|=128,r=!0,d=d.updateQueue,e.updateQueue=d,Bi(e,d),Ar(t,!0),t.tail===null&&t.tailMode==="hidden"&&!o.alternate&&!Z)return dd(e),null}else 2*Md()-t.renderingStartTime>lU&&a!==536870912&&(e.flags|=128,r=!0,Ar(t,!1),e.lanes=4194304);t.isBackwards?(o.sibling=e.child,e.child=o):(d=t.last,d!==null?d.sibling=o:e.child=o,t.last=o)}if(t.tail!==null)return d=t.tail,t.rendering=d,t.tail=d.sibling,t.renderingStartTime=Md(),d.sibling=null,a=ld.current,O(ld,r?a&1|2:a&1),Z&&je(e,t.treeForkCount),d;return dd(e),null;case 22:case 23:return Sd(e),Xc(),t=e.memoizedState!==null,d!==null?d.memoizedState!==null!==t&&(e.flags|=8192):t&&(e.flags|=8192),t?(a&536870912)!==0&&(e.flags&128)===0&&(dd(e),e.subtreeFlags&6&&(e.flags|=8192)):dd(e),a=e.updateQueue,a!==null&&Bi(e,a.retryQueue),a=null,d!==null&&d.memoizedState!==null&&d.memoizedState.cachePool!==null&&(a=d.memoizedState.cachePool.pool),t=null,e.memoizedState!==null&&e.memoizedState.cachePool!==null&&(t=e.memoizedState.cachePool.pool),t!==a&&(e.flags|=2048),d!==null&&md(Ga),null;case 24:return a=null,d!==null&&(a=d.memoizedState.cache),e.memoizedState.cache!==a&&(e.flags|=2048),Ye(bd),dd(e),null;case 25:return null;case 30:return null}throw Error(p(156,e.tag))}function Op(d,e){switch(Ac(e),e.tag){case 1:return d=e.flags,d&65536?(e.flags=d&-65537|128,e):null;case 3:return Ye(bd),Ct(),d=e.flags,(d&65536)!==0&&(d&128)===0?(e.flags=d&-65537|128,e):null;case 26:case 27:case 5:return qi(e),null;case 31:if(e.memoizedState!==null){if(Sd(e),e.alternate===null)throw Error(p(340));Oa()}return d=e.flags,d&65536?(e.flags=d&-65537|128,e):null;case 13:if(Sd(e),d=e.memoizedState,d!==null&&d.dehydrated!==null){if(e.alternate===null)throw Error(p(340));Oa()}return d=e.flags,d&65536?(e.flags=d&-65537|128,e):null;case 19:return md(ld),null;case 4:return Ct(),null;case 10:return Ye(e.type),null;case 22:case 23:return Sd(e),Xc(),d!==null&&md(Ga),d=e.flags,d&65536?(e.flags=d&-65537|128,e):null;case 24:return Ye(bd),null;case 25:return null;default:return null}}function Tu(d,e){switch(Ac(e),e.tag){case 3:Ye(bd),Ct();break;case 26:case 27:case 5:qi(e);break;case 4:Ct();break;case 31:e.memoizedState!==null&&Sd(e);break;case 13:Sd(e);break;case 19:md(ld);break;case 10:Ye(e.type);break;case 22:case 23:Sd(e),Xc(),d!==null&&md(Ga);break;case 24:Ye(bd)}}function Ho(d,e){try{var a=e.updateQueue,t=a!==null?a.lastEffect:null;if(t!==null){var r=t.next;a=r;do{if((a.tag&d)===d){t=void 0;var o=a.create,i=a.inst;t=o(),i.destroy=t}a=a.next}while(a!==r)}}catch(U){G(e,e.return,U)}}function Ja(d,e,a){try{var t=e.updateQueue,r=t!==null?t.lastEffect:null;if(r!==null){var o=r.next;t=o;do{if((t.tag&d)===d){var i=t.inst,U=i.destroy;if(U!==void 0){i.destroy=void 0,r=e;var n=a,D=U;try{D()}catch(T){G(r,n,T)}}}t=t.next}while(t!==o)}}catch(T){G(e,e.return,T)}}function hu(d){var e=d.updateQueue;if(e!==null){var a=d.stateNode;try{A2(e,a)}catch(t){G(d,d.return,t)}}}function Pu(d,e,a){a.props=tt(d.type,d.memoizedProps),a.state=d.memoizedState;try{a.componentWillUnmount()}catch(t){G(d,e,t)}}function wr(d,e){try{var a=d.ref;if(a!==null){switch(d.tag){case 26:case 27:case 5:var t=d.stateNode;break;case 30:t=d.stateNode;break;default:t=d.stateNode}typeof a==="function"?d.refCleanup=a(t):a.current=t}}catch(r){G(d,e,r)}}function pe(d,e){var a=d.ref,t=d.refCleanup;if(a!==null)if(typeof t==="function")try{t()}catch(r){G(d,e,r)}finally{d.refCleanup=null,d=d.alternate,d!=null&&(d.refCleanup=null)}else if(typeof a==="function")try{a(null)}catch(r){G(d,e,r)}else a.current=null}function Ru(d){var{type:e,memoizedProps:a,stateNode:t}=d;try{d:switch(e){case"button":case"input":case"select":case"textarea":a.autoFocus&&t.focus();break d;case"img":a.src?t.src=a.src:a.srcSet&&(t.srcset=a.srcSet)}}catch(r){G(d,d.return,r)}}function Un(d,e,a){try{var t=d.stateNode;RJ(t,d.type,a,e),t[Qd]=e}catch(r){G(d,d.return,r)}}function mu(d){return d.tag===5||d.tag===3||d.tag===26||d.tag===27&&ga(d.type)||d.tag===4}function sn(d){d:for(;;){for(;d.sibling===null;){if(d.return===null||mu(d.return))return null;d=d.return}d.sibling.return=d.return;for(d=d.sibling;d.tag!==5&&d.tag!==6&&d.tag!==18;){if(d.tag===27&&ga(d.type))continue d;if(d.flags&2)continue d;if(d.child===null||d.tag===4)continue d;else d.child.return=d,d=d.child}if(!(d.flags&2))return d.stateNode}}function qn(d,e,a){var t=d.tag;if(t===5||t===6)d=d.stateNode,e?(a.nodeType===9?a.body:a.nodeName==="HTML"?a.ownerDocument.body:a).insertBefore(d,e):(e=a.nodeType===9?a.body:a.nodeName==="HTML"?a.ownerDocument.body:a,e.appendChild(d),a=a._reactRootContainer,a!==null&&a!==void 0||e.onclick!==null||(e.onclick=Qe));else if(t!==4&&(t===27&&ga(d.type)&&(a=d.stateNode,e=null),d=d.child,d!==null))for(qn(d,e,a),d=d.sibling;d!==null;)qn(d,e,a),d=d.sibling}function cU(d,e,a){var t=d.tag;if(t===5||t===6)d=d.stateNode,e?a.insertBefore(d,e):a.appendChild(d);else if(t!==4&&(t===27&&ga(d.type)&&(a=d.stateNode),d=d.child,d!==null))for(cU(d,e,a),d=d.sibling;d!==null;)cU(d,e,a),d=d.sibling}function pu(d){var{stateNode:e,memoizedProps:a}=d;try{for(var t=d.type,r=e.attributes;r.length;)e.removeAttributeNode(r[0]);Ed(e,t,a),e[Hd]=d,e[Qd]=a}catch(o){G(d,d.return,o)}}var Xe=!1,ud=!1,nn=!1,of=typeof WeakSet==="function"?WeakSet:Set,Pd=null;function dJ(d,e){if(d=d.containerInfo,oc=pU,d=l2(d),$c(d)){if("selectionStart"in d)var a={start:d.selectionStart,end:d.selectionEnd};else d:{a=(a=d.ownerDocument)&&a.defaultView||window;var t=a.getSelection&&a.getSelection();if(t&&t.rangeCount!==0){a=t.anchorNode;var r=t.anchorOffset,o=t.focusNode;t=t.focusOffset;try{a.nodeType,o.nodeType}catch(H){a=null;break d}var i=0,U=-1,n=-1,D=0,T=0,R=d,c=null;e:for(;;){for(var P;;){if(R!==a||r!==0&&R.nodeType!==3||(U=i+r),R!==o||t!==0&&R.nodeType!==3||(n=i+t),R.nodeType===3&&(i+=R.nodeValue.length),(P=R.firstChild)===null)break;c=R,R=P}for(;;){if(R===d)break e;if(c===a&&++D===r&&(U=i),c===o&&++T===t&&(n=i),(P=R.nextSibling)!==null)break;R=c,c=R.parentNode}R=P}a=U===-1||n===-1?null:{start:U,end:n}}else a=null}a=a||{start:0,end:0}}else a=null;ic={focusedElem:d,selectionRange:a},pU=!1;for(Pd=e;Pd!==null;)if(e=Pd,d=e.child,(e.subtreeFlags&1028)!==0&&d!==null)d.return=e,Pd=d;else for(;Pd!==null;){switch(e=Pd,o=e.alternate,d=e.flags,e.tag){case 0:if((d&4)!==0&&(d=e.updateQueue,d=d!==null?d.events:null,d!==null))for(a=0;a<d.length;a++)r=d[a],r.ref.impl=r.nextImpl;break;case 11:case 15:break;case 1:if((d&1024)!==0&&o!==null){d=void 0,a=e,r=o.memoizedProps,o=o.memoizedState,t=a.stateNode;try{var J=tt(a.type,r);d=t.getSnapshotBeforeUpdate(J,o),t.__reactInternalSnapshotBeforeUpdate=d}catch(H){G(a,a.return,H)}}break;case 3:if((d&1024)!==0){if(d=e.stateNode.containerInfo,a=d.nodeType,a===9)sc(d);else if(a===1)switch(d.nodeName){case"HEAD":case"HTML":case"BODY":sc(d);break;default:d.textContent=""}}break;case 5:case 26:case 27:case 6:case 4:case 17:break;default:if((d&1024)!==0)throw Error(p(163))}if(d=e.sibling,d!==null){d.return=e.return,Pd=d;break}Pd=e.return}}function Ju(d,e,a){var t=a.flags;switch(a.tag){case 0:case 11:case 15:Le(d,a),t&4&&Ho(5,a);break;case 1:if(Le(d,a),t&4)if(d=a.stateNode,e===null)try{d.componentDidMount()}catch(i){G(a,a.return,i)}else{var r=tt(a.type,e.memoizedProps);e=e.memoizedState;try{d.componentDidUpdate(r,e,d.__reactInternalSnapshotBeforeUpdate)}catch(i){G(a,a.return,i)}}t&64&&hu(a),t&512&&wr(a,a.return);break;case 3:if(Le(d,a),t&64&&(d=a.updateQueue,d!==null)){if(e=null,a.child!==null)switch(a.child.tag){case 27:case 5:e=a.child.stateNode;break;case 1:e=a.child.stateNode}try{A2(d,e)}catch(i){G(a,a.return,i)}}break;case 27:e===null&&t&4&&pu(a);case 26:case 5:Le(d,a),e===null&&t&4&&Ru(a),t&512&&wr(a,a.return);break;case 12:Le(d,a);break;case 31:Le(d,a),t&4&&gu(d,a);break;case 13:Le(d,a),t&4&&Eu(d,a),t&64&&(d=a.memoizedState,d!==null&&(d=d.dehydrated,d!==null&&(a=nJ.bind(null,a),BJ(d,a))));break;case 22:if(t=a.memoizedState!==null||Xe,!t){e=e!==null&&e.memoizedState!==null||ud,r=Xe;var o=ud;Xe=t,(ud=e)&&!o?ve(d,a,(a.subtreeFlags&8772)!==0):Le(d,a),Xe=r,ud=o}break;case 30:break;default:Le(d,a)}}function Hu(d){var e=d.alternate;e!==null&&(d.alternate=null,Hu(e)),d.child=null,d.deletions=null,d.sibling=null,d.tag===5&&(e=d.stateNode,e!==null&&Pc(e)),d.stateNode=null,d.return=null,d.dependencies=null,d.memoizedProps=null,d.memoizedState=null,d.pendingProps=null,d.stateNode=null,d.updateQueue=null}var rd=null,jd=!1;function xe(d,e,a){for(a=a.child;a!==null;)$u(d,e,a),a=a.sibling}function $u(d,e,a){if(_d&&typeof _d.onCommitFiberUnmount==="function")try{_d.onCommitFiberUnmount(To,a)}catch(o){}switch(a.tag){case 26:ud||pe(a,e),xe(d,e,a),a.memoizedState?a.memoizedState.count--:a.stateNode&&(a=a.stateNode,a.parentNode.removeChild(a));break;case 27:ud||pe(a,e);var t=rd,r=jd;ga(a.type)&&(rd=a.stateNode,jd=!1),xe(d,e,a),Or(a.stateNode),rd=t,jd=r;break;case 5:ud||pe(a,e);case 6:if(t=rd,r=jd,rd=null,xe(d,e,a),rd=t,jd=r,rd!==null)if(jd)try{(rd.nodeType===9?rd.body:rd.nodeName==="HTML"?rd.ownerDocument.body:rd).removeChild(a.stateNode)}catch(o){G(a,e,o)}else try{rd.removeChild(a.stateNode)}catch(o){G(a,e,o)}break;case 18:rd!==null&&(jd?(d=rd,Rf(d.nodeType===9?d.body:d.nodeName==="HTML"?d.ownerDocument.body:d,a.stateNode),Ot(d)):Rf(rd,a.stateNode));break;case 4:t=rd,r=jd,rd=a.stateNode.containerInfo,jd=!0,xe(d,e,a),rd=t,jd=r;break;case 0:case 11:case 14:case 15:Ja(2,a,e),ud||Ja(4,a,e),xe(d,e,a);break;case 1:ud||(pe(a,e),t=a.stateNode,typeof t.componentWillUnmount==="function"&&Pu(a,e,t)),xe(d,e,a);break;case 21:xe(d,e,a);break;case 22:ud=(t=ud)||a.memoizedState!==null,xe(d,e,a),ud=t;break;default:xe(d,e,a)}}function gu(d,e){if(e.memoizedState===null&&(d=e.alternate,d!==null&&(d=d.memoizedState,d!==null))){d=d.dehydrated;try{Ot(d)}catch(a){G(e,e.return,a)}}}function Eu(d,e){if(e.memoizedState===null&&(d=e.alternate,d!==null&&(d=d.memoizedState,d!==null&&(d=d.dehydrated,d!==null))))try{Ot(d)}catch(a){G(e,e.return,a)}}function eJ(d){switch(d.tag){case 31:case 13:case 19:var e=d.stateNode;return e===null&&(e=d.stateNode=new of),e;case 22:return d=d.stateNode,e=d._retryCache,e===null&&(e=d._retryCache=new of),e;default:throw Error(p(435,d.tag))}}function Vi(d,e){var a=eJ(d);e.forEach(function(t){if(!a.has(t)){a.add(t);var r=cJ.bind(null,d,t);t.then(r,r)}})}function Ld(d,e){var a=e.deletions;if(a!==null)for(var t=0;t<a.length;t++){var r=a[t],o=d,i=e,U=i;d:for(;U!==null;){switch(U.tag){case 27:if(ga(U.type)){rd=U.stateNode,jd=!1;break d}break;case 5:rd=U.stateNode,jd=!1;break d;case 3:case 4:rd=U.stateNode.containerInfo,jd=!0;break d}U=U.return}if(rd===null)throw Error(p(160));$u(o,i,r),rd=null,jd=!1,o=r.alternate,o!==null&&(o.return=null),r.return=null}if(e.subtreeFlags&13886)for(e=e.child;e!==null;)Bu(e,d),e=e.sibling}var fe=null;function Bu(d,e){var a=d.alternate,t=d.flags;switch(d.tag){case 0:case 11:case 14:case 15:Ld(e,d),vd(d),t&4&&(Ja(3,d,d.return),Ho(3,d),Ja(5,d,d.return));break;case 1:Ld(e,d),vd(d),t&512&&(ud||a===null||pe(a,a.return)),t&64&&Xe&&(d=d.updateQueue,d!==null&&(t=d.callbacks,t!==null&&(a=d.shared.hiddenCallbacks,d.shared.hiddenCallbacks=a===null?t:a.concat(t))));break;case 26:var r=fe;if(Ld(e,d),vd(d),t&512&&(ud||a===null||pe(a,a.return)),t&4){var o=a!==null?a.memoizedState:null;if(t=d.memoizedState,a===null)if(t===null)if(d.stateNode===null){d:{t=d.type,a=d.memoizedProps,r=r.ownerDocument||r;e:switch(t){case"title":if(o=r.getElementsByTagName("title")[0],!o||o[Ro]||o[Hd]||o.namespaceURI==="http://www.w3.org/2000/svg"||o.hasAttribute("itemprop"))o=r.createElement(t),r.head.insertBefore(o,r.querySelector("head > title"));Ed(o,t,a),o[Hd]=d,Rd(o),t=o;break d;case"link":var i=Ef("link","href",r).get(t+(a.href||""));if(i){for(var U=0;U<i.length;U++)if(o=i[U],o.getAttribute("href")===(a.href==null||a.href===""?null:a.href)&&o.getAttribute("rel")===(a.rel==null?null:a.rel)&&o.getAttribute("title")===(a.title==null?null:a.title)&&o.getAttribute("crossorigin")===(a.crossOrigin==null?null:a.crossOrigin)){i.splice(U,1);break e}}o=r.createElement(t),Ed(o,t,a),r.head.appendChild(o);break;case"meta":if(i=Ef("meta","content",r).get(t+(a.content||""))){for(U=0;U<i.length;U++)if(o=i[U],o.getAttribute("content")===(a.content==null?null:""+a.content)&&o.getAttribute("name")===(a.name==null?null:a.name)&&o.getAttribute("property")===(a.property==null?null:a.property)&&o.getAttribute("http-equiv")===(a.httpEquiv==null?null:a.httpEquiv)&&o.getAttribute("charset")===(a.charSet==null?null:a.charSet)){i.splice(U,1);break e}}o=r.createElement(t),Ed(o,t,a),r.head.appendChild(o);break;default:throw Error(p(468,t))}o[Hd]=d,Rd(o),t=o}d.stateNode=t}else Bf(r,d.type,d.stateNode);else d.stateNode=gf(r,t,d.memoizedProps);else o!==t?(o===null?a.stateNode!==null&&(a=a.stateNode,a.parentNode.removeChild(a)):o.count--,t===null?Bf(r,d.type,d.stateNode):gf(r,t,d.memoizedProps)):t===null&&d.stateNode!==null&&Un(d,d.memoizedProps,a.memoizedProps)}break;case 27:Ld(e,d),vd(d),t&512&&(ud||a===null||pe(a,a.return)),a!==null&&t&4&&Un(d,d.memoizedProps,a.memoizedProps);break;case 5:if(Ld(e,d),vd(d),t&512&&(ud||a===null||pe(a,a.return)),d.flags&32){r=d.stateNode;try{_t(r,"")}catch(J){G(d,d.return,J)}}t&4&&d.stateNode!=null&&(r=d.memoizedProps,Un(d,r,a!==null?a.memoizedProps:r)),t&1024&&(nn=!0);break;case 6:if(Ld(e,d),vd(d),t&4){if(d.stateNode===null)throw Error(p(162));t=d.memoizedProps,a=d.stateNode;try{a.nodeValue=t}catch(J){G(d,d.return,J)}}break;case 3:if(_i=null,r=fe,fe=PU(e.containerInfo),Ld(e,d),fe=r,vd(d),t&4&&a!==null&&a.memoizedState.isDehydrated)try{Ot(e.containerInfo)}catch(J){G(d,d.return,J)}nn&&(nn=!1,Vu(d));break;case 4:t=fe,fe=PU(d.stateNode.containerInfo),Ld(e,d),vd(d),fe=t;break;case 12:Ld(e,d),vd(d);break;case 31:Ld(e,d),vd(d),t&4&&(t=d.updateQueue,t!==null&&(d.updateQueue=null,Vi(d,t)));break;case 13:Ld(e,d),vd(d),d.child.flags&8192&&d.memoizedState!==null!==(a!==null&&a.memoizedState!==null)&&(IU=Md()),t&4&&(t=d.updateQueue,t!==null&&(d.updateQueue=null,Vi(d,t)));break;case 22:r=d.memoizedState!==null;var n=a!==null&&a.memoizedState!==null,D=Xe,T=ud;if(Xe=D||r,ud=T||n,Ld(e,d),ud=T,Xe=D,vd(d),t&8192)d:for(e=d.stateNode,e._visibility=r?e._visibility&-2:e._visibility|1,r&&(a===null||n||Xe||ud||_a(d)),a=null,e=d;;){if(e.tag===5||e.tag===26){if(a===null){n=a=e;try{if(o=n.stateNode,r)i=o.style,typeof i.setProperty==="function"?i.setProperty("display","none","important"):i.display="none";else{U=n.stateNode;var R=n.memoizedProps.style,c=R!==void 0&&R!==null&&R.hasOwnProperty("display")?R.display:null;U.style.display=c==null||typeof c==="boolean"?"":(""+c).trim()}}catch(J){G(n,n.return,J)}}}else if(e.tag===6){if(a===null){n=e;try{n.stateNode.nodeValue=r?"":n.memoizedProps}catch(J){G(n,n.return,J)}}}else if(e.tag===18){if(a===null){n=e;try{var P=n.stateNode;r?mf(P,!0):mf(n.stateNode,!1)}catch(J){G(n,n.return,J)}}}else if((e.tag!==22&&e.tag!==23||e.memoizedState===null||e===d)&&e.child!==null){e.child.return=e,e=e.child;continue}if(e===d)break d;for(;e.sibling===null;){if(e.return===null||e.return===d)break d;a===e&&(a=null),e=e.return}a===e&&(a=null),e.sibling.return=e.return,e=e.sibling}t&4&&(t=d.updateQueue,t!==null&&(a=t.retryQueue,a!==null&&(t.retryQueue=null,Vi(d,a))));break;case 19:Ld(e,d),vd(d),t&4&&(t=d.updateQueue,t!==null&&(d.updateQueue=null,Vi(d,t)));break;case 30:break;case 21:break;default:Ld(e,d),vd(d)}}function vd(d){var e=d.flags;if(e&2){try{for(var a,t=d.return;t!==null;){if(mu(t)){a=t;break}t=t.return}if(a==null)throw Error(p(160));switch(a.tag){case 27:var r=a.stateNode,o=sn(d);cU(d,o,r);break;case 5:var i=a.stateNode;a.flags&32&&(_t(i,""),a.flags&=-33);var U=sn(d);cU(d,U,i);break;case 3:case 4:var n=a.stateNode.containerInfo,D=sn(d);qn(d,D,n);break;default:throw Error(p(161))}}catch(T){G(d,d.return,T)}d.flags&=-3}e&4096&&(d.flags&=-4097)}function Vu(d){if(d.subtreeFlags&1024)for(d=d.child;d!==null;){var e=d;Vu(e),e.tag===5&&e.flags&1024&&e.stateNode.reset(),d=d.sibling}}function Le(d,e){if(e.subtreeFlags&8772)for(e=e.child;e!==null;)Ju(d,e.alternate,e),e=e.sibling}function _a(d){for(d=d.child;d!==null;){var e=d;switch(e.tag){case 0:case 11:case 14:case 15:Ja(4,e,e.return),_a(e);break;case 1:pe(e,e.return);var a=e.stateNode;typeof a.componentWillUnmount==="function"&&Pu(e,e.return,a),_a(e);break;case 27:Or(e.stateNode);case 26:case 5:pe(e,e.return),_a(e);break;case 22:e.memoizedState===null&&_a(e);break;case 30:_a(e);break;default:_a(e)}d=d.sibling}}function ve(d,e,a){a=a&&(e.subtreeFlags&8772)!==0;for(e=e.child;e!==null;){var t=e.alternate,r=d,o=e,i=o.flags;switch(o.tag){case 0:case 11:case 15:ve(r,o,a),Ho(4,o);break;case 1:if(ve(r,o,a),t=o,r=t.stateNode,typeof r.componentDidMount==="function")try{r.componentDidMount()}catch(D){G(t,t.return,D)}if(t=o,r=t.updateQueue,r!==null){var U=t.stateNode;try{var n=r.shared.hiddenCallbacks;if(n!==null)for(r.shared.hiddenCallbacks=null,r=0;r<n.length;r++)V2(n[r],U)}catch(D){G(t,t.return,D)}}a&&i&64&&hu(o),wr(o,o.return);break;case 27:pu(o);case 26:case 5:ve(r,o,a),a&&t===null&&i&4&&Ru(o),wr(o,o.return);break;case 12:ve(r,o,a);break;case 31:ve(r,o,a),a&&i&4&&gu(r,o);break;case 13:ve(r,o,a),a&&i&4&&Eu(r,o);break;case 22:o.memoizedState===null&&ve(r,o,a),wr(o,o.return);break;case 30:break;default:ve(r,o,a)}e=e.sibling}}function qc(d,e){var a=null;d!==null&&d.memoizedState!==null&&d.memoizedState.cachePool!==null&&(a=d.memoizedState.cachePool.pool),d=null,e.memoizedState!==null&&e.memoizedState.cachePool!==null&&(d=e.memoizedState.cachePool.pool),d!==a&&(d!=null&&d.refCount++,a!=null&&po(a))}function Nc(d,e){d=null,e.alternate!==null&&(d=e.alternate.memoizedState.cache),e=e.memoizedState.cache,e!==d&&(e.refCount++,d!=null&&po(d))}function De(d,e,a,t){if(e.subtreeFlags&10256)for(e=e.child;e!==null;)Au(d,e,a,t),e=e.sibling}function Au(d,e,a,t){var r=e.flags;switch(e.tag){case 0:case 11:case 15:De(d,e,a,t),r&2048&&Ho(9,e);break;case 1:De(d,e,a,t);break;case 3:De(d,e,a,t),r&2048&&(d=null,e.alternate!==null&&(d=e.alternate.memoizedState.cache),e=e.memoizedState.cache,e!==d&&(e.refCount++,d!=null&&po(d)));break;case 12:if(r&2048){De(d,e,a,t),d=e.stateNode;try{var o=e.memoizedProps,i=o.id,U=o.onPostCommit;typeof U==="function"&&U(i,e.alternate===null?"mount":"update",d.passiveEffectDuration,-0)}catch(n){G(e,e.return,n)}}else De(d,e,a,t);break;case 31:De(d,e,a,t);break;case 13:De(d,e,a,t);break;case 23:break;case 22:o=e.stateNode,i=e.alternate,e.memoizedState!==null?o._visibility&2?De(d,e,a,t):qr(d,e):o._visibility&2?De(d,e,a,t):(o._visibility|=2,pt(d,e,a,t,(e.subtreeFlags&10256)!==0||!1)),r&2048&&qc(i,e);break;case 24:De(d,e,a,t),r&2048&&Nc(e.alternate,e);break;default:De(d,e,a,t)}}function pt(d,e,a,t,r){r=r&&((e.subtreeFlags&10256)!==0||!1);for(e=e.child;e!==null;){var o=d,i=e,U=a,n=t,D=i.flags;switch(i.tag){case 0:case 11:case 15:pt(o,i,U,n,r),Ho(8,i);break;case 23:break;case 22:var T=i.stateNode;i.memoizedState!==null?T._visibility&2?pt(o,i,U,n,r):qr(o,i):(T._visibility|=2,pt(o,i,U,n,r)),r&&D&2048&&qc(i.alternate,i);break;case 24:pt(o,i,U,n,r),r&&D&2048&&Nc(i.alternate,i);break;default:pt(o,i,U,n,r)}e=e.sibling}}function qr(d,e){if(e.subtreeFlags&10256)for(e=e.child;e!==null;){var a=d,t=e,r=t.flags;switch(t.tag){case 22:qr(a,t),r&2048&&qc(t.alternate,t);break;case 24:qr(a,t),r&2048&&Nc(t.alternate,t);break;default:qr(a,t)}e=e.sibling}}var yr=8192;function mt(d,e,a){if(d.subtreeFlags&yr)for(d=d.child;d!==null;)xu(d,e,a),d=d.sibling}function xu(d,e,a){switch(d.tag){case 26:mt(d,e,a),d.flags&yr&&d.memoizedState!==null&&YJ(a,fe,d.memoizedState,d.memoizedProps);break;case 5:mt(d,e,a);break;case 3:case 4:var t=fe;fe=PU(d.stateNode.containerInfo),mt(d,e,a),fe=t;break;case 22:d.memoizedState===null&&(t=d.alternate,t!==null&&t.memoizedState!==null?(t=yr,yr=16777216,mt(d,e,a),yr=t):mt(d,e,a));break;default:mt(d,e,a)}}function Lu(d){var e=d.alternate;if(e!==null&&(d=e.child,d!==null)){e.child=null;do e=d.sibling,d.sibling=null,d=e;while(d!==null)}}function xr(d){var e=d.deletions;if((d.flags&16)!==0){if(e!==null)for(var a=0;a<e.length;a++){var t=e[a];Pd=t,ju(t,d)}Lu(d)}if(d.subtreeFlags&10256)for(d=d.child;d!==null;)vu(d),d=d.sibling}function vu(d){switch(d.tag){case 0:case 11:case 15:xr(d),d.flags&2048&&Ja(9,d,d.return);break;case 3:xr(d);break;case 12:xr(d);break;case 22:var e=d.stateNode;d.memoizedState!==null&&e._visibility&2&&(d.return===null||d.return.tag!==13)?(e._visibility&=-3,Ci(d)):xr(d);break;default:xr(d)}}function Ci(d){var e=d.deletions;if((d.flags&16)!==0){if(e!==null)for(var a=0;a<e.length;a++){var t=e[a];Pd=t,ju(t,d)}Lu(d)}for(d=d.child;d!==null;){switch(e=d,e.tag){case 0:case 11:case 15:Ja(8,e,e.return),Ci(e);break;case 22:a=e.stateNode,a._visibility&2&&(a._visibility&=-3,Ci(e));break;default:Ci(e)}d=d.sibling}}function ju(d,e){for(;Pd!==null;){var a=Pd;switch(a.tag){case 0:case 11:case 15:Ja(8,a,e);break;case 23:case 22:if(a.memoizedState!==null&&a.memoizedState.cachePool!==null){var t=a.memoizedState.cachePool.pool;t!=null&&t.refCount++}break;case 24:po(a.memoizedState.cache)}if(t=a.child,t!==null)t.return=a,Pd=t;else d:for(a=d;Pd!==null;){t=Pd;var r=t.sibling,o=t.return;if(Hu(t),t===a){Pd=null;break d}if(r!==null){r.return=o,Pd=r;break d}Pd=o}}}var aJ={getCacheForType:function(d){var e=gd(bd),a=e.data.get(d);return a===void 0&&(a=d(),e.data.set(d,a)),a},cacheSignal:function(){return gd(bd).controller.signal}},tJ=typeof WeakMap==="function"?WeakMap:Map,M=0,W=null,Y=null,S=0,k=0,zd=null,ca=!1,tr=!1,Wc=!1,_e=0,sd=0,Ha=0,Wa=0,Oc=0,Cd=0,wt=0,Nr=null,Xd=null,Nn=!1,IU=0,Xu=0,lU=1/0,DU=null,ba=null,hd=0,Ta=null,qt=null,ze=0,Wn=0,On=null,Iu=null,Wr=0,dc=null;function ie(){return(M&2)!==0&&S!==0?S&-S:j.T!==null?e0():kf()}function Qu(){if(Cd===0)if((S&536870912)===0||Z){var d=mi;mi<<=1,(mi&3932160)===0&&(mi=262144),Cd=d}else Cd=536870912;return d=Gd.current,d!==null&&(d.flags|=32),Cd}function Id(d,e,a){if(d===W&&(k===2||k===9)||d.cancelPendingCommit!==null)Nt(d,0),la(d,S,Cd,!1);if($U(d,a),(M&2)===0||d!==W)d===W&&((M&2)===0&&(Wa|=a),sd===4&&la(d,S,Cd,!1)),Ke(d)}function Fu(d,e,a){if((M&6)!==0)throw Error(p(327));var t=!a&&(e&127)===0&&(e&d.expiredLanes)===0||ho(d,e),r=t?iJ(d,e):cn(d,e,!0),o=t;do{if(r===0){tr&&!t&&la(d,e,0,!1);break}else{if(a=d.current.alternate,o&&!rJ(a)){r=cn(d,e,!1),o=!1;continue}if(r===2){if(o=e,d.errorRecoveryDisabledLanes&o)var i=0;else i=d.pendingLanes&-536870913,i=i!==0?i:i&536870912?536870912:0;if(i!==0){e=i;d:{var U=d;r=Nr;var n=U.current.memoizedState.isDehydrated;if(n&&(Nt(U,i).flags|=256),i=cn(U,i,!1),i!==2){if(Wc&&!n){U.errorRecoveryDisabledLanes|=o,Wa|=o,r=4;break d}o=Xd,Xd=r,o!==null&&(Xd===null?Xd=o:Xd.push.apply(Xd,o))}r=i}if(o=!1,r!==2)continue}}if(r===1){Nt(d,0),la(d,e,0,!0);break}d:{switch(t=d,o=r,o){case 0:case 1:throw Error(p(345));case 4:if((e&4194048)!==e)break;case 6:la(t,e,Cd,!ca);break d;case 2:Xd=null;break;case 3:case 5:break;default:throw Error(p(329))}if((e&62914560)===e&&(r=IU+300-Md(),10<r)){if(la(t,e,Cd,!ca),HU(t,0,!0)!==0)break d;ze=e,t.timeoutHandle=r1(Uf.bind(null,t,a,Xd,DU,Nn,e,Cd,Wa,wt,ca,o,"Throttled",-0,0),r);break d}Uf(t,a,Xd,DU,Nn,e,Cd,Wa,wt,ca,o,null,-0,0)}}break}while(1);Ke(d)}function Uf(d,e,a,t,r,o,i,U,n,D,T,R,c,P){if(d.timeoutHandle=-1,R=e.subtreeFlags,R&8192||(R&16785408)===16785408){R={stylesheets:null,count:0,imgCount:0,imgBytes:0,suspenseyImages:[],waitingForImages:!0,waitingForViewTransition:!1,unsuspend:Qe},xu(e,o,R);var J=(o&62914560)===o?IU-Md():(o&4194048)===o?Xu-Md():0;if(J=zJ(R,J),J!==null){ze=o,d.cancelPendingCommit=J(nf.bind(null,d,e,o,a,t,r,i,U,n,T,R,null,c,P)),la(d,o,i,!D);return}}nf(d,e,o,a,t,r,i,U,n)}function rJ(d){for(var e=d;;){var a=e.tag;if((a===0||a===11||a===15)&&e.flags&16384&&(a=e.updateQueue,a!==null&&(a=a.stores,a!==null)))for(var t=0;t<a.length;t++){var r=a[t],o=r.getSnapshot;r=r.value;try{if(!kd(o(),r))return!1}catch(i){return!1}}if(a=e.child,e.subtreeFlags&16384&&a!==null)a.return=e,e=a;else{if(e===d)break;for(;e.sibling===null;){if(e.return===null||e.return===d)return!0;e=e.return}e.sibling.return=e.return,e=e.sibling}}return!0}function la(d,e,a,t){e&=~Oc,e&=~Wa,d.suspendedLanes|=e,d.pingedLanes&=~e,t&&(d.warmLanes|=e),t=d.expirationTimes;for(var r=e;0<r;){var o=31-Kd(r),i=1<<o;t[o]=-1,r&=~i}a!==0&&Cf(d,a,e)}function QU(){return(M&6)===0?($o(0,!1),!1):!0}function d0(){if(Y!==null){if(k===0)var d=Y.return;else d=Y,Fe=st=null,Yc(d),zt=null,Uo=0,d=Y;for(;d!==null;)Tu(d.alternate,d),d=d.return;Y=null}}function Nt(d,e){var a=d.timeoutHandle;a!==-1&&(d.timeoutHandle=-1,JJ(a)),a=d.cancelPendingCommit,a!==null&&(d.cancelPendingCommit=null,a()),ze=0,d0(),W=d,Y=a=ye(d.current,null),S=e,k=0,zd=null,ca=!1,tr=ho(d,e),Wc=!1,wt=Cd=Oc=Wa=Ha=sd=0,Xd=Nr=null,Nn=!1,(e&8)!==0&&(e|=e&32);var t=d.entangledLanes;if(t!==0)for(d=d.entanglements,t&=e;0<t;){var r=31-Kd(t),o=1<<r;e|=d[r],t&=~o}return _e=e,VU(),a}function yu(d,e){Q=null,j.H=no,e===ar||e===xU?(e=yD(),k=3):e===vc?(e=yD(),k=4):k=e===Gc?8:e!==null&&typeof e==="object"&&typeof e.then==="function"?6:1,zd=e,Y===null&&(sd=1,sU(d,te(e,d.current)))}function Yu(){var d=Gd.current;return d===null?!0:(S&4194048)===S?oe===null?!0:!1:(S&62914560)===S||(S&536870912)!==0?d===oe:!1}function zu(){var d=j.H;return j.H=no,d===null?no:d}function Su(){var d=j.A;return j.A=aJ,d}function fU(){sd=4,ca||(S&4194048)!==S&&Gd.current!==null||(tr=!0),(Ha&134217727)===0&&(Wa&134217727)===0||W===null||la(W,S,Cd,!1)}function cn(d,e,a){var t=M;M|=2;var r=zu(),o=Su();if(W!==d||S!==e)DU=null,Nt(d,e);e=!1;var i=sd;d:do try{if(k!==0&&Y!==null){var U=Y,n=zd;switch(k){case 8:d0(),i=6;break d;case 3:case 2:case 9:case 6:Gd.current===null&&(e=!0);var D=k;if(k=0,zd=null,It(d,U,n,D),a&&tr){i=0;break d}break;default:D=k,k=0,zd=null,It(d,U,n,D)}}oJ(),i=sd;break}catch(T){yu(d,T)}while(1);return e&&d.shellSuspendCounter++,Fe=st=null,M=t,j.H=r,j.A=o,Y===null&&(W=null,S=0,VU()),i}function oJ(){for(;Y!==null;)Zu(Y)}function iJ(d,e){var a=M;M|=2;var t=zu(),r=Su();W!==d||S!==e?(DU=null,lU=Md()+500,Nt(d,e)):tr=ho(d,e);d:do try{if(k!==0&&Y!==null){e=Y;var o=zd;e:switch(k){case 1:k=0,zd=null,It(d,e,o,1);break;case 2:case 9:if(FD(o)){k=0,zd=null,sf(e);break}e=function(){k!==2&&k!==9||W!==d||(k=7),Ke(d)},o.then(e,e);break d;case 3:k=7;break d;case 4:k=5;break d;case 7:FD(o)?(k=0,zd=null,sf(e)):(k=0,zd=null,It(d,e,o,7));break;case 5:var i=null;switch(Y.tag){case 26:i=Y.memoizedState;case 5:case 27:var U=Y;if(i?n1(i):U.stateNode.complete){k=0,zd=null;var n=U.sibling;if(n!==null)Y=n;else{var D=U.return;D!==null?(Y=D,FU(D)):Y=null}break e}}k=0,zd=null,It(d,e,o,5);break;case 6:k=0,zd=null,It(d,e,o,6);break;case 8:d0(),sd=6;break d;default:throw Error(p(462))}}UJ();break}catch(T){yu(d,T)}while(1);if(Fe=st=null,j.H=t,j.A=r,M=a,Y!==null)return 0;return W=null,S=0,VU(),sd}function UJ(){for(;Y!==null&&!Bm();)Zu(Y)}function Zu(d){var e=bu(d.alternate,d,_e);d.memoizedProps=d.pendingProps,e===null?FU(d):Y=e}function sf(d){var e=d,a=e.alternate;switch(e.tag){case 15:case 0:e=df(a,e,e.pendingProps,e.type,void 0,S);break;case 11:e=df(a,e,e.pendingProps,e.type.render,e.ref,S);break;case 5:Yc(e);default:Tu(a,e),e=Y=R2(e,_e),e=bu(a,e,_e)}d.memoizedProps=d.pendingProps,e===null?FU(d):Y=e}function It(d,e,a,t){Fe=st=null,Yc(e),zt=null,Uo=0;var r=e.return;try{if(wp(d,r,e,a,S)){sd=1,sU(d,te(a,d.current)),Y=null;return}}catch(o){if(r!==null)throw Y=r,o;sd=1,sU(d,te(a,d.current)),Y=null;return}if(e.flags&32768){if(Z||t===1)d=!0;else if(tr||(S&536870912)!==0)d=!1;else if(ca=d=!0,t===2||t===9||t===3||t===6)t=Gd.current,t!==null&&t.tag===13&&(t.flags|=16384);Cu(e,d)}else FU(e)}function FU(d){var e=d;do{if((e.flags&32768)!==0){Cu(e,ca);return}d=e.return;var a=Wp(e.alternate,e,_e);if(a!==null){Y=a;return}if(e=e.sibling,e!==null){Y=e;return}Y=e=d}while(e!==null);sd===0&&(sd=5)}function Cu(d,e){do{var a=Op(d.alternate,d);if(a!==null){a.flags&=32767,Y=a;return}if(a=d.return,a!==null&&(a.flags|=32768,a.subtreeFlags=0,a.deletions=null),!e&&(d=d.sibling,d!==null)){Y=d;return}Y=d=a}while(d!==null);sd=6,Y=null}function nf(d,e,a,t,r,o,i,U,n){d.cancelPendingCommit=null;do yU();while(hd!==0);if((M&6)!==0)throw Error(p(327));if(e!==null){if(e===d.current)throw Error(p(177));if(o=e.lanes|e.childLanes,o|=gc,Fm(d,a,o,i,U,n),d===W&&(Y=W=null,S=0),qt=e,Ta=d,ze=a,Wn=o,On=r,Iu=t,(e.subtreeFlags&10256)!==0||(e.flags&10256)!==0?(d.callbackNode=null,d.callbackPriority=0,lJ(Ni,function(){return Gu(),null})):(d.callbackNode=null,d.callbackPriority=0),t=(e.flags&13878)!==0,(e.subtreeFlags&13878)!==0||t){t=j.T,j.T=null,r=_.p,_.p=2,i=M,M|=4;try{dJ(d,e,a)}finally{M=i,_.p=r,j.T=t}}hd=1,Mu(),_u(),Ku()}}function Mu(){if(hd===1){hd=0;var d=Ta,e=qt,a=(e.flags&13878)!==0;if((e.subtreeFlags&13878)!==0||a){a=j.T,j.T=null;var t=_.p;_.p=2;var r=M;M|=4;try{Bu(e,d);var o=ic,i=l2(d.containerInfo),{focusedElem:U,selectionRange:n}=o;if(i!==U&&U&&U.ownerDocument&&c2(U.ownerDocument.documentElement,U)){if(n!==null&&$c(U)){var{start:D,end:T}=n;if(T===void 0&&(T=D),"selectionStart"in U)U.selectionStart=D,U.selectionEnd=Math.min(T,U.value.length);else{var R=U.ownerDocument||document,c=R&&R.defaultView||window;if(c.getSelection){var P=c.getSelection(),J=U.textContent.length,H=Math.min(n.start,J),L=n.end===void 0?H:Math.min(n.end,J);!P.extend&&H>L&&(i=L,L=H,H=i);var f=xD(U,H),l=xD(U,L);if(f&&l&&(P.rangeCount!==1||P.anchorNode!==f.node||P.anchorOffset!==f.offset||P.focusNode!==l.node||P.focusOffset!==l.offset)){var h=R.createRange();h.setStart(f.node,f.offset),P.removeAllRanges(),H>L?(P.addRange(h),P.extend(l.node,l.offset)):(h.setEnd(l.node,l.offset),P.addRange(h))}}}}R=[];for(P=U;P=P.parentNode;)P.nodeType===1&&R.push({element:P,left:P.scrollLeft,top:P.scrollTop});typeof U.focus==="function"&&U.focus();for(U=0;U<R.length;U++){var m=R[U];m.element.scrollLeft=m.left,m.element.scrollTop=m.top}}pU=!!oc,ic=oc=null}finally{M=r,_.p=t,j.T=a}}d.current=e,hd=2}}function _u(){if(hd===2){hd=0;var d=Ta,e=qt,a=(e.flags&8772)!==0;if((e.subtreeFlags&8772)!==0||a){a=j.T,j.T=null;var t=_.p;_.p=2;var r=M;M|=4;try{Ju(d,e.alternate,e)}finally{M=r,_.p=t,j.T=a}}hd=3}}function Ku(){if(hd===4||hd===3){hd=0,Vm();var d=Ta,e=qt,a=ze,t=Iu;(e.subtreeFlags&10256)!==0||(e.flags&10256)!==0?hd=5:(hd=0,qt=Ta=null,ku(d,d.pendingLanes));var r=d.pendingLanes;if(r===0&&(ba=null),hc(a),e=e.stateNode,_d&&typeof _d.onCommitFiberRoot==="function")try{_d.onCommitFiberRoot(To,e,void 0,(e.current.flags&128)===128)}catch(n){}if(t!==null){e=j.T,r=_.p,_.p=2,j.T=null;try{for(var o=d.onRecoverableError,i=0;i<t.length;i++){var U=t[i];o(U.value,{componentStack:U.stack})}}finally{j.T=e,_.p=r}}(ze&3)!==0&&yU(),Ke(d),r=d.pendingLanes,(a&261930)!==0&&(r&42)!==0?d===dc?Wr++:(Wr=0,dc=d):Wr=0,$o(0,!1)}}function ku(d,e){(d.pooledCacheLanes&=e)===0&&(e=d.pooledCache,e!=null&&(d.pooledCache=null,po(e)))}function yU(){return Mu(),_u(),Ku(),Gu()}function Gu(){if(hd!==5)return!1;var d=Ta,e=Wn;Wn=0;var a=hc(ze),t=j.T,r=_.p;try{_.p=32>a?32:a,j.T=null,a=On,On=null;var o=Ta,i=ze;if(hd=0,qt=Ta=null,ze=0,(M&6)!==0)throw Error(p(331));var U=M;if(M|=4,vu(o.current),Au(o,o.current,i,a),M=U,$o(0,!1),_d&&typeof _d.onPostCommitFiberRoot==="function")try{_d.onPostCommitFiberRoot(To,o)}catch(n){}return!0}finally{_.p=r,j.T=t,ku(d,e)}}function cf(d,e,a){e=te(a,e),e=kn(d.stateNode,e,2),d=Na(d,e,2),d!==null&&($U(d,2),Ke(d))}function G(d,e,a){if(d.tag===3)cf(d,d,a);else for(;e!==null;){if(e.tag===3){cf(e,d,a);break}else if(e.tag===1){var t=e.stateNode;if(typeof e.type.getDerivedStateFromError==="function"||typeof t.componentDidCatch==="function"&&(ba===null||!ba.has(t))){d=te(a,d),a=nu(2),t=Na(e,a,2),t!==null&&(cu(a,t,e,d),$U(t,2),Ke(t));break}}e=e.return}}function ln(d,e,a){var t=d.pingCache;if(t===null){t=d.pingCache=new tJ;var r=new Set;t.set(e,r)}else r=t.get(e),r===void 0&&(r=new Set,t.set(e,r));r.has(a)||(Wc=!0,r.add(a),d=sJ.bind(null,d,e,a),e.then(d,d))}function sJ(d,e,a){var t=d.pingCache;t!==null&&t.delete(e),d.pingedLanes|=d.suspendedLanes&a,d.warmLanes&=~a,W===d&&(S&a)===a&&(sd===4||sd===3&&(S&62914560)===S&&300>Md()-IU?(M&2)===0&&Nt(d,0):Oc|=a,wt===S&&(wt=0)),Ke(d)}function wu(d,e){e===0&&(e=Zf()),d=Ut(d,e),d!==null&&($U(d,e),Ke(d))}function nJ(d){var e=d.memoizedState,a=0;e!==null&&(a=e.retryLane),wu(d,a)}function cJ(d,e){var a=0;switch(d.tag){case 31:case 13:var{stateNode:t,memoizedState:r}=d;r!==null&&(a=r.retryLane);break;case 19:t=d.stateNode;break;case 22:t=d.stateNode._retryCache;break;default:throw Error(p(314))}t!==null&&t.delete(e),wu(d,a)}function lJ(d,e){return Tc(d,e)}var uU=null,Jt=null,ec=!1,bU=!1,Dn=!1,Da=0;function Ke(d){d!==Jt&&d.next===null&&(Jt===null?uU=Jt=d:Jt=Jt.next=d),bU=!0,ec||(ec=!0,fJ())}function $o(d,e){if(!Dn&&bU){Dn=!0;do{var a=!1;for(var t=uU;t!==null;){if(!e)if(d!==0){var r=t.pendingLanes;if(r===0)var o=0;else{var i=t.suspendedLanes,U=t.pingedLanes;o=(1<<31-Kd(42|d)+1)-1,o&=r&~(i&~U),o=o&201326741?o&201326741|1:o?o|2:0}o!==0&&(a=!0,lf(t,o))}else o=S,o=HU(t,t===W?o:0,t.cancelPendingCommit!==null||t.timeoutHandle!==-1),(o&3)===0||ho(t,o)||(a=!0,lf(t,o));t=t.next}}while(a);Dn=!1}}function DJ(){qu()}function qu(){bU=ec=!1;var d=0;Da!==0&&pJ()&&(d=Da);for(var e=Md(),a=null,t=uU;t!==null;){var r=t.next,o=Nu(t,e);if(o===0)t.next=null,a===null?uU=r:a.next=r,r===null&&(Jt=a);else if(a=t,d!==0||(o&3)!==0)bU=!0;t=r}hd!==0&&hd!==5||$o(d,!1),Da!==0&&(Da=0)}function Nu(d,e){for(var{suspendedLanes:a,pingedLanes:t,expirationTimes:r}=d,o=d.pendingLanes&-62914561;0<o;){var i=31-Kd(o),U=1<<i,n=r[i];if(n===-1){if((U&a)===0||(U&t)!==0)r[i]=Qm(U,e)}else n<=e&&(d.expiredLanes|=U);o&=~U}if(e=W,a=S,a=HU(d,d===e?a:0,d.cancelPendingCommit!==null||d.timeoutHandle!==-1),t=d.callbackNode,a===0||d===e&&(k===2||k===9)||d.cancelPendingCommit!==null)return t!==null&&t!==null&&Ss(t),d.callbackNode=null,d.callbackPriority=0;if((a&3)===0||ho(d,a)){if(e=a&-a,e===d.callbackPriority)return e;switch(t!==null&&Ss(t),hc(a)){case 2:case 8:a=zf;break;case 32:a=Ni;break;case 268435456:a=Sf;break;default:a=Ni}return t=Wu.bind(null,d),a=Tc(a,t),d.callbackPriority=e,d.callbackNode=a,e}return t!==null&&t!==null&&Ss(t),d.callbackPriority=2,d.callbackNode=null,2}function Wu(d,e){if(hd!==0&&hd!==5)return d.callbackNode=null,d.callbackPriority=0,null;var a=d.callbackNode;if(yU()&&d.callbackNode!==a)return null;var t=S;if(t=HU(d,d===W?t:0,d.cancelPendingCommit!==null||d.timeoutHandle!==-1),t===0)return null;return Fu(d,t,e),Nu(d,Md()),d.callbackNode!=null&&d.callbackNode===a?Wu.bind(null,d):null}function lf(d,e){if(yU())return null;Fu(d,e,!0)}function fJ(){HJ(function(){(M&6)!==0?Tc(Yf,DJ):qu()})}function e0(){if(Da===0){var d=Kt;d===0&&(d=Ri,Ri<<=1,(Ri&261888)===0&&(Ri=256)),Da=d}return Da}function Df(d){return d==null||typeof d==="symbol"||typeof d==="boolean"?null:typeof d==="function"?d:ji(""+d)}function ff(d,e){var a=e.ownerDocument.createElement("input");return a.name=e.name,a.value=e.value,d.id&&a.setAttribute("form",d.id),e.parentNode.insertBefore(a,e),d=new FormData(d),a.parentNode.removeChild(a),d}function uJ(d,e,a,t,r){if(e==="submit"&&a&&a.stateNode===r){var o=Df((r[Qd]||null).action),i=t.submitter;i&&(e=(e=i[Qd]||null)?Df(e.formAction):i.getAttribute("formAction"),e!==null&&(o=e,i=null));var U=new gU("action","action",null,t,r);d.push({event:U,listeners:[{instance:null,listener:function(){if(t.defaultPrevented){if(Da!==0){var n=i?ff(r,i):new FormData(r);_n(a,{pending:!0,data:n,method:r.method,action:o},null,n)}}else typeof o==="function"&&(U.preventDefault(),n=i?ff(r,i):new FormData(r),_n(a,{pending:!0,data:n,method:r.method,action:o},o,n))},currentTarget:r}]})}}for(Yr=0;Yr<jn.length;Yr++)zr=jn[Yr],ac=zr.toLowerCase(),tc=zr[0].toUpperCase()+zr.slice(1),ue(ac,"on"+tc);var zr,ac,tc,Yr;ue(f2,"onAnimationEnd");ue(u2,"onAnimationIteration");ue(b2,"onAnimationStart");ue("dblclick","onDoubleClick");ue("focusin","onFocus");ue("focusout","onBlur");ue(Ap,"onTransitionRun");ue(xp,"onTransitionStart");ue(Lp,"onTransitionCancel");ue(T2,"onTransitionEnd");Mt("onMouseEnter",["mouseout","mouseover"]);Mt("onMouseLeave",["mouseout","mouseover"]);Mt("onPointerEnter",["pointerout","pointerover"]);Mt("onPointerLeave",["pointerout","pointerover"]);rt("onChange","change click focusin focusout input keydown keyup selectionchange".split(" "));rt("onSelect","focusout contextmenu dragend focusin keydown keyup mousedown mouseup selectionchange".split(" "));rt("onBeforeInput",["compositionend","keypress","textInput","paste"]);rt("onCompositionEnd","compositionend focusout keydown keypress keyup mousedown".split(" "));rt("onCompositionStart","compositionstart focusout keydown keypress keyup mousedown".split(" "));rt("onCompositionUpdate","compositionupdate focusout keydown keypress keyup mousedown".split(" "));var co="abort canplay canplaythrough durationchange emptied encrypted ended error loadeddata loadedmetadata loadstart pause play playing progress ratechange resize seeked seeking stalled suspend timeupdate volumechange waiting".split(" "),bJ=new Set("beforetoggle cancel close invalid load scroll scrollend toggle".split(" ").concat(co));function Ou(d,e){e=(e&4)!==0;for(var a=0;a<d.length;a++){var t=d[a],r=t.event;t=t.listeners;d:{var o=void 0;if(e)for(var i=t.length-1;0<=i;i--){var U=t[i],n=U.instance,D=U.currentTarget;if(U=U.listener,n!==o&&r.isPropagationStopped())break d;o=U,r.currentTarget=D;try{o(r)}catch(T){Oi(T)}r.currentTarget=null,o=n}else for(i=0;i<t.length;i++){if(U=t[i],n=U.instance,D=U.currentTarget,U=U.listener,n!==o&&r.isPropagationStopped())break d;o=U,r.currentTarget=D;try{o(r)}catch(T){Oi(T)}r.currentTarget=null,o=n}}}}function y(d,e){var a=e[gn];a===void 0&&(a=e[gn]=new Set);var t=d+"__bubble";a.has(t)||(e1(e,d,2,!1),a.add(t))}function fn(d,e,a){var t=0;e&&(t|=4),e1(a,d,t,e)}var Ai="_reactListening"+Math.random().toString(36).slice(2);function d1(d){if(!d[Ai]){d[Ai]=!0,Gf.forEach(function(a){a!=="selectionchange"&&(bJ.has(a)||fn(a,!1,d),fn(a,!0,d))});var e=d.nodeType===9?d:d.ownerDocument;e===null||e[Ai]||(e[Ai]=!0,fn("selectionchange",!1,e))}}function e1(d,e,a,t){switch(D1(e)){case 2:var r=_J;break;case 8:r=KJ;break;default:r=o0}a=r.bind(null,e,a,d),r=void 0,!xn||e!=="touchstart"&&e!=="touchmove"&&e!=="wheel"||(r=!0),t?r!==void 0?d.addEventListener(e,a,{capture:!0,passive:r}):d.addEventListener(e,a,!0):r!==void 0?d.addEventListener(e,a,{passive:r}):d.addEventListener(e,a,!1)}function un(d,e,a,t,r){var o=t;if((e&1)===0&&(e&2)===0&&t!==null)d:for(;;){if(t===null)return;var i=t.tag;if(i===3||i===4){var U=t.stateNode.containerInfo;if(U===r)break;if(i===4)for(i=t.return;i!==null;){var n=i.tag;if((n===3||n===4)&&i.stateNode.containerInfo===r)return;i=i.return}for(;U!==null;){if(i=Et(U),i===null)return;if(n=i.tag,n===5||n===6||n===26||n===27){t=o=i;continue d}U=U.parentNode}}t=t.return}a2(function(){var D=o,T=mc(a),R=[];d:{var c=h2.get(d);if(c!==void 0){var P=gU,J=d;switch(d){case"keypress":if(Ii(a)===0)break d;case"keydown":case"keyup":P=Up;break;case"focusin":J="focus",P=Ks;break;case"focusout":J="blur",P=Ks;break;case"beforeblur":case"afterblur":P=Ks;break;case"click":if(a.button===2)break d;case"auxclick":case"dblclick":case"mousedown":case"mousemove":case"mouseup":case"mouseout":case"mouseover":case"contextmenu":P=pD;break;case"drag":case"dragend":case"dragenter":case"dragexit":case"dragleave":case"dragover":case"dragstart":case"drop":P=wm;break;case"touchcancel":case"touchend":case"touchmove":case"touchstart":P=cp;break;case f2:case u2:case b2:P=Wm;break;case T2:P=Dp;break;case"scroll":case"scrollend":P=km;break;case"wheel":P=up;break;case"copy":case"cut":case"paste":P=dp;break;case"gotpointercapture":case"lostpointercapture":case"pointercancel":case"pointerdown":case"pointermove":case"pointerout":case"pointerover":case"pointerup":P=HD;break;case"toggle":case"beforetoggle":P=Tp}var H=(e&4)!==0,L=!H&&(d==="scroll"||d==="scrollend"),f=H?c!==null?c+"Capture":null:c;H=[];for(var l=D,h;l!==null;){var m=l;if(h=m.stateNode,m=m.tag,m!==5&&m!==26&&m!==27||h===null||f===null||(m=ao(l,f),m!=null&&H.push(lo(l,m,h))),L)break;l=l.return}0<H.length&&(c=new P(c,J,null,a,T),R.push({event:c,listeners:H}))}}if((e&7)===0){d:{if(c=d==="mouseover"||d==="pointerover",P=d==="mouseout"||d==="pointerout",c&&a!==An&&(J=a.relatedTarget||a.fromElement)&&(Et(J)||J[Po]))break d;if(P||c){if(c=T.window===T?T:(c=T.ownerDocument)?c.defaultView||c.parentWindow:window,P){if(J=a.relatedTarget||a.toElement,P=D,J=J?Et(J):null,J!==null&&(L=bo(J),H=J.tag,J!==L||H!==5&&H!==27&&H!==6))J=null}else P=null,J=D;if(P!==J){if(H=pD,m="onMouseLeave",f="onMouseEnter",l="mouse",d==="pointerout"||d==="pointerover")H=HD,m="onPointerLeave",f="onPointerEnter",l="pointer";if(L=P==null?c:Xr(P),h=J==null?c:Xr(J),c=new H(m,l+"leave",P,a,T),c.target=L,c.relatedTarget=h,m=null,Et(T)===D&&(H=new H(f,l+"enter",J,a,T),H.target=h,H.relatedTarget=L,m=H),L=m,P&&J)e:{H=TJ,f=P,l=J,h=0;for(m=f;m;m=H(m))h++;m=0;for(var B=l;B;B=H(B))m++;for(;0<h-m;)f=H(f),h--;for(;0<m-h;)l=H(l),m--;for(;h--;){if(f===l||l!==null&&f===l.alternate){H=f;break e}f=H(f),l=H(l)}H=null}else H=null;P!==null&&uf(R,c,P,H,!1),J!==null&&L!==null&&uf(R,L,J,H,!0)}}}d:{if(c=D?Xr(D):window,P=c.nodeName&&c.nodeName.toLowerCase(),P==="select"||P==="input"&&c.type==="file")var F=BD;else if(ED(c))if(s2)F=Ep;else{F=$p;var g=Hp}else P=c.nodeName,!P||P.toLowerCase()!=="input"||c.type!=="checkbox"&&c.type!=="radio"?D&&Rc(D.elementType)&&(F=BD):F=gp;if(F&&(F=F(d,D))){U2(R,F,a,T);break d}g&&g(d,c,D),d==="focusout"&&D&&c.type==="number"&&D.memoizedProps.value!=null&&Vn(c,"number",c.value)}switch(g=D?Xr(D):window,d){case"focusin":if(ED(g)||g.contentEditable==="true")At=g,Ln=D,Cr=null;break;case"focusout":Cr=Ln=At=null;break;case"mousedown":vn=!0;break;case"contextmenu":case"mouseup":case"dragend":vn=!1,LD(R,a,T);break;case"selectionchange":if(Vp)break;case"keydown":case"keyup":LD(R,a,T)}var v;if(Hc)d:{switch(d){case"compositionstart":var X="onCompositionStart";break d;case"compositionend":X="onCompositionEnd";break d;case"compositionupdate":X="onCompositionUpdate";break d}X=void 0}else Vt?o2(d,a)&&(X="onCompositionEnd"):d==="keydown"&&a.keyCode===229&&(X="onCompositionStart");if(X&&(r2&&a.locale!=="ko"&&(Vt||X!=="onCompositionStart"?X==="onCompositionEnd"&&Vt&&(v=t2()):(na=T,pc=("value"in na)?na.value:na.textContent,Vt=!0)),g=TU(D,X),0<g.length&&(X=new JD(X,d,null,a,T),R.push({event:X,listeners:g}),v?X.data=v:(v=i2(a),v!==null&&(X.data=v)))),v=Pp?Rp(d,a):mp(d,a))X=TU(D,"onBeforeInput"),0<X.length&&(g=new JD("onBeforeInput","beforeinput",null,a,T),R.push({event:g,listeners:X}),g.data=v);uJ(R,d,D,a,T)}Ou(R,e)})}function lo(d,e,a){return{instance:d,listener:e,currentTarget:a}}function TU(d,e){for(var a=e+"Capture",t=[];d!==null;){var r=d,o=r.stateNode;if(r=r.tag,r!==5&&r!==26&&r!==27||o===null||(r=ao(d,a),r!=null&&t.unshift(lo(d,r,o)),r=ao(d,e),r!=null&&t.push(lo(d,r,o))),d.tag===3)return t;d=d.return}return[]}function TJ(d){if(d===null)return null;do d=d.return;while(d&&d.tag!==5&&d.tag!==27);return d?d:null}function uf(d,e,a,t,r){for(var o=e._reactName,i=[];a!==null&&a!==t;){var U=a,n=U.alternate,D=U.stateNode;if(U=U.tag,n!==null&&n===t)break;U!==5&&U!==26&&U!==27||D===null||(n=D,r?(D=ao(a,o),D!=null&&i.unshift(lo(a,D,n))):r||(D=ao(a,o),D!=null&&i.push(lo(a,D,n)))),a=a.return}i.length!==0&&d.push({event:e,listeners:i})}var hJ=/\r\n?/g,PJ=/\u0000|\uFFFD/g;function bf(d){return(typeof d==="string"?d:""+d).replace(hJ,`
-`).replace(PJ,"")}function a1(d,e){return e=bf(e),bf(d)===e?!0:!1}function q(d,e,a,t,r,o){switch(a){case"children":typeof t==="string"?e==="body"||e==="textarea"&&t===""||_t(d,t):(typeof t==="number"||typeof t==="bigint")&&e!=="body"&&_t(d,""+t);break;case"className":Ji(d,"class",t);break;case"tabIndex":Ji(d,"tabindex",t);break;case"dir":case"role":case"viewBox":case"width":case"height":Ji(d,a,t);break;case"style":e2(d,t,o);break;case"data":if(e!=="object"){Ji(d,"data",t);break}case"src":case"href":if(t===""&&(e!=="a"||a!=="href")){d.removeAttribute(a);break}if(t==null||typeof t==="function"||typeof t==="symbol"||typeof t==="boolean"){d.removeAttribute(a);break}t=ji(""+t),d.setAttribute(a,t);break;case"action":case"formAction":if(typeof t==="function"){d.setAttribute(a,"javascript:throw new Error('A React form was unexpectedly submitted. If you called form.submit() manually, consider using form.requestSubmit() instead. If you\\'re trying to use event.stopPropagation() in a submit event handler, consider also calling event.preventDefault().')");break}else typeof o==="function"&&(a==="formAction"?(e!=="input"&&q(d,e,"name",r.name,r,null),q(d,e,"formEncType",r.formEncType,r,null),q(d,e,"formMethod",r.formMethod,r,null),q(d,e,"formTarget",r.formTarget,r,null)):(q(d,e,"encType",r.encType,r,null),q(d,e,"method",r.method,r,null),q(d,e,"target",r.target,r,null)));if(t==null||typeof t==="symbol"||typeof t==="boolean"){d.removeAttribute(a);break}t=ji(""+t),d.setAttribute(a,t);break;case"onClick":t!=null&&(d.onclick=Qe);break;case"onScroll":t!=null&&y("scroll",d);break;case"onScrollEnd":t!=null&&y("scrollend",d);break;case"dangerouslySetInnerHTML":if(t!=null){if(typeof t!=="object"||!("__html"in t))throw Error(p(61));if(a=t.__html,a!=null){if(r.children!=null)throw Error(p(60));d.innerHTML=a}}break;case"multiple":d.multiple=t&&typeof t!=="function"&&typeof t!=="symbol";break;case"muted":d.muted=t&&typeof t!=="function"&&typeof t!=="symbol";break;case"suppressContentEditableWarning":case"suppressHydrationWarning":case"defaultValue":case"defaultChecked":case"innerHTML":case"ref":break;case"autoFocus":break;case"xlinkHref":if(t==null||typeof t==="function"||typeof t==="boolean"||typeof t==="symbol"){d.removeAttribute("xlink:href");break}a=ji(""+t),d.setAttributeNS("http://www.w3.org/1999/xlink","xlink:href",a);break;case"contentEditable":case"spellCheck":case"draggable":case"value":case"autoReverse":case"externalResourcesRequired":case"focusable":case"preserveAlpha":t!=null&&typeof t!=="function"&&typeof t!=="symbol"?d.setAttribute(a,""+t):d.removeAttribute(a);break;case"inert":case"allowFullScreen":case"async":case"autoPlay":case"controls":case"default":case"defer":case"disabled":case"disablePictureInPicture":case"disableRemotePlayback":case"formNoValidate":case"hidden":case"loop":case"noModule":case"noValidate":case"open":case"playsInline":case"readOnly":case"required":case"reversed":case"scoped":case"seamless":case"itemScope":t&&typeof t!=="function"&&typeof t!=="symbol"?d.setAttribute(a,""):d.removeAttribute(a);break;case"capture":case"download":t===!0?d.setAttribute(a,""):t!==!1&&t!=null&&typeof t!=="function"&&typeof t!=="symbol"?d.setAttribute(a,t):d.removeAttribute(a);break;case"cols":case"rows":case"size":case"span":t!=null&&typeof t!=="function"&&typeof t!=="symbol"&&!isNaN(t)&&1<=t?d.setAttribute(a,t):d.removeAttribute(a);break;case"rowSpan":case"start":t==null||typeof t==="function"||typeof t==="symbol"||isNaN(t)?d.removeAttribute(a):d.setAttribute(a,t);break;case"popover":y("beforetoggle",d),y("toggle",d),vi(d,"popover",t);break;case"xlinkActuate":Ve(d,"http://www.w3.org/1999/xlink","xlink:actuate",t);break;case"xlinkArcrole":Ve(d,"http://www.w3.org/1999/xlink","xlink:arcrole",t);break;case"xlinkRole":Ve(d,"http://www.w3.org/1999/xlink","xlink:role",t);break;case"xlinkShow":Ve(d,"http://www.w3.org/1999/xlink","xlink:show",t);break;case"xlinkTitle":Ve(d,"http://www.w3.org/1999/xlink","xlink:title",t);break;case"xlinkType":Ve(d,"http://www.w3.org/1999/xlink","xlink:type",t);break;case"xmlBase":Ve(d,"http://www.w3.org/XML/1998/namespace","xml:base",t);break;case"xmlLang":Ve(d,"http://www.w3.org/XML/1998/namespace","xml:lang",t);break;case"xmlSpace":Ve(d,"http://www.w3.org/XML/1998/namespace","xml:space",t);break;case"is":vi(d,"is",t);break;case"innerText":case"textContent":break;default:if(!(2<a.length)||a[0]!=="o"&&a[0]!=="O"||a[1]!=="n"&&a[1]!=="N")a=_m.get(a)||a,vi(d,a,t)}}function rc(d,e,a,t,r,o){switch(a){case"style":e2(d,t,o);break;case"dangerouslySetInnerHTML":if(t!=null){if(typeof t!=="object"||!("__html"in t))throw Error(p(61));if(a=t.__html,a!=null){if(r.children!=null)throw Error(p(60));d.innerHTML=a}}break;case"children":typeof t==="string"?_t(d,t):(typeof t==="number"||typeof t==="bigint")&&_t(d,""+t);break;case"onScroll":t!=null&&y("scroll",d);break;case"onScrollEnd":t!=null&&y("scrollend",d);break;case"onClick":t!=null&&(d.onclick=Qe);break;case"suppressContentEditableWarning":case"suppressHydrationWarning":case"innerHTML":case"ref":break;case"innerText":case"textContent":break;default:if(!wf.hasOwnProperty(a))d:{if(a[0]==="o"&&a[1]==="n"&&(r=a.endsWith("Capture"),e=a.slice(2,r?a.length-7:void 0),o=d[Qd]||null,o=o!=null?o[a]:null,typeof o==="function"&&d.removeEventListener(e,o,r),typeof t==="function")){typeof o!=="function"&&o!==null&&(a in d?d[a]=null:d.hasAttribute(a)&&d.removeAttribute(a)),d.addEventListener(e,t,r);break d}a in d?d[a]=t:t===!0?d.setAttribute(a,""):vi(d,a,t)}}}function Ed(d,e,a){switch(e){case"div":case"span":case"svg":case"path":case"a":case"g":case"p":case"li":break;case"img":y("error",d),y("load",d);var t=!1,r=!1,o;for(o in a)if(a.hasOwnProperty(o)){var i=a[o];if(i!=null)switch(o){case"src":t=!0;break;case"srcSet":r=!0;break;case"children":case"dangerouslySetInnerHTML":throw Error(p(137,e));default:q(d,e,o,i,a,null)}}r&&q(d,e,"srcSet",a.srcSet,a,null),t&&q(d,e,"src",a.src,a,null);return;case"input":y("invalid",d);var U=o=i=r=null,n=null,D=null;for(t in a)if(a.hasOwnProperty(t)){var T=a[t];if(T!=null)switch(t){case"name":r=T;break;case"type":i=T;break;case"checked":n=T;break;case"defaultChecked":D=T;break;case"value":o=T;break;case"defaultValue":U=T;break;case"children":case"dangerouslySetInnerHTML":if(T!=null)throw Error(p(137,e));break;default:q(d,e,t,T,a,null)}}Wf(d,o,U,n,D,i,r,!1);return;case"select":y("invalid",d),t=i=o=null;for(r in a)if(a.hasOwnProperty(r)&&(U=a[r],U!=null))switch(r){case"value":o=U;break;case"defaultValue":i=U;break;case"multiple":t=U;default:q(d,e,r,U,a,null)}e=o,a=i,d.multiple=!!t,e!=null?Ft(d,!!t,e,!1):a!=null&&Ft(d,!!t,a,!0);return;case"textarea":y("invalid",d),o=r=t=null;for(i in a)if(a.hasOwnProperty(i)&&(U=a[i],U!=null))switch(i){case"value":t=U;break;case"defaultValue":r=U;break;case"children":o=U;break;case"dangerouslySetInnerHTML":if(U!=null)throw Error(p(91));break;default:q(d,e,i,U,a,null)}d2(d,t,r,o);return;case"option":for(n in a)if(a.hasOwnProperty(n)&&(t=a[n],t!=null))switch(n){case"selected":d.selected=t&&typeof t!=="function"&&typeof t!=="symbol";break;default:q(d,e,n,t,a,null)}return;case"dialog":y("beforetoggle",d),y("toggle",d),y("cancel",d),y("close",d);break;case"iframe":case"object":y("load",d);break;case"video":case"audio":for(t=0;t<co.length;t++)y(co[t],d);break;case"image":y("error",d),y("load",d);break;case"details":y("toggle",d);break;case"embed":case"source":case"link":y("error",d),y("load",d);case"area":case"base":case"br":case"col":case"hr":case"keygen":case"meta":case"param":case"track":case"wbr":case"menuitem":for(D in a)if(a.hasOwnProperty(D)&&(t=a[D],t!=null))switch(D){case"children":case"dangerouslySetInnerHTML":throw Error(p(137,e));default:q(d,e,D,t,a,null)}return;default:if(Rc(e)){for(T in a)a.hasOwnProperty(T)&&(t=a[T],t!==void 0&&rc(d,e,T,t,a,void 0));return}}for(U in a)a.hasOwnProperty(U)&&(t=a[U],t!=null&&q(d,e,U,t,a,null))}function RJ(d,e,a,t){switch(e){case"div":case"span":case"svg":case"path":case"a":case"g":case"p":case"li":break;case"input":var r=null,o=null,i=null,U=null,n=null,D=null,T=null;for(P in a){var R=a[P];if(a.hasOwnProperty(P)&&R!=null)switch(P){case"checked":break;case"value":break;case"defaultValue":n=R;default:t.hasOwnProperty(P)||q(d,e,P,null,t,R)}}for(var c in t){var P=t[c];if(R=a[c],t.hasOwnProperty(c)&&(P!=null||R!=null))switch(c){case"type":o=P;break;case"name":r=P;break;case"checked":D=P;break;case"defaultChecked":T=P;break;case"value":i=P;break;case"defaultValue":U=P;break;case"children":case"dangerouslySetInnerHTML":if(P!=null)throw Error(p(137,e));break;default:P!==R&&q(d,e,c,P,t,R)}}Bn(d,i,U,n,D,T,o,r);return;case"select":P=i=U=c=null;for(o in a)if(n=a[o],a.hasOwnProperty(o)&&n!=null)switch(o){case"value":break;case"multiple":P=n;default:t.hasOwnProperty(o)||q(d,e,o,null,t,n)}for(r in t)if(o=t[r],n=a[r],t.hasOwnProperty(r)&&(o!=null||n!=null))switch(r){case"value":c=o;break;case"defaultValue":U=o;break;case"multiple":i=o;default:o!==n&&q(d,e,r,o,t,n)}e=U,a=i,t=P,c!=null?Ft(d,!!a,c,!1):!!t!==!!a&&(e!=null?Ft(d,!!a,e,!0):Ft(d,!!a,a?[]:"",!1));return;case"textarea":P=c=null;for(U in a)if(r=a[U],a.hasOwnProperty(U)&&r!=null&&!t.hasOwnProperty(U))switch(U){case"value":break;case"children":break;default:q(d,e,U,null,t,r)}for(i in t)if(r=t[i],o=a[i],t.hasOwnProperty(i)&&(r!=null||o!=null))switch(i){case"value":c=r;break;case"defaultValue":P=r;break;case"children":break;case"dangerouslySetInnerHTML":if(r!=null)throw Error(p(91));break;default:r!==o&&q(d,e,i,r,t,o)}Of(d,c,P);return;case"option":for(var J in a)if(c=a[J],a.hasOwnProperty(J)&&c!=null&&!t.hasOwnProperty(J))switch(J){case"selected":d.selected=!1;break;default:q(d,e,J,null,t,c)}for(n in t)if(c=t[n],P=a[n],t.hasOwnProperty(n)&&c!==P&&(c!=null||P!=null))switch(n){case"selected":d.selected=c&&typeof c!=="function"&&typeof c!=="symbol";break;default:q(d,e,n,c,t,P)}return;case"img":case"link":case"area":case"base":case"br":case"col":case"embed":case"hr":case"keygen":case"meta":case"param":case"source":case"track":case"wbr":case"menuitem":for(var H in a)c=a[H],a.hasOwnProperty(H)&&c!=null&&!t.hasOwnProperty(H)&&q(d,e,H,null,t,c);for(D in t)if(c=t[D],P=a[D],t.hasOwnProperty(D)&&c!==P&&(c!=null||P!=null))switch(D){case"children":case"dangerouslySetInnerHTML":if(c!=null)throw Error(p(137,e));break;default:q(d,e,D,c,t,P)}return;default:if(Rc(e)){for(var L in a)c=a[L],a.hasOwnProperty(L)&&c!==void 0&&!t.hasOwnProperty(L)&&rc(d,e,L,void 0,t,c);for(T in t)c=t[T],P=a[T],!t.hasOwnProperty(T)||c===P||c===void 0&&P===void 0||rc(d,e,T,c,t,P);return}}for(var f in a)c=a[f],a.hasOwnProperty(f)&&c!=null&&!t.hasOwnProperty(f)&&q(d,e,f,null,t,c);for(R in t)c=t[R],P=a[R],!t.hasOwnProperty(R)||c===P||c==null&&P==null||q(d,e,R,c,t,P)}function Tf(d){switch(d){case"css":case"script":case"font":case"img":case"image":case"input":case"link":return!0;default:return!1}}function mJ(){if(typeof performance.getEntriesByType==="function"){for(var d=0,e=0,a=performance.getEntriesByType("resource"),t=0;t<a.length;t++){var r=a[t],{transferSize:o,initiatorType:i,duration:U}=r;if(o&&U&&Tf(i)){i=0,U=r.responseEnd;for(t+=1;t<a.length;t++){var n=a[t],D=n.startTime;if(D>U)break;var T=n.transferSize,R=n.initiatorType;T&&Tf(R)&&(n=n.responseEnd,i+=T*(n<U?1:(U-D)/(n-D)))}if(--t,e+=8*(o+i)/(r.duration/1000),d++,10<d)break}}if(0<d)return e/d/1e6}return navigator.connection&&(d=navigator.connection.downlink,typeof d==="number")?d:5}var oc=null,ic=null;function hU(d){return d.nodeType===9?d:d.ownerDocument}function hf(d){switch(d){case"http://www.w3.org/2000/svg":return 1;case"http://www.w3.org/1998/Math/MathML":return 2;default:return 0}}function t1(d,e){if(d===0)switch(e){case"svg":return 1;case"math":return 2;default:return 0}return d===1&&e==="foreignObject"?0:d}function Uc(d,e){return d==="textarea"||d==="noscript"||typeof e.children==="string"||typeof e.children==="number"||typeof e.children==="bigint"||typeof e.dangerouslySetInnerHTML==="object"&&e.dangerouslySetInnerHTML!==null&&e.dangerouslySetInnerHTML.__html!=null}var bn=null;function pJ(){var d=window.event;if(d&&d.type==="popstate"){if(d===bn)return!1;return bn=d,!0}return bn=null,!1}var r1=typeof setTimeout==="function"?setTimeout:void 0,JJ=typeof clearTimeout==="function"?clearTimeout:void 0,Pf=typeof Promise==="function"?Promise:void 0,HJ=typeof queueMicrotask==="function"?queueMicrotask:typeof Pf<"u"?function(d){return Pf.resolve(null).then(d).catch($J)}:r1;function $J(d){setTimeout(function(){throw d})}function ga(d){return d==="head"}function Rf(d,e){var a=e,t=0;do{var r=a.nextSibling;if(d.removeChild(a),r&&r.nodeType===8)if(a=r.data,a==="/$"||a==="/&"){if(t===0){d.removeChild(r),Ot(e);return}t--}else if(a==="$"||a==="$?"||a==="$~"||a==="$!"||a==="&")t++;else if(a==="html")Or(d.ownerDocument.documentElement);else if(a==="head"){a=d.ownerDocument.head,Or(a);for(var o=a.firstChild;o;){var i=o.nextSibling,U=o.nodeName;o[Ro]||U==="SCRIPT"||U==="STYLE"||U==="LINK"&&o.rel.toLowerCase()==="stylesheet"||a.removeChild(o),o=i}}else a==="body"&&Or(d.ownerDocument.body);a=r}while(a);Ot(e)}function mf(d,e){var a=d;d=0;do{var t=a.nextSibling;if(a.nodeType===1?e?(a._stashedDisplay=a.style.display,a.style.display="none"):(a.style.display=a._stashedDisplay||"",a.getAttribute("style")===""&&a.removeAttribute("style")):a.nodeType===3&&(e?(a._stashedText=a.nodeValue,a.nodeValue=""):a.nodeValue=a._stashedText||""),t&&t.nodeType===8)if(a=t.data,a==="/$")if(d===0)break;else d--;else a!=="$"&&a!=="$?"&&a!=="$~"&&a!=="$!"||d++;a=t}while(a)}function sc(d){var e=d.firstChild;e&&e.nodeType===10&&(e=e.nextSibling);for(;e;){var a=e;switch(e=e.nextSibling,a.nodeName){case"HTML":case"HEAD":case"BODY":sc(a),Pc(a);continue;case"SCRIPT":case"STYLE":continue;case"LINK":if(a.rel.toLowerCase()==="stylesheet")continue}d.removeChild(a)}}function gJ(d,e,a,t){for(;d.nodeType===1;){var r=a;if(d.nodeName.toLowerCase()!==e.toLowerCase()){if(!t&&(d.nodeName!=="INPUT"||d.type!=="hidden"))break}else if(!t)if(e==="input"&&d.type==="hidden"){var o=r.name==null?null:""+r.name;if(r.type==="hidden"&&d.getAttribute("name")===o)return d}else return d;else if(!d[Ro])switch(e){case"meta":if(!d.hasAttribute("itemprop"))break;return d;case"link":if(o=d.getAttribute("rel"),o==="stylesheet"&&d.hasAttribute("data-precedence"))break;else if(o!==r.rel||d.getAttribute("href")!==(r.href==null||r.href===""?null:r.href)||d.getAttribute("crossorigin")!==(r.crossOrigin==null?null:r.crossOrigin)||d.getAttribute("title")!==(r.title==null?null:r.title))break;return d;case"style":if(d.hasAttribute("data-precedence"))break;return d;case"script":if(o=d.getAttribute("src"),(o!==(r.src==null?null:r.src)||d.getAttribute("type")!==(r.type==null?null:r.type)||d.getAttribute("crossorigin")!==(r.crossOrigin==null?null:r.crossOrigin))&&o&&d.hasAttribute("async")&&!d.hasAttribute("itemprop"))break;return d;default:return d}if(d=Ue(d.nextSibling),d===null)break}return null}function EJ(d,e,a){if(e==="")return null;for(;d.nodeType!==3;){if((d.nodeType!==1||d.nodeName!=="INPUT"||d.type!=="hidden")&&!a)return null;if(d=Ue(d.nextSibling),d===null)return null}return d}function o1(d,e){for(;d.nodeType!==8;){if((d.nodeType!==1||d.nodeName!=="INPUT"||d.type!=="hidden")&&!e)return null;if(d=Ue(d.nextSibling),d===null)return null}return d}function nc(d){return d.data==="$?"||d.data==="$~"}function cc(d){return d.data==="$!"||d.data==="$?"&&d.ownerDocument.readyState!=="loading"}function BJ(d,e){var a=d.ownerDocument;if(d.data==="$~")d._reactRetry=e;else if(d.data!=="$?"||a.readyState!=="loading")e();else{var t=function(){e(),a.removeEventListener("DOMContentLoaded",t)};a.addEventListener("DOMContentLoaded",t),d._reactRetry=t}}function Ue(d){for(;d!=null;d=d.nextSibling){var e=d.nodeType;if(e===1||e===3)break;if(e===8){if(e=d.data,e==="$"||e==="$!"||e==="$?"||e==="$~"||e==="&"||e==="F!"||e==="F")break;if(e==="/$"||e==="/&")return null}}return d}var lc=null;function pf(d){d=d.nextSibling;for(var e=0;d;){if(d.nodeType===8){var a=d.data;if(a==="/$"||a==="/&"){if(e===0)return Ue(d.nextSibling);e--}else a!=="$"&&a!=="$!"&&a!=="$?"&&a!=="$~"&&a!=="&"||e++}d=d.nextSibling}return null}function Jf(d){d=d.previousSibling;for(var e=0;d;){if(d.nodeType===8){var a=d.data;if(a==="$"||a==="$!"||a==="$?"||a==="$~"||a==="&"){if(e===0)return d;e--}else a!=="/$"&&a!=="/&"||e++}d=d.previousSibling}return null}function i1(d,e,a){switch(e=hU(a),d){case"html":if(d=e.documentElement,!d)throw Error(p(452));return d;case"head":if(d=e.head,!d)throw Error(p(453));return d;case"body":if(d=e.body,!d)throw Error(p(454));return d;default:throw Error(p(451))}}function Or(d){for(var e=d.attributes;e.length;)d.removeAttributeNode(e[0]);Pc(d)}var se=new Map,Hf=new Set;function PU(d){return typeof d.getRootNode==="function"?d.getRootNode():d.nodeType===9?d:d.ownerDocument}var ke=_.d;_.d={f:VJ,r:AJ,D:xJ,C:LJ,L:vJ,m:jJ,X:IJ,S:XJ,M:QJ};function VJ(){var d=ke.f(),e=QU();return d||e}function AJ(d){var e=dr(d);e!==null&&e.tag===5&&e.type==="form"?eu(e):ke.r(d)}var rr=typeof document>"u"?null:document;function U1(d,e,a){var t=rr;if(t&&typeof e==="string"&&e){var r=ae(e);r='link[rel="'+d+'"][href="'+r+'"]',typeof a==="string"&&(r+='[crossorigin="'+a+'"]'),Hf.has(r)||(Hf.add(r),d={rel:d,crossOrigin:a,href:e},t.querySelector(r)===null&&(e=t.createElement("link"),Ed(e,"link",d),Rd(e),t.head.appendChild(e)))}}function xJ(d){ke.D(d),U1("dns-prefetch",d,null)}function LJ(d,e){ke.C(d,e),U1("preconnect",d,e)}function vJ(d,e,a){ke.L(d,e,a);var t=rr;if(t&&d&&e){var r='link[rel="preload"][as="'+ae(e)+'"]';e==="image"?a&&a.imageSrcSet?(r+='[imagesrcset="'+ae(a.imageSrcSet)+'"]',typeof a.imageSizes==="string"&&(r+='[imagesizes="'+ae(a.imageSizes)+'"]')):r+='[href="'+ae(d)+'"]':r+='[href="'+ae(d)+'"]';var o=r;switch(e){case"style":o=Wt(d);break;case"script":o=or(d)}se.has(o)||(d=ad({rel:"preload",href:e==="image"&&a&&a.imageSrcSet?void 0:d,as:e},a),se.set(o,d),t.querySelector(r)!==null||e==="style"&&t.querySelector(go(o))||e==="script"&&t.querySelector(Eo(o))||(e=t.createElement("link"),Ed(e,"link",d),Rd(e),t.head.appendChild(e)))}}function jJ(d,e){ke.m(d,e);var a=rr;if(a&&d){var t=e&&typeof e.as==="string"?e.as:"script",r='link[rel="modulepreload"][as="'+ae(t)+'"][href="'+ae(d)+'"]',o=r;switch(t){case"audioworklet":case"paintworklet":case"serviceworker":case"sharedworker":case"worker":case"script":o=or(d)}if(!se.has(o)&&(d=ad({rel:"modulepreload",href:d},e),se.set(o,d),a.querySelector(r)===null)){switch(t){case"audioworklet":case"paintworklet":case"serviceworker":case"sharedworker":case"worker":case"script":if(a.querySelector(Eo(o)))return}t=a.createElement("link"),Ed(t,"link",d),Rd(t),a.head.appendChild(t)}}}function XJ(d,e,a){ke.S(d,e,a);var t=rr;if(t&&d){var r=Qt(t).hoistableStyles,o=Wt(d);e=e||"default";var i=r.get(o);if(!i){var U={loading:0,preload:null};if(i=t.querySelector(go(o)))U.loading=5;else{d=ad({rel:"stylesheet",href:d,"data-precedence":e},a),(a=se.get(o))&&a0(d,a);var n=i=t.createElement("link");Rd(n),Ed(n,"link",d),n._p=new Promise(function(D,T){n.onload=D,n.onerror=T}),n.addEventListener("load",function(){U.loading|=1}),n.addEventListener("error",function(){U.loading|=2}),U.loading|=4,Mi(i,e,t)}i={type:"stylesheet",instance:i,count:1,state:U},r.set(o,i)}}}function IJ(d,e){ke.X(d,e);var a=rr;if(a&&d){var t=Qt(a).hoistableScripts,r=or(d),o=t.get(r);o||(o=a.querySelector(Eo(r)),o||(d=ad({src:d,async:!0},e),(e=se.get(r))&&t0(d,e),o=a.createElement("script"),Rd(o),Ed(o,"link",d),a.head.appendChild(o)),o={type:"script",instance:o,count:1,state:null},t.set(r,o))}}function QJ(d,e){ke.M(d,e);var a=rr;if(a&&d){var t=Qt(a).hoistableScripts,r=or(d),o=t.get(r);o||(o=a.querySelector(Eo(r)),o||(d=ad({src:d,async:!0,type:"module"},e),(e=se.get(r))&&t0(d,e),o=a.createElement("script"),Rd(o),Ed(o,"link",d),a.head.appendChild(o)),o={type:"script",instance:o,count:1,state:null},t.set(r,o))}}function $f(d,e,a,t){var r=(r=fa.current)?PU(r):null;if(!r)throw Error(p(446));switch(d){case"meta":case"title":return null;case"style":return typeof a.precedence==="string"&&typeof a.href==="string"?(e=Wt(a.href),a=Qt(r).hoistableStyles,t=a.get(e),t||(t={type:"style",instance:null,count:0,state:null},a.set(e,t)),t):{type:"void",instance:null,count:0,state:null};case"link":if(a.rel==="stylesheet"&&typeof a.href==="string"&&typeof a.precedence==="string"){d=Wt(a.href);var o=Qt(r).hoistableStyles,i=o.get(d);if(i||(r=r.ownerDocument||r,i={type:"stylesheet",instance:null,count:0,state:{loading:0,preload:null}},o.set(d,i),(o=r.querySelector(go(d)))&&!o._p&&(i.instance=o,i.state.loading=5),se.has(d)||(a={rel:"preload",as:"style",href:a.href,crossOrigin:a.crossOrigin,integrity:a.integrity,media:a.media,hrefLang:a.hrefLang,referrerPolicy:a.referrerPolicy},se.set(d,a),o||FJ(r,d,a,i.state))),e&&t===null)throw Error(p(528,""));return i}if(e&&t!==null)throw Error(p(529,""));return null;case"script":return e=a.async,a=a.src,typeof a==="string"&&e&&typeof e!=="function"&&typeof e!=="symbol"?(e=or(a),a=Qt(r).hoistableScripts,t=a.get(e),t||(t={type:"script",instance:null,count:0,state:null},a.set(e,t)),t):{type:"void",instance:null,count:0,state:null};default:throw Error(p(444,d))}}function Wt(d){return'href="'+ae(d)+'"'}function go(d){return'link[rel="stylesheet"]['+d+"]"}function s1(d){return ad({},d,{"data-precedence":d.precedence,precedence:null})}function FJ(d,e,a,t){d.querySelector('link[rel="preload"][as="style"]['+e+"]")?t.loading=1:(e=d.createElement("link"),t.preload=e,e.addEventListener("load",function(){return t.loading|=1}),e.addEventListener("error",function(){return t.loading|=2}),Ed(e,"link",a),Rd(e),d.head.appendChild(e))}function or(d){return'[src="'+ae(d)+'"]'}function Eo(d){return"script[async]"+d}function gf(d,e,a){if(e.count++,e.instance===null)switch(e.type){case"style":var t=d.querySelector('style[data-href~="'+ae(a.href)+'"]');if(t)return e.instance=t,Rd(t),t;var r=ad({},a,{"data-href":a.href,"data-precedence":a.precedence,href:null,precedence:null});return t=(d.ownerDocument||d).createElement("style"),Rd(t),Ed(t,"style",r),Mi(t,a.precedence,d),e.instance=t;case"stylesheet":r=Wt(a.href);var o=d.querySelector(go(r));if(o)return e.state.loading|=4,e.instance=o,Rd(o),o;t=s1(a),(r=se.get(r))&&a0(t,r),o=(d.ownerDocument||d).createElement("link"),Rd(o);var i=o;return i._p=new Promise(function(U,n){i.onload=U,i.onerror=n}),Ed(o,"link",t),e.state.loading|=4,Mi(o,a.precedence,d),e.instance=o;case"script":if(o=or(a.src),r=d.querySelector(Eo(o)))return e.instance=r,Rd(r),r;if(t=a,r=se.get(o))t=ad({},a),t0(t,r);return d=d.ownerDocument||d,r=d.createElement("script"),Rd(r),Ed(r,"link",t),d.head.appendChild(r),e.instance=r;case"void":return null;default:throw Error(p(443,e.type))}else e.type==="stylesheet"&&(e.state.loading&4)===0&&(t=e.instance,e.state.loading|=4,Mi(t,a.precedence,d));return e.instance}function Mi(d,e,a){for(var t=a.querySelectorAll('link[rel="stylesheet"][data-precedence],style[data-precedence]'),r=t.length?t[t.length-1]:null,o=r,i=0;i<t.length;i++){var U=t[i];if(U.dataset.precedence===e)o=U;else if(o!==r)break}o?o.parentNode.insertBefore(d,o.nextSibling):(e=a.nodeType===9?a.head:a,e.insertBefore(d,e.firstChild))}function a0(d,e){d.crossOrigin==null&&(d.crossOrigin=e.crossOrigin),d.referrerPolicy==null&&(d.referrerPolicy=e.referrerPolicy),d.title==null&&(d.title=e.title)}function t0(d,e){d.crossOrigin==null&&(d.crossOrigin=e.crossOrigin),d.referrerPolicy==null&&(d.referrerPolicy=e.referrerPolicy),d.integrity==null&&(d.integrity=e.integrity)}var _i=null;function Ef(d,e,a){if(_i===null){var t=new Map,r=_i=new Map;r.set(a,t)}else r=_i,t=r.get(a),t||(t=new Map,r.set(a,t));if(t.has(d))return t;t.set(d,null),a=a.getElementsByTagName(d);for(r=0;r<a.length;r++){var o=a[r];if(!(o[Ro]||o[Hd]||d==="link"&&o.getAttribute("rel")==="stylesheet")&&o.namespaceURI!=="http://www.w3.org/2000/svg"){var i=o.getAttribute(e)||"";i=d+i;var U=t.get(i);U?U.push(o):t.set(i,[o])}}return t}function Bf(d,e,a){d=d.ownerDocument||d,d.head.insertBefore(a,e==="title"?d.querySelector("head > title"):null)}function yJ(d,e,a){if(a===1||e.itemProp!=null)return!1;switch(d){case"meta":case"title":return!0;case"style":if(typeof e.precedence!=="string"||typeof e.href!=="string"||e.href==="")break;return!0;case"link":if(typeof e.rel!=="string"||typeof e.href!=="string"||e.href===""||e.onLoad||e.onError)break;switch(e.rel){case"stylesheet":return d=e.disabled,typeof e.precedence==="string"&&d==null;default:return!0}case"script":if(e.async&&typeof e.async!=="function"&&typeof e.async!=="symbol"&&!e.onLoad&&!e.onError&&e.src&&typeof e.src==="string")return!0}return!1}function n1(d){return d.type==="stylesheet"&&(d.state.loading&3)===0?!1:!0}function YJ(d,e,a,t){if(a.type==="stylesheet"&&(typeof t.media!=="string"||matchMedia(t.media).matches!==!1)&&(a.state.loading&4)===0){if(a.instance===null){var r=Wt(t.href),o=e.querySelector(go(r));if(o){e=o._p,e!==null&&typeof e==="object"&&typeof e.then==="function"&&(d.count++,d=RU.bind(d),e.then(d,d)),a.state.loading|=4,a.instance=o,Rd(o);return}o=e.ownerDocument||e,t=s1(t),(r=se.get(r))&&a0(t,r),o=o.createElement("link"),Rd(o);var i=o;i._p=new Promise(function(U,n){i.onload=U,i.onerror=n}),Ed(o,"link",t),a.instance=o}d.stylesheets===null&&(d.stylesheets=new Map),d.stylesheets.set(a,e),(e=a.state.preload)&&(a.state.loading&3)===0&&(d.count++,a=RU.bind(d),e.addEventListener("load",a),e.addEventListener("error",a))}}var Tn=0;function zJ(d,e){return d.stylesheets&&d.count===0&&Ki(d,d.stylesheets),0<d.count||0<d.imgCount?function(a){var t=setTimeout(function(){if(d.stylesheets&&Ki(d,d.stylesheets),d.unsuspend){var o=d.unsuspend;d.unsuspend=null,o()}},60000+e);0<d.imgBytes&&Tn===0&&(Tn=62500*mJ());var r=setTimeout(function(){if(d.waitingForImages=!1,d.count===0&&(d.stylesheets&&Ki(d,d.stylesheets),d.unsuspend)){var o=d.unsuspend;d.unsuspend=null,o()}},(d.imgBytes>Tn?50:800)+e);return d.unsuspend=a,function(){d.unsuspend=null,clearTimeout(t),clearTimeout(r)}}:null}function RU(){if(this.count--,this.count===0&&(this.imgCount===0||!this.waitingForImages)){if(this.stylesheets)Ki(this,this.stylesheets);else if(this.unsuspend){var d=this.unsuspend;this.unsuspend=null,d()}}}var mU=null;function Ki(d,e){d.stylesheets=null,d.unsuspend!==null&&(d.count++,mU=new Map,e.forEach(SJ,d),mU=null,RU.call(d))}function SJ(d,e){if(!(e.state.loading&4)){var a=mU.get(d);if(a)var t=a.get(null);else{a=new Map,mU.set(d,a);for(var r=d.querySelectorAll("link[data-precedence],style[data-precedence]"),o=0;o<r.length;o++){var i=r[o];if(i.nodeName==="LINK"||i.getAttribute("media")!=="not all")a.set(i.dataset.precedence,i),t=i}t&&a.set(null,t)}r=e.instance,i=r.getAttribute("data-precedence"),o=a.get(i)||t,o===t&&a.set(null,r),a.set(i,r),this.count++,t=RU.bind(this),r.addEventListener("load",t),r.addEventListener("error",t),o?o.parentNode.insertBefore(r,o.nextSibling):(d=d.nodeType===9?d.head:d,d.insertBefore(r,d.firstChild)),e.state.loading|=4}}var Do={$$typeof:Ie,Provider:null,Consumer:null,_currentValue:Ka,_currentValue2:Ka,_threadCount:0};function ZJ(d,e,a,t,r,o,i,U,n){this.tag=1,this.containerInfo=d,this.pingCache=this.current=this.pendingChildren=null,this.timeoutHandle=-1,this.callbackNode=this.next=this.pendingContext=this.context=this.cancelPendingCommit=null,this.callbackPriority=0,this.expirationTimes=Zs(-1),this.entangledLanes=this.shellSuspendCounter=this.errorRecoveryDisabledLanes=this.expiredLanes=this.warmLanes=this.pingedLanes=this.suspendedLanes=this.pendingLanes=0,this.entanglements=Zs(0),this.hiddenUpdates=Zs(null),this.identifierPrefix=t,this.onUncaughtError=r,this.onCaughtError=o,this.onRecoverableError=i,this.pooledCache=null,this.pooledCacheLanes=0,this.formState=n,this.incompleteTransitions=new Map}function CJ(d,e,a,t,r,o,i,U,n,D,T,R){return d=new ZJ(d,e,a,i,n,D,T,R,U),e=1,o===!0&&(e|=24),o=Zd(3,null,null,e),d.current=o,o.stateNode=d,e=xc(),e.refCount++,d.pooledCache=e,e.refCount++,o.memoizedState={element:t,isDehydrated:a,cache:e},jc(o),d}function MJ(d){if(!d)return vt;return d=vt,d}function c1(d,e,a,t,r,o){r=MJ(r),t.context===null?t.context=r:t.pendingContext=r,t=qa(e),t.payload={element:a},o=o===void 0?null:o,o!==null&&(t.callback=o),a=Na(d,t,e),a!==null&&(Id(a,d,e),_r(a,d,e))}function Vf(d,e){if(d=d.memoizedState,d!==null&&d.dehydrated!==null){var a=d.retryLane;d.retryLane=a!==0&&a<e?a:e}}function r0(d,e){Vf(d,e),(d=d.alternate)&&Vf(d,e)}function l1(d){if(d.tag===13||d.tag===31){var e=Ut(d,67108864);e!==null&&Id(e,d,67108864),r0(d,67108864)}}function Af(d){if(d.tag===13||d.tag===31){var e=ie();e=Kf(e);var a=Ut(d,e);a!==null&&Id(a,d,e),r0(d,e)}}var pU=!0;function _J(d,e,a,t){var r=j.T;j.T=null;var o=_.p;try{_.p=2,o0(d,e,a,t)}finally{_.p=o,j.T=r}}function KJ(d,e,a,t){var r=j.T;j.T=null;var o=_.p;try{_.p=8,o0(d,e,a,t)}finally{_.p=o,j.T=r}}function o0(d,e,a,t){if(pU){var r=Dc(t);if(r===null)un(d,e,t,JU,a),xf(d,t);else if(GJ(r,d,e,a,t))t.stopPropagation();else if(xf(d,t),e&4&&-1<kJ.indexOf(d)){for(;r!==null;){var o=dr(r);if(o!==null)switch(o.tag){case 3:if(o=o.stateNode,o.current.memoizedState.isDehydrated){var i=Za(o.pendingLanes);if(i!==0){var U=o;U.pendingLanes|=2;for(U.entangledLanes|=2;i;){var n=1<<31-Kd(i);U.entanglements[1]|=n,i&=~n}Ke(o),(M&6)===0&&(lU=Md()+500,$o(0,!1))}}break;case 31:case 13:U=Ut(o,2),U!==null&&Id(U,o,2),QU(),r0(o,2)}if(o=Dc(t),o===null&&un(d,e,t,JU,a),o===r)break;r=o}r!==null&&t.stopPropagation()}else un(d,e,t,null,a)}}function Dc(d){return d=mc(d),i0(d)}var JU=null;function i0(d){if(JU=null,d=Et(d),d!==null){var e=bo(d);if(e===null)d=null;else{var a=e.tag;if(a===13){if(d=Xf(e),d!==null)return d;d=null}else if(a===31){if(d=If(e),d!==null)return d;d=null}else if(a===3){if(e.stateNode.current.memoizedState.isDehydrated)return e.tag===3?e.stateNode.containerInfo:null;d=null}else e!==d&&(d=null)}}return JU=d,null}function D1(d){switch(d){case"beforetoggle":case"cancel":case"click":case"close":case"contextmenu":case"copy":case"cut":case"auxclick":case"dblclick":case"dragend":case"dragstart":case"drop":case"focusin":case"focusout":case"input":case"invalid":case"keydown":case"keypress":case"keyup":case"mousedown":case"mouseup":case"paste":case"pause":case"play":case"pointercancel":case"pointerdown":case"pointerup":case"ratechange":case"reset":case"resize":case"seeked":case"submit":case"toggle":case"touchcancel":case"touchend":case"touchstart":case"volumechange":case"change":case"selectionchange":case"textInput":case"compositionstart":case"compositionend":case"compositionupdate":case"beforeblur":case"afterblur":case"beforeinput":case"blur":case"fullscreenchange":case"focus":case"hashchange":case"popstate":case"select":case"selectstart":return 2;case"drag":case"dragenter":case"dragexit":case"dragleave":case"dragover":case"mousemove":case"mouseout":case"mouseover":case"pointermove":case"pointerout":case"pointerover":case"scroll":case"touchmove":case"wheel":case"mouseenter":case"mouseleave":case"pointerenter":case"pointerleave":return 8;case"message":switch(Am()){case Yf:return 2;case zf:return 8;case Ni:case xm:return 32;case Sf:return 268435456;default:return 32}default:return 32}}var fc=!1,ha=null,Pa=null,Ra=null,fo=new Map,uo=new Map,Ua=[],kJ="mousedown mouseup touchcancel touchend touchstart auxclick dblclick pointercancel pointerdown pointerup dragend dragstart drop compositionend compositionstart keydown keypress keyup input textInput copy cut paste click change contextmenu reset".split(" ");function xf(d,e){switch(d){case"focusin":case"focusout":ha=null;break;case"dragenter":case"dragleave":Pa=null;break;case"mouseover":case"mouseout":Ra=null;break;case"pointerover":case"pointerout":fo.delete(e.pointerId);break;case"gotpointercapture":case"lostpointercapture":uo.delete(e.pointerId)}}function Lr(d,e,a,t,r,o){if(d===null||d.nativeEvent!==o)return d={blockedOn:e,domEventName:a,eventSystemFlags:t,nativeEvent:o,targetContainers:[r]},e!==null&&(e=dr(e),e!==null&&l1(e)),d;return d.eventSystemFlags|=t,e=d.targetContainers,r!==null&&e.indexOf(r)===-1&&e.push(r),d}function GJ(d,e,a,t,r){switch(e){case"focusin":return ha=Lr(ha,d,e,a,t,r),!0;case"dragenter":return Pa=Lr(Pa,d,e,a,t,r),!0;case"mouseover":return Ra=Lr(Ra,d,e,a,t,r),!0;case"pointerover":var o=r.pointerId;return fo.set(o,Lr(fo.get(o)||null,d,e,a,t,r)),!0;case"gotpointercapture":return o=r.pointerId,uo.set(o,Lr(uo.get(o)||null,d,e,a,t,r)),!0}return!1}function f1(d){var e=Et(d.target);if(e!==null){var a=bo(e);if(a!==null){if(e=a.tag,e===13){if(e=Xf(a),e!==null){d.blockedOn=e,uD(d.priority,function(){Af(a)});return}}else if(e===31){if(e=If(a),e!==null){d.blockedOn=e,uD(d.priority,function(){Af(a)});return}}else if(e===3&&a.stateNode.current.memoizedState.isDehydrated){d.blockedOn=a.tag===3?a.stateNode.containerInfo:null;return}}}d.blockedOn=null}function ki(d){if(d.blockedOn!==null)return!1;for(var e=d.targetContainers;0<e.length;){var a=Dc(d.nativeEvent);if(a===null){a=d.nativeEvent;var t=new a.constructor(a.type,a);An=t,a.target.dispatchEvent(t),An=null}else return e=dr(a),e!==null&&l1(e),d.blockedOn=a,!1;e.shift()}return!0}function Lf(d,e,a){ki(d)&&a.delete(e)}function wJ(){fc=!1,ha!==null&&ki(ha)&&(ha=null),Pa!==null&&ki(Pa)&&(Pa=null),Ra!==null&&ki(Ra)&&(Ra=null),fo.forEach(Lf),uo.forEach(Lf)}function xi(d,e){d.blockedOn===e&&(d.blockedOn=null,fc||(fc=!0,Ya(ya,wJ)))}var Li=null;function vf(d){Li!==d&&(Li=d,Ya(ya,function(){Li===d&&(Li=null);for(var e=0;e<d.length;e+=3){var a=d[e],t=d[e+1],r=d[e+2];if(typeof t!=="function")if(i0(t||a)===null)continue;else break;var o=dr(a);o!==null&&(d.splice(e,3),e-=3,_n(o,{pending:!0,data:r,method:a.method,action:t},t,r))}}))}function Ot(d){function e(n){return xi(n,d)}ha!==null&&xi(ha,d),Pa!==null&&xi(Pa,d),Ra!==null&&xi(Ra,d),fo.forEach(e),uo.forEach(e);for(var a=0;a<Ua.length;a++){var t=Ua[a];t.blockedOn===d&&(t.blockedOn=null)}for(;0<Ua.length&&(a=Ua[0],a.blockedOn===null);)f1(a),a.blockedOn===null&&Ua.shift();if(a=(d.ownerDocument||d).$$reactFormReplay,a!=null)for(t=0;t<a.length;t+=3){var r=a[t],o=a[t+1],i=r[Qd]||null;if(typeof o==="function")i||vf(a);else if(i){var U=null;if(o&&o.hasAttribute("formAction")){if(r=o,i=o[Qd]||null)U=i.formAction;else if(i0(r)!==null)continue}else U=i.action;typeof U==="function"?a[t+1]=U:(a.splice(t,3),t-=3),vf(a)}}}function qJ(){function d(o){o.canIntercept&&o.info==="react-transition"&&o.intercept({handler:function(){return new Promise(function(i){return r=i})},focusReset:"manual",scroll:"manual"})}function e(){r!==null&&(r(),r=null),t||setTimeout(a,20)}function a(){if(!t&&!navigation.transition){var o=navigation.currentEntry;o&&o.url!=null&&navigation.navigate(o.url,{state:o.getState(),info:"react-transition",history:"replace"})}}if(typeof navigation==="object"){var t=!1,r=null;return navigation.addEventListener("navigate",d),navigation.addEventListener("navigatesuccess",e),navigation.addEventListener("navigateerror",e),setTimeout(a,100),function(){t=!0,navigation.removeEventListener("navigate",d),navigation.removeEventListener("navigatesuccess",e),navigation.removeEventListener("navigateerror",e),r!==null&&(r(),r=null)}}}function U0(d){this._internalRoot=d}s0.prototype.render=U0.prototype.render=function(d){var e=this._internalRoot;if(e===null)throw Error(p(409));var a=e.current,t=ie();c1(a,t,d,e,null,null)};s0.prototype.unmount=U0.prototype.unmount=function(){var d=this._internalRoot;if(d!==null){this._internalRoot=null;var e=d.containerInfo;c1(d.current,2,null,d,null,null),QU(),e[Po]=null}};function s0(d){this._internalRoot=d}s0.prototype.unstable_scheduleHydration=function(d){if(d){var e=kf();d={blockedOn:null,target:d,priority:e};for(var a=0;a<Ua.length&&e!==0&&e<Ua[a].priority;a++);Ua.splice(a,0,d),a===0&&f1(d)}};var jf=Hs;if(jf!=="19.2.5")throw Error(p(527,jf,"19.2.5"));_.findDOMNode=function(d){var e=d._reactInternals;if(e===void 0){if(typeof d.render==="function")throw Error(p(188));throw d=Object.keys(d).join(","),Error(p(268,d))}return d=Jm(e),d=d!==null?Qf(d):null,d=d===null?null:d.stateNode,d};var NJ={bundleType:0,version:"19.2.5",rendererPackageName:"react-dom",currentDispatcherRef:j,reconcilerVersion:"19.2.5"};if(typeof __REACT_DEVTOOLS_GLOBAL_HOOK__<"u"){if(Ht=__REACT_DEVTOOLS_GLOBAL_HOOK__,!Ht.isDisabled&&Ht.supportsFiber)try{To=Ht.inject(NJ),_d=Ht}catch(d){}}var Ht;var n0=function(d,e){if(!pm(d))throw Error(p(299));var a=!1,t="",r=Kp,o=kp,i=Gp;return e!==null&&e!==void 0&&(e.unstable_strictMode===!0&&(a=!0),e.identifierPrefix!==void 0&&(t=e.identifierPrefix),e.onUncaughtError!==void 0&&(r=e.onUncaughtError),e.onCaughtError!==void 0&&(o=e.onCaughtError),e.onRecoverableError!==void 0&&(i=e.onRecoverableError)),e=CJ(d,1,!1,null,null,a,t,null,r,o,i,qJ),d[Po]=e.current,d1(d),new U0(e)};u1();function Bo({backgroundColor:d}){return s("div",{"aria-hidden":"true",style:{position:"fixed",top:0,left:0,right:0,height:"env(safe-area-inset-top, 0px)",backgroundColor:d??"transparent",zIndex:60,pointerEvents:"none"}})}var b1="universo-incontrolavel-dono";function dH(){try{let d=new URLSearchParams(window.location.search);if(d.get("oliver")==="1"){localStorage.setItem(b1,"1"),d.delete("oliver");let e=d.toString();return window.history.replaceState(null,"",window.location.pathname+(e?`?${e}`:"")+window.location.hash),!0}if(localStorage.getItem(b1)==="1")return!0;if(localStorage.getItem("universo-oliver-codigo")){localStorage.setItem(b1,"1");return!0}try{if(window.AndroidApp&&window.AndroidApp.flavor&&String(window.AndroidApp.flavor())==="oliver"){localStorage.setItem(b1,"1");return!0}}catch{}return!1}catch{return!1}}function T1(){return{you:{owner:dH()},present:[]}}var c0=[{text:"Qual é a estrela mais perto da Terra?",choices:["A Lua","O Sol","Marte"],correct:1,explain:"O Sol é a nossa estrela! A luz dele demora uns 8 minutos para chegar até nós."},{text:"Qual planeta é conhecido como o Planeta Vermelho?",choices:["Vênus","Júpiter","Marte"],correct:2,explain:"Marte é avermelhado por causa da poeira com ferro enferrujado na superfície."},{text:"O que a Lua faz ao redor da Terra?",choices:["Gira em volta dela","Fica parada","Some de dia"],correct:0,explain:"A Lua gira em volta da Terra, e é por isso que vemos as fases dela: nova, crescente, cheia e minguante."},{text:"Qual é o maior planeta do Sistema Solar?",choices:["Saturno","Júpiter","Netuno"],correct:1,explain:"Júpiter é tão grande que caberiam mais de mil Terras dentro dele!"},{text:"Qual planeta tem anéis bem brilhantes ao redor?",choices:["Mercúrio","Terra","Saturno"],correct:2,explain:"Os anéis de Saturno são feitos de pedacinhos de gelo e pedra girando juntinhos."},{text:"Por que vemos estrelas brilhando no céu à noite?",choices:["São sóis muito longe","São lâmpadas no céu","São vagalumes"],correct:0,explain:"Cada estrela é um sol gigante, mas está tão longe que parece um pontinho de luz."},{text:"Qual planeta é o mais perto do Sol?",choices:["Vênus","Mercúrio","Terra"],correct:1,explain:"Mercúrio é o vizinho mais perto do Sol e corre rapidinho ao redor dele."},{text:"O que é uma galáxia?",choices:["Um planeta gigante","Uma nave espacial","Um monte enorme de estrelas juntas"],correct:2,explain:"A nossa galáxia se chama Via Láctea e tem bilhões de estrelas — o Sol é só uma delas!"},{text:"Qual planeta é o mais quente de todos?",choices:["Vênus","Marte","Urano"],correct:0,explain:"Vênus guarda tanto calor que é o planeta mais quente, mesmo não sendo o mais perto do Sol."},{text:"O que os astronautas usam para respirar no espaço?",choices:["Um snorkel","Uma roupa especial com oxigênio","Nada, lá tem ar"],correct:1,explain:"No espaço não tem ar para respirar, por isso a roupa do astronauta leva oxigênio."},{text:"Quanto tempo a Terra demora para dar uma volta no Sol?",choices:["Um dia","Um mês","Um ano"],correct:2,explain:"Um ano é o tempo da volta completa da Terra ao redor do Sol. O dia é o giro dela mesma!"},{text:"Qual é o nome da nossa galáxia?",choices:["Via Láctea","Andrômeda","Galáxia do Chapéu"],correct:0,explain:"Moramos na Via Láctea. Andrômeda é a galáxia vizinha, bem longe daqui."},{text:"O que acontece com um buraco negro?",choices:["Ele cospe estrelas","Ele puxa tudo com muita força, até a luz","Ele é um buraco no céu"],correct:1,explain:"O buraco negro puxa com tanta força que nem a luz consegue escapar dele!"},{text:"Qual planeta é azul e tem muita água?",choices:["Netuno","A Terra","Vênus"],correct:1,explain:"A Terra é o Planeta Azul porque a maior parte dela é coberta de oceanos."}];function eH(){let d=c0.map((e,a)=>a);for(let e=d.length-1;e>0;e--){let a=Math.floor(Math.random()*(e+1)),t=d[e]??0;d[e]=d[a]??0,d[a]=t}return d.slice(0,10)}async function Ge(d,e){let a;try{a=await fetch(d,{method:e===void 0?"GET":"POST",headers:e===void 0?void 0:{"Content-Type":"application/json"},body:e===void 0?void 0:JSON.stringify(e)})}catch{throw Error("Sem internet agora. Confere a conexão e tenta de novo.")}let t=await a.json().catch(()=>({}));if(!a.ok){let r=t.error??"";if(r.includes("não encontrada"))throw Error("Sala não encontrada. Confira o código do convite.");if(r.includes("cheia"))throw Error("A sala já está cheia: são no máximo 4 pessoas.");if(r.includes("não está na sala"))throw Error("Você saiu desta sala. Entre de novo com o código.");throw Error("Algo não deu certo. Tente de novo.")}return t}function P1(d,e){return{planet:d,status:"lobby",questionIdx:0,order:[],hostId:e,answers:{},players:{[e]:{num:1,colorIdx:0,ready:!0,score:0,steps:0}}}}function sr(d){if(d.state&&d.state.players)return d.state;let e=d.players.find((t)=>t.host)??d.players[0],a=P1("marte",e?.id??"");return d.players.forEach((t,r)=>{a.players[t.id]={num:r+1,colorIdx:r%4,ready:t.id===a.hostId,score:0,steps:0}}),a}function nr(d,e){let a=d.players[e];if(a)return a;let t=Object.values(d.players).map((i)=>i.num),r=new Set(Object.values(d.players).map((i)=>i.colorIdx)),o=0;while(r.has(o)&&o<3)o++;return{num:(t.length?Math.max(...t):0)+1,colorIdx:o,ready:!1,score:0,steps:0}}function Ur(d,e){let a=sr(d),t=Date.now(),r=a.status==="reveal"||a.status==="finished",o=a.order[a.questionIdx],i=a.status==="lobby"||o===void 0?null:c0[o]??null,U=a.answers[String(a.questionIdx)]??{},n=d.players.map((T)=>{let R=nr(a,T.id),c=U[T.id];return{id:R.num,name:T.name,character:T.character??"luna",photoUrl:T.photo??null,colorIdx:R.colorIdx,isHost:a.hostId===T.id,ready:R.ready,score:R.score,steps:R.steps,online:t-(T.data?.lastSeen??0)<45000,answered:Boolean(c),lastChoice:r&&c?c.choice:null,lastCorrect:r&&c?c.correct:null}}).sort((T,R)=>T.id-R.id),D=e?d.players.find((T)=>T.id===e):void 0;return{code:d.code,planet:a.planet,status:a.status,questionIdx:a.questionIdx,totalQuestions:10,players:n,meId:D?nr(a,D.id).num:null,question:i?{text:i.text,choices:i.choices,correct:r?i.correct:null,explain:r?i.explain:null}:null}}async function Ea(d){return(await Ge(`/api/rooms/${encodeURIComponent(d.trim().toUpperCase())}`)).room}async function zU(d,e){return(await Ge(`/api/rooms/${encodeURIComponent(d)}/state`,{state:e})).room}async function aH(d,e){await Ge(`/api/rooms/${encodeURIComponent(d)}/player`,{playerId:e,data:{lastSeen:Date.now()}}).catch(()=>{return})}async function ir(d,e,a){let t=await Ea(d);if(!t.players.some((i)=>i.id===e))throw Error("Você saiu desta sala. Entre de novo com o código.");let r=JSON.parse(JSON.stringify(sr(t)));for(let i of t.players)if(!r.players[i.id])r.players[i.id]=nr(r,i.id);a(r,t);let o=await zU(t.code,r);return aH(t.code,e),Ur(o,e)}function h1(d){if(d.status!=="playing")return;let e=d.answers[String(d.questionIdx)]??{};for(let[a,t]of Object.entries(e)){if(!t.correct)continue;let r=d.players[a];if(!r)continue;r.score+=10,r.steps=Math.min(10,r.steps+1)}d.status="reveal"}function YU(d,e,a){if(d.hostId!==e)throw Error(a)}var nd={async createRoom(d){let e=await Ge("/api/rooms",{name:d.name,character:d.character,photo:d.photo??null,data:{lastSeen:Date.now()},state:null}),a=P1(d.planet,e.playerId),t=await zU(e.room.code,a);return{code:t.code,playerId:1,token:e.playerId,state:Ur(t,e.playerId)}},async joinRoom(d){let e=await Ea(d.code);if(sr(e).status!=="lobby")throw Error("Essa partida já começou. Peça para criarem uma sala nova ou esperarem a revanche.");if(e.players.length>=4)throw Error("A sala já está cheia: são no máximo 4 pessoas.");let t=await Ge(`/api/rooms/${encodeURIComponent(e.code)}/join`,{name:d.name,character:d.character,photo:d.photo??null,data:{lastSeen:Date.now()}}),r=JSON.parse(JSON.stringify(sr(t.room)));if(!r.players[t.playerId])r.players[t.playerId]=nr(r,t.playerId);let o=await zU(t.room.code,r),i=r.players[t.playerId];return{code:o.code,playerId:i?.num??o.players.length,token:t.playerId,state:Ur(o,t.playerId)}},async getRoom(d){let e=await Ea(d.code);if(!e.players.some((a)=>a.id===d.token))throw Error("Você saiu desta sala. Entre de novo com o código.");return Ur(e,d.token)},async heartbeat(d){return await Ge(`/api/rooms/${encodeURIComponent(d.code.trim().toUpperCase())}/player`,{playerId:d.token,data:{lastSeen:Date.now()}}),{ok:!0}},async setCharacter(d){let e=await Ea(d.code);if(sr(e).status!=="lobby")throw Error("O personagem só troca antes de a partida começar.");return await Ge(`/api/rooms/${encodeURIComponent(e.code)}/player`,{playerId:d.token,character:d.character,data:{lastSeen:Date.now()}}),Ur(await Ea(e.code),d.token)},async setPhoto(d){let e=await Ea(d.code);return await Ge(`/api/rooms/${encodeURIComponent(e.code)}/join`,{playerId:d.token,photo:d.photo,data:{lastSeen:Date.now()}}),Ur(await Ea(e.code),d.token)},async setReady(d){return ir(d.code,d.token,(e)=>{let a=e.players[d.token];if(a)a.ready=d.ready})},async startGame(d){return ir(d.code,d.token,(e)=>{if(YU(e,d.token,"Só quem criou a sala pode começar a partida."),e.status!=="lobby")throw Error("A partida já começou.");e.answers={};for(let a of Object.values(e.players))a.score=0,a.steps=0;e.status="playing",e.questionIdx=0,e.order=eH()})},async answer(d){return ir(d.code,d.token,(e,a)=>{if(e.status!=="playing")throw Error("Agora não é hora de responder.");let t=e.order[e.questionIdx],r=t===void 0?void 0:c0[t];if(!r)throw Error("Pergunta não encontrada.");let o=String(e.questionIdx),i=e.answers[o]??={};if(!i[d.token])i[d.token]={choice:d.choice,correct:d.choice===r.correct};let U=Date.now();if(a.players.filter((D)=>U-(D.data?.lastSeen??0)<45000||D.id===d.token).every((D)=>i[D.id]))h1(e)})},async revealNow(d){return ir(d.code,d.token,(e)=>{if(YU(e,d.token,"Só quem criou a sala pode mostrar o resultado."),e.status!=="playing")throw Error("Não há pergunta esperando resultado.");h1(e)})},async nextQuestion(d){return ir(d.code,d.token,(e)=>{if(YU(e,d.token,"Só quem criou a sala avança a partida."),e.status!=="reveal")throw Error("Espere o resultado aparecer primeiro.");let a=e.questionIdx>=9;if(e.status=a?"finished":"playing",!a)e.questionIdx+=1})},async rematch(d){return ir(d.code,d.token,(e)=>{YU(e,d.token,"Só quem criou a sala pode pedir revanche."),e.answers={};for(let[a,t]of Object.entries(e.players))t.score=0,t.steps=0,t.ready=a===e.hostId;e.status="lobby",e.questionIdx=0,e.order=[]})},async leaveRoom(d){try{let e=await Ea(d.code),a=sr(e),t=e.players.filter((r)=>r.id!==d.token);if(a.hostId===d.token&&t.length>0){let r=t.slice().sort((o,i)=>nr(a,o.id).num-nr(a,i.id).num)[0];if(r){let o=JSON.parse(JSON.stringify(a));o.hostId=r.id;let i=o.players[r.id];if(i)i.ready=!0;delete o.players[d.token],await zU(e.code,o)}}await Ge(`/api/rooms/${encodeURIComponent(e.code)}/leave`,{playerId:d.token})}catch{}return{ok:!0}}};var l0="./assets/luna-estudos-f5sf8bmq.webp";var SU="./assets/luna-sirius-sol-v2-cjr6tn7f.webp";var D0="./assets/luna-sirius-mercurio-v2-t652e92p.webp";var f0="./assets/luna-sirius-venus-v2-7p3n3qkc.webp";var u0="./assets/luna-sirius-terra-v2-xveyk32e.webp";var ZU="./assets/mercurio-z5h7nagh.webp";var CU="./assets/venus-2xhmkcc1.webp";var MU="./assets/terra-2nr9pzax.webp";var Vo="./assets/marte-ktdhm354.webp";var Ao="./assets/jupiter-zn0qzz6a.webp";var xo="./assets/saturno-c9fsy96y.webp";var Lo="./assets/urano-5t42bhzg.webp";var vo="./assets/netuno-fyjrhgby.webp";var _U="./assets/espaco-btmygahs.jpg";var b0="./assets/andromeda-aq5ay0rp.webp";var R1="./assets/posto-un-k1y5a72e.jpg";var m1=`<!doctype html>
+`).replace(PJ,"")}function a1(d,e){return e=bf(e),bf(d)===e?!0:!1}function q(d,e,a,t,r,o){switch(a){case"children":typeof t==="string"?e==="body"||e==="textarea"&&t===""||_t(d,t):(typeof t==="number"||typeof t==="bigint")&&e!=="body"&&_t(d,""+t);break;case"className":Ji(d,"class",t);break;case"tabIndex":Ji(d,"tabindex",t);break;case"dir":case"role":case"viewBox":case"width":case"height":Ji(d,a,t);break;case"style":e2(d,t,o);break;case"data":if(e!=="object"){Ji(d,"data",t);break}case"src":case"href":if(t===""&&(e!=="a"||a!=="href")){d.removeAttribute(a);break}if(t==null||typeof t==="function"||typeof t==="symbol"||typeof t==="boolean"){d.removeAttribute(a);break}t=ji(""+t),d.setAttribute(a,t);break;case"action":case"formAction":if(typeof t==="function"){d.setAttribute(a,"javascript:throw new Error('A React form was unexpectedly submitted. If you called form.submit() manually, consider using form.requestSubmit() instead. If you\\'re trying to use event.stopPropagation() in a submit event handler, consider also calling event.preventDefault().')");break}else typeof o==="function"&&(a==="formAction"?(e!=="input"&&q(d,e,"name",r.name,r,null),q(d,e,"formEncType",r.formEncType,r,null),q(d,e,"formMethod",r.formMethod,r,null),q(d,e,"formTarget",r.formTarget,r,null)):(q(d,e,"encType",r.encType,r,null),q(d,e,"method",r.method,r,null),q(d,e,"target",r.target,r,null)));if(t==null||typeof t==="symbol"||typeof t==="boolean"){d.removeAttribute(a);break}t=ji(""+t),d.setAttribute(a,t);break;case"onClick":t!=null&&(d.onclick=Qe);break;case"onScroll":t!=null&&y("scroll",d);break;case"onScrollEnd":t!=null&&y("scrollend",d);break;case"dangerouslySetInnerHTML":if(t!=null){if(typeof t!=="object"||!("__html"in t))throw Error(p(61));if(a=t.__html,a!=null){if(r.children!=null)throw Error(p(60));d.innerHTML=a}}break;case"multiple":d.multiple=t&&typeof t!=="function"&&typeof t!=="symbol";break;case"muted":d.muted=t&&typeof t!=="function"&&typeof t!=="symbol";break;case"suppressContentEditableWarning":case"suppressHydrationWarning":case"defaultValue":case"defaultChecked":case"innerHTML":case"ref":break;case"autoFocus":break;case"xlinkHref":if(t==null||typeof t==="function"||typeof t==="boolean"||typeof t==="symbol"){d.removeAttribute("xlink:href");break}a=ji(""+t),d.setAttributeNS("http://www.w3.org/1999/xlink","xlink:href",a);break;case"contentEditable":case"spellCheck":case"draggable":case"value":case"autoReverse":case"externalResourcesRequired":case"focusable":case"preserveAlpha":t!=null&&typeof t!=="function"&&typeof t!=="symbol"?d.setAttribute(a,""+t):d.removeAttribute(a);break;case"inert":case"allowFullScreen":case"async":case"autoPlay":case"controls":case"default":case"defer":case"disabled":case"disablePictureInPicture":case"disableRemotePlayback":case"formNoValidate":case"hidden":case"loop":case"noModule":case"noValidate":case"open":case"playsInline":case"readOnly":case"required":case"reversed":case"scoped":case"seamless":case"itemScope":t&&typeof t!=="function"&&typeof t!=="symbol"?d.setAttribute(a,""):d.removeAttribute(a);break;case"capture":case"download":t===!0?d.setAttribute(a,""):t!==!1&&t!=null&&typeof t!=="function"&&typeof t!=="symbol"?d.setAttribute(a,t):d.removeAttribute(a);break;case"cols":case"rows":case"size":case"span":t!=null&&typeof t!=="function"&&typeof t!=="symbol"&&!isNaN(t)&&1<=t?d.setAttribute(a,t):d.removeAttribute(a);break;case"rowSpan":case"start":t==null||typeof t==="function"||typeof t==="symbol"||isNaN(t)?d.removeAttribute(a):d.setAttribute(a,t);break;case"popover":y("beforetoggle",d),y("toggle",d),vi(d,"popover",t);break;case"xlinkActuate":Ve(d,"http://www.w3.org/1999/xlink","xlink:actuate",t);break;case"xlinkArcrole":Ve(d,"http://www.w3.org/1999/xlink","xlink:arcrole",t);break;case"xlinkRole":Ve(d,"http://www.w3.org/1999/xlink","xlink:role",t);break;case"xlinkShow":Ve(d,"http://www.w3.org/1999/xlink","xlink:show",t);break;case"xlinkTitle":Ve(d,"http://www.w3.org/1999/xlink","xlink:title",t);break;case"xlinkType":Ve(d,"http://www.w3.org/1999/xlink","xlink:type",t);break;case"xmlBase":Ve(d,"http://www.w3.org/XML/1998/namespace","xml:base",t);break;case"xmlLang":Ve(d,"http://www.w3.org/XML/1998/namespace","xml:lang",t);break;case"xmlSpace":Ve(d,"http://www.w3.org/XML/1998/namespace","xml:space",t);break;case"is":vi(d,"is",t);break;case"innerText":case"textContent":break;default:if(!(2<a.length)||a[0]!=="o"&&a[0]!=="O"||a[1]!=="n"&&a[1]!=="N")a=_m.get(a)||a,vi(d,a,t)}}function rc(d,e,a,t,r,o){switch(a){case"style":e2(d,t,o);break;case"dangerouslySetInnerHTML":if(t!=null){if(typeof t!=="object"||!("__html"in t))throw Error(p(61));if(a=t.__html,a!=null){if(r.children!=null)throw Error(p(60));d.innerHTML=a}}break;case"children":typeof t==="string"?_t(d,t):(typeof t==="number"||typeof t==="bigint")&&_t(d,""+t);break;case"onScroll":t!=null&&y("scroll",d);break;case"onScrollEnd":t!=null&&y("scrollend",d);break;case"onClick":t!=null&&(d.onclick=Qe);break;case"suppressContentEditableWarning":case"suppressHydrationWarning":case"innerHTML":case"ref":break;case"innerText":case"textContent":break;default:if(!wf.hasOwnProperty(a))d:{if(a[0]==="o"&&a[1]==="n"&&(r=a.endsWith("Capture"),e=a.slice(2,r?a.length-7:void 0),o=d[Qd]||null,o=o!=null?o[a]:null,typeof o==="function"&&d.removeEventListener(e,o,r),typeof t==="function")){typeof o!=="function"&&o!==null&&(a in d?d[a]=null:d.hasAttribute(a)&&d.removeAttribute(a)),d.addEventListener(e,t,r);break d}a in d?d[a]=t:t===!0?d.setAttribute(a,""):vi(d,a,t)}}}function Ed(d,e,a){switch(e){case"div":case"span":case"svg":case"path":case"a":case"g":case"p":case"li":break;case"img":y("error",d),y("load",d);var t=!1,r=!1,o;for(o in a)if(a.hasOwnProperty(o)){var i=a[o];if(i!=null)switch(o){case"src":t=!0;break;case"srcSet":r=!0;break;case"children":case"dangerouslySetInnerHTML":throw Error(p(137,e));default:q(d,e,o,i,a,null)}}r&&q(d,e,"srcSet",a.srcSet,a,null),t&&q(d,e,"src",a.src,a,null);return;case"input":y("invalid",d);var U=o=i=r=null,n=null,D=null;for(t in a)if(a.hasOwnProperty(t)){var T=a[t];if(T!=null)switch(t){case"name":r=T;break;case"type":i=T;break;case"checked":n=T;break;case"defaultChecked":D=T;break;case"value":o=T;break;case"defaultValue":U=T;break;case"children":case"dangerouslySetInnerHTML":if(T!=null)throw Error(p(137,e));break;default:q(d,e,t,T,a,null)}}Wf(d,o,U,n,D,i,r,!1);return;case"select":y("invalid",d),t=i=o=null;for(r in a)if(a.hasOwnProperty(r)&&(U=a[r],U!=null))switch(r){case"value":o=U;break;case"defaultValue":i=U;break;case"multiple":t=U;default:q(d,e,r,U,a,null)}e=o,a=i,d.multiple=!!t,e!=null?Ft(d,!!t,e,!1):a!=null&&Ft(d,!!t,a,!0);return;case"textarea":y("invalid",d),o=r=t=null;for(i in a)if(a.hasOwnProperty(i)&&(U=a[i],U!=null))switch(i){case"value":t=U;break;case"defaultValue":r=U;break;case"children":o=U;break;case"dangerouslySetInnerHTML":if(U!=null)throw Error(p(91));break;default:q(d,e,i,U,a,null)}d2(d,t,r,o);return;case"option":for(n in a)if(a.hasOwnProperty(n)&&(t=a[n],t!=null))switch(n){case"selected":d.selected=t&&typeof t!=="function"&&typeof t!=="symbol";break;default:q(d,e,n,t,a,null)}return;case"dialog":y("beforetoggle",d),y("toggle",d),y("cancel",d),y("close",d);break;case"iframe":case"object":y("load",d);break;case"video":case"audio":for(t=0;t<co.length;t++)y(co[t],d);break;case"image":y("error",d),y("load",d);break;case"details":y("toggle",d);break;case"embed":case"source":case"link":y("error",d),y("load",d);case"area":case"base":case"br":case"col":case"hr":case"keygen":case"meta":case"param":case"track":case"wbr":case"menuitem":for(D in a)if(a.hasOwnProperty(D)&&(t=a[D],t!=null))switch(D){case"children":case"dangerouslySetInnerHTML":throw Error(p(137,e));default:q(d,e,D,t,a,null)}return;default:if(Rc(e)){for(T in a)a.hasOwnProperty(T)&&(t=a[T],t!==void 0&&rc(d,e,T,t,a,void 0));return}}for(U in a)a.hasOwnProperty(U)&&(t=a[U],t!=null&&q(d,e,U,t,a,null))}function RJ(d,e,a,t){switch(e){case"div":case"span":case"svg":case"path":case"a":case"g":case"p":case"li":break;case"input":var r=null,o=null,i=null,U=null,n=null,D=null,T=null;for(P in a){var R=a[P];if(a.hasOwnProperty(P)&&R!=null)switch(P){case"checked":break;case"value":break;case"defaultValue":n=R;default:t.hasOwnProperty(P)||q(d,e,P,null,t,R)}}for(var c in t){var P=t[c];if(R=a[c],t.hasOwnProperty(c)&&(P!=null||R!=null))switch(c){case"type":o=P;break;case"name":r=P;break;case"checked":D=P;break;case"defaultChecked":T=P;break;case"value":i=P;break;case"defaultValue":U=P;break;case"children":case"dangerouslySetInnerHTML":if(P!=null)throw Error(p(137,e));break;default:P!==R&&q(d,e,c,P,t,R)}}Bn(d,i,U,n,D,T,o,r);return;case"select":P=i=U=c=null;for(o in a)if(n=a[o],a.hasOwnProperty(o)&&n!=null)switch(o){case"value":break;case"multiple":P=n;default:t.hasOwnProperty(o)||q(d,e,o,null,t,n)}for(r in t)if(o=t[r],n=a[r],t.hasOwnProperty(r)&&(o!=null||n!=null))switch(r){case"value":c=o;break;case"defaultValue":U=o;break;case"multiple":i=o;default:o!==n&&q(d,e,r,o,t,n)}e=U,a=i,t=P,c!=null?Ft(d,!!a,c,!1):!!t!==!!a&&(e!=null?Ft(d,!!a,e,!0):Ft(d,!!a,a?[]:"",!1));return;case"textarea":P=c=null;for(U in a)if(r=a[U],a.hasOwnProperty(U)&&r!=null&&!t.hasOwnProperty(U))switch(U){case"value":break;case"children":break;default:q(d,e,U,null,t,r)}for(i in t)if(r=t[i],o=a[i],t.hasOwnProperty(i)&&(r!=null||o!=null))switch(i){case"value":c=r;break;case"defaultValue":P=r;break;case"children":break;case"dangerouslySetInnerHTML":if(r!=null)throw Error(p(91));break;default:r!==o&&q(d,e,i,r,t,o)}Of(d,c,P);return;case"option":for(var J in a)if(c=a[J],a.hasOwnProperty(J)&&c!=null&&!t.hasOwnProperty(J))switch(J){case"selected":d.selected=!1;break;default:q(d,e,J,null,t,c)}for(n in t)if(c=t[n],P=a[n],t.hasOwnProperty(n)&&c!==P&&(c!=null||P!=null))switch(n){case"selected":d.selected=c&&typeof c!=="function"&&typeof c!=="symbol";break;default:q(d,e,n,c,t,P)}return;case"img":case"link":case"area":case"base":case"br":case"col":case"embed":case"hr":case"keygen":case"meta":case"param":case"source":case"track":case"wbr":case"menuitem":for(var H in a)c=a[H],a.hasOwnProperty(H)&&c!=null&&!t.hasOwnProperty(H)&&q(d,e,H,null,t,c);for(D in t)if(c=t[D],P=a[D],t.hasOwnProperty(D)&&c!==P&&(c!=null||P!=null))switch(D){case"children":case"dangerouslySetInnerHTML":if(c!=null)throw Error(p(137,e));break;default:q(d,e,D,c,t,P)}return;default:if(Rc(e)){for(var L in a)c=a[L],a.hasOwnProperty(L)&&c!==void 0&&!t.hasOwnProperty(L)&&rc(d,e,L,void 0,t,c);for(T in t)c=t[T],P=a[T],!t.hasOwnProperty(T)||c===P||c===void 0&&P===void 0||rc(d,e,T,c,t,P);return}}for(var f in a)c=a[f],a.hasOwnProperty(f)&&c!=null&&!t.hasOwnProperty(f)&&q(d,e,f,null,t,c);for(R in t)c=t[R],P=a[R],!t.hasOwnProperty(R)||c===P||c==null&&P==null||q(d,e,R,c,t,P)}function Tf(d){switch(d){case"css":case"script":case"font":case"img":case"image":case"input":case"link":return!0;default:return!1}}function mJ(){if(typeof performance.getEntriesByType==="function"){for(var d=0,e=0,a=performance.getEntriesByType("resource"),t=0;t<a.length;t++){var r=a[t],{transferSize:o,initiatorType:i,duration:U}=r;if(o&&U&&Tf(i)){i=0,U=r.responseEnd;for(t+=1;t<a.length;t++){var n=a[t],D=n.startTime;if(D>U)break;var T=n.transferSize,R=n.initiatorType;T&&Tf(R)&&(n=n.responseEnd,i+=T*(n<U?1:(U-D)/(n-D)))}if(--t,e+=8*(o+i)/(r.duration/1000),d++,10<d)break}}if(0<d)return e/d/1e6}return navigator.connection&&(d=navigator.connection.downlink,typeof d==="number")?d:5}var oc=null,ic=null;function hU(d){return d.nodeType===9?d:d.ownerDocument}function hf(d){switch(d){case"http://www.w3.org/2000/svg":return 1;case"http://www.w3.org/1998/Math/MathML":return 2;default:return 0}}function t1(d,e){if(d===0)switch(e){case"svg":return 1;case"math":return 2;default:return 0}return d===1&&e==="foreignObject"?0:d}function Uc(d,e){return d==="textarea"||d==="noscript"||typeof e.children==="string"||typeof e.children==="number"||typeof e.children==="bigint"||typeof e.dangerouslySetInnerHTML==="object"&&e.dangerouslySetInnerHTML!==null&&e.dangerouslySetInnerHTML.__html!=null}var bn=null;function pJ(){var d=window.event;if(d&&d.type==="popstate"){if(d===bn)return!1;return bn=d,!0}return bn=null,!1}var r1=typeof setTimeout==="function"?setTimeout:void 0,JJ=typeof clearTimeout==="function"?clearTimeout:void 0,Pf=typeof Promise==="function"?Promise:void 0,HJ=typeof queueMicrotask==="function"?queueMicrotask:typeof Pf<"u"?function(d){return Pf.resolve(null).then(d).catch($J)}:r1;function $J(d){setTimeout(function(){throw d})}function ga(d){return d==="head"}function Rf(d,e){var a=e,t=0;do{var r=a.nextSibling;if(d.removeChild(a),r&&r.nodeType===8)if(a=r.data,a==="/$"||a==="/&"){if(t===0){d.removeChild(r),Ot(e);return}t--}else if(a==="$"||a==="$?"||a==="$~"||a==="$!"||a==="&")t++;else if(a==="html")Or(d.ownerDocument.documentElement);else if(a==="head"){a=d.ownerDocument.head,Or(a);for(var o=a.firstChild;o;){var i=o.nextSibling,U=o.nodeName;o[Ro]||U==="SCRIPT"||U==="STYLE"||U==="LINK"&&o.rel.toLowerCase()==="stylesheet"||a.removeChild(o),o=i}}else a==="body"&&Or(d.ownerDocument.body);a=r}while(a);Ot(e)}function mf(d,e){var a=d;d=0;do{var t=a.nextSibling;if(a.nodeType===1?e?(a._stashedDisplay=a.style.display,a.style.display="none"):(a.style.display=a._stashedDisplay||"",a.getAttribute("style")===""&&a.removeAttribute("style")):a.nodeType===3&&(e?(a._stashedText=a.nodeValue,a.nodeValue=""):a.nodeValue=a._stashedText||""),t&&t.nodeType===8)if(a=t.data,a==="/$")if(d===0)break;else d--;else a!=="$"&&a!=="$?"&&a!=="$~"&&a!=="$!"||d++;a=t}while(a)}function sc(d){var e=d.firstChild;e&&e.nodeType===10&&(e=e.nextSibling);for(;e;){var a=e;switch(e=e.nextSibling,a.nodeName){case"HTML":case"HEAD":case"BODY":sc(a),Pc(a);continue;case"SCRIPT":case"STYLE":continue;case"LINK":if(a.rel.toLowerCase()==="stylesheet")continue}d.removeChild(a)}}function gJ(d,e,a,t){for(;d.nodeType===1;){var r=a;if(d.nodeName.toLowerCase()!==e.toLowerCase()){if(!t&&(d.nodeName!=="INPUT"||d.type!=="hidden"))break}else if(!t)if(e==="input"&&d.type==="hidden"){var o=r.name==null?null:""+r.name;if(r.type==="hidden"&&d.getAttribute("name")===o)return d}else return d;else if(!d[Ro])switch(e){case"meta":if(!d.hasAttribute("itemprop"))break;return d;case"link":if(o=d.getAttribute("rel"),o==="stylesheet"&&d.hasAttribute("data-precedence"))break;else if(o!==r.rel||d.getAttribute("href")!==(r.href==null||r.href===""?null:r.href)||d.getAttribute("crossorigin")!==(r.crossOrigin==null?null:r.crossOrigin)||d.getAttribute("title")!==(r.title==null?null:r.title))break;return d;case"style":if(d.hasAttribute("data-precedence"))break;return d;case"script":if(o=d.getAttribute("src"),(o!==(r.src==null?null:r.src)||d.getAttribute("type")!==(r.type==null?null:r.type)||d.getAttribute("crossorigin")!==(r.crossOrigin==null?null:r.crossOrigin))&&o&&d.hasAttribute("async")&&!d.hasAttribute("itemprop"))break;return d;default:return d}if(d=Ue(d.nextSibling),d===null)break}return null}function EJ(d,e,a){if(e==="")return null;for(;d.nodeType!==3;){if((d.nodeType!==1||d.nodeName!=="INPUT"||d.type!=="hidden")&&!a)return null;if(d=Ue(d.nextSibling),d===null)return null}return d}function o1(d,e){for(;d.nodeType!==8;){if((d.nodeType!==1||d.nodeName!=="INPUT"||d.type!=="hidden")&&!e)return null;if(d=Ue(d.nextSibling),d===null)return null}return d}function nc(d){return d.data==="$?"||d.data==="$~"}function cc(d){return d.data==="$!"||d.data==="$?"&&d.ownerDocument.readyState!=="loading"}function BJ(d,e){var a=d.ownerDocument;if(d.data==="$~")d._reactRetry=e;else if(d.data!=="$?"||a.readyState!=="loading")e();else{var t=function(){e(),a.removeEventListener("DOMContentLoaded",t)};a.addEventListener("DOMContentLoaded",t),d._reactRetry=t}}function Ue(d){for(;d!=null;d=d.nextSibling){var e=d.nodeType;if(e===1||e===3)break;if(e===8){if(e=d.data,e==="$"||e==="$!"||e==="$?"||e==="$~"||e==="&"||e==="F!"||e==="F")break;if(e==="/$"||e==="/&")return null}}return d}var lc=null;function pf(d){d=d.nextSibling;for(var e=0;d;){if(d.nodeType===8){var a=d.data;if(a==="/$"||a==="/&"){if(e===0)return Ue(d.nextSibling);e--}else a!=="$"&&a!=="$!"&&a!=="$?"&&a!=="$~"&&a!=="&"||e++}d=d.nextSibling}return null}function Jf(d){d=d.previousSibling;for(var e=0;d;){if(d.nodeType===8){var a=d.data;if(a==="$"||a==="$!"||a==="$?"||a==="$~"||a==="&"){if(e===0)return d;e--}else a!=="/$"&&a!=="/&"||e++}d=d.previousSibling}return null}function i1(d,e,a){switch(e=hU(a),d){case"html":if(d=e.documentElement,!d)throw Error(p(452));return d;case"head":if(d=e.head,!d)throw Error(p(453));return d;case"body":if(d=e.body,!d)throw Error(p(454));return d;default:throw Error(p(451))}}function Or(d){for(var e=d.attributes;e.length;)d.removeAttributeNode(e[0]);Pc(d)}var se=new Map,Hf=new Set;function PU(d){return typeof d.getRootNode==="function"?d.getRootNode():d.nodeType===9?d:d.ownerDocument}var ke=_.d;_.d={f:VJ,r:AJ,D:xJ,C:LJ,L:vJ,m:jJ,X:IJ,S:XJ,M:QJ};function VJ(){var d=ke.f(),e=QU();return d||e}function AJ(d){var e=dr(d);e!==null&&e.tag===5&&e.type==="form"?eu(e):ke.r(d)}var rr=typeof document>"u"?null:document;function U1(d,e,a){var t=rr;if(t&&typeof e==="string"&&e){var r=ae(e);r='link[rel="'+d+'"][href="'+r+'"]',typeof a==="string"&&(r+='[crossorigin="'+a+'"]'),Hf.has(r)||(Hf.add(r),d={rel:d,crossOrigin:a,href:e},t.querySelector(r)===null&&(e=t.createElement("link"),Ed(e,"link",d),Rd(e),t.head.appendChild(e)))}}function xJ(d){ke.D(d),U1("dns-prefetch",d,null)}function LJ(d,e){ke.C(d,e),U1("preconnect",d,e)}function vJ(d,e,a){ke.L(d,e,a);var t=rr;if(t&&d&&e){var r='link[rel="preload"][as="'+ae(e)+'"]';e==="image"?a&&a.imageSrcSet?(r+='[imagesrcset="'+ae(a.imageSrcSet)+'"]',typeof a.imageSizes==="string"&&(r+='[imagesizes="'+ae(a.imageSizes)+'"]')):r+='[href="'+ae(d)+'"]':r+='[href="'+ae(d)+'"]';var o=r;switch(e){case"style":o=Wt(d);break;case"script":o=or(d)}se.has(o)||(d=ad({rel:"preload",href:e==="image"&&a&&a.imageSrcSet?void 0:d,as:e},a),se.set(o,d),t.querySelector(r)!==null||e==="style"&&t.querySelector(go(o))||e==="script"&&t.querySelector(Eo(o))||(e=t.createElement("link"),Ed(e,"link",d),Rd(e),t.head.appendChild(e)))}}function jJ(d,e){ke.m(d,e);var a=rr;if(a&&d){var t=e&&typeof e.as==="string"?e.as:"script",r='link[rel="modulepreload"][as="'+ae(t)+'"][href="'+ae(d)+'"]',o=r;switch(t){case"audioworklet":case"paintworklet":case"serviceworker":case"sharedworker":case"worker":case"script":o=or(d)}if(!se.has(o)&&(d=ad({rel:"modulepreload",href:d},e),se.set(o,d),a.querySelector(r)===null)){switch(t){case"audioworklet":case"paintworklet":case"serviceworker":case"sharedworker":case"worker":case"script":if(a.querySelector(Eo(o)))return}t=a.createElement("link"),Ed(t,"link",d),Rd(t),a.head.appendChild(t)}}}function XJ(d,e,a){ke.S(d,e,a);var t=rr;if(t&&d){var r=Qt(t).hoistableStyles,o=Wt(d);e=e||"default";var i=r.get(o);if(!i){var U={loading:0,preload:null};if(i=t.querySelector(go(o)))U.loading=5;else{d=ad({rel:"stylesheet",href:d,"data-precedence":e},a),(a=se.get(o))&&a0(d,a);var n=i=t.createElement("link");Rd(n),Ed(n,"link",d),n._p=new Promise(function(D,T){n.onload=D,n.onerror=T}),n.addEventListener("load",function(){U.loading|=1}),n.addEventListener("error",function(){U.loading|=2}),U.loading|=4,Mi(i,e,t)}i={type:"stylesheet",instance:i,count:1,state:U},r.set(o,i)}}}function IJ(d,e){ke.X(d,e);var a=rr;if(a&&d){var t=Qt(a).hoistableScripts,r=or(d),o=t.get(r);o||(o=a.querySelector(Eo(r)),o||(d=ad({src:d,async:!0},e),(e=se.get(r))&&t0(d,e),o=a.createElement("script"),Rd(o),Ed(o,"link",d),a.head.appendChild(o)),o={type:"script",instance:o,count:1,state:null},t.set(r,o))}}function QJ(d,e){ke.M(d,e);var a=rr;if(a&&d){var t=Qt(a).hoistableScripts,r=or(d),o=t.get(r);o||(o=a.querySelector(Eo(r)),o||(d=ad({src:d,async:!0,type:"module"},e),(e=se.get(r))&&t0(d,e),o=a.createElement("script"),Rd(o),Ed(o,"link",d),a.head.appendChild(o)),o={type:"script",instance:o,count:1,state:null},t.set(r,o))}}function $f(d,e,a,t){var r=(r=fa.current)?PU(r):null;if(!r)throw Error(p(446));switch(d){case"meta":case"title":return null;case"style":return typeof a.precedence==="string"&&typeof a.href==="string"?(e=Wt(a.href),a=Qt(r).hoistableStyles,t=a.get(e),t||(t={type:"style",instance:null,count:0,state:null},a.set(e,t)),t):{type:"void",instance:null,count:0,state:null};case"link":if(a.rel==="stylesheet"&&typeof a.href==="string"&&typeof a.precedence==="string"){d=Wt(a.href);var o=Qt(r).hoistableStyles,i=o.get(d);if(i||(r=r.ownerDocument||r,i={type:"stylesheet",instance:null,count:0,state:{loading:0,preload:null}},o.set(d,i),(o=r.querySelector(go(d)))&&!o._p&&(i.instance=o,i.state.loading=5),se.has(d)||(a={rel:"preload",as:"style",href:a.href,crossOrigin:a.crossOrigin,integrity:a.integrity,media:a.media,hrefLang:a.hrefLang,referrerPolicy:a.referrerPolicy},se.set(d,a),o||FJ(r,d,a,i.state))),e&&t===null)throw Error(p(528,""));return i}if(e&&t!==null)throw Error(p(529,""));return null;case"script":return e=a.async,a=a.src,typeof a==="string"&&e&&typeof e!=="function"&&typeof e!=="symbol"?(e=or(a),a=Qt(r).hoistableScripts,t=a.get(e),t||(t={type:"script",instance:null,count:0,state:null},a.set(e,t)),t):{type:"void",instance:null,count:0,state:null};default:throw Error(p(444,d))}}function Wt(d){return'href="'+ae(d)+'"'}function go(d){return'link[rel="stylesheet"]['+d+"]"}function s1(d){return ad({},d,{"data-precedence":d.precedence,precedence:null})}function FJ(d,e,a,t){d.querySelector('link[rel="preload"][as="style"]['+e+"]")?t.loading=1:(e=d.createElement("link"),t.preload=e,e.addEventListener("load",function(){return t.loading|=1}),e.addEventListener("error",function(){return t.loading|=2}),Ed(e,"link",a),Rd(e),d.head.appendChild(e))}function or(d){return'[src="'+ae(d)+'"]'}function Eo(d){return"script[async]"+d}function gf(d,e,a){if(e.count++,e.instance===null)switch(e.type){case"style":var t=d.querySelector('style[data-href~="'+ae(a.href)+'"]');if(t)return e.instance=t,Rd(t),t;var r=ad({},a,{"data-href":a.href,"data-precedence":a.precedence,href:null,precedence:null});return t=(d.ownerDocument||d).createElement("style"),Rd(t),Ed(t,"style",r),Mi(t,a.precedence,d),e.instance=t;case"stylesheet":r=Wt(a.href);var o=d.querySelector(go(r));if(o)return e.state.loading|=4,e.instance=o,Rd(o),o;t=s1(a),(r=se.get(r))&&a0(t,r),o=(d.ownerDocument||d).createElement("link"),Rd(o);var i=o;return i._p=new Promise(function(U,n){i.onload=U,i.onerror=n}),Ed(o,"link",t),e.state.loading|=4,Mi(o,a.precedence,d),e.instance=o;case"script":if(o=or(a.src),r=d.querySelector(Eo(o)))return e.instance=r,Rd(r),r;if(t=a,r=se.get(o))t=ad({},a),t0(t,r);return d=d.ownerDocument||d,r=d.createElement("script"),Rd(r),Ed(r,"link",t),d.head.appendChild(r),e.instance=r;case"void":return null;default:throw Error(p(443,e.type))}else e.type==="stylesheet"&&(e.state.loading&4)===0&&(t=e.instance,e.state.loading|=4,Mi(t,a.precedence,d));return e.instance}function Mi(d,e,a){for(var t=a.querySelectorAll('link[rel="stylesheet"][data-precedence],style[data-precedence]'),r=t.length?t[t.length-1]:null,o=r,i=0;i<t.length;i++){var U=t[i];if(U.dataset.precedence===e)o=U;else if(o!==r)break}o?o.parentNode.insertBefore(d,o.nextSibling):(e=a.nodeType===9?a.head:a,e.insertBefore(d,e.firstChild))}function a0(d,e){d.crossOrigin==null&&(d.crossOrigin=e.crossOrigin),d.referrerPolicy==null&&(d.referrerPolicy=e.referrerPolicy),d.title==null&&(d.title=e.title)}function t0(d,e){d.crossOrigin==null&&(d.crossOrigin=e.crossOrigin),d.referrerPolicy==null&&(d.referrerPolicy=e.referrerPolicy),d.integrity==null&&(d.integrity=e.integrity)}var _i=null;function Ef(d,e,a){if(_i===null){var t=new Map,r=_i=new Map;r.set(a,t)}else r=_i,t=r.get(a),t||(t=new Map,r.set(a,t));if(t.has(d))return t;t.set(d,null),a=a.getElementsByTagName(d);for(r=0;r<a.length;r++){var o=a[r];if(!(o[Ro]||o[Hd]||d==="link"&&o.getAttribute("rel")==="stylesheet")&&o.namespaceURI!=="http://www.w3.org/2000/svg"){var i=o.getAttribute(e)||"";i=d+i;var U=t.get(i);U?U.push(o):t.set(i,[o])}}return t}function Bf(d,e,a){d=d.ownerDocument||d,d.head.insertBefore(a,e==="title"?d.querySelector("head > title"):null)}function yJ(d,e,a){if(a===1||e.itemProp!=null)return!1;switch(d){case"meta":case"title":return!0;case"style":if(typeof e.precedence!=="string"||typeof e.href!=="string"||e.href==="")break;return!0;case"link":if(typeof e.rel!=="string"||typeof e.href!=="string"||e.href===""||e.onLoad||e.onError)break;switch(e.rel){case"stylesheet":return d=e.disabled,typeof e.precedence==="string"&&d==null;default:return!0}case"script":if(e.async&&typeof e.async!=="function"&&typeof e.async!=="symbol"&&!e.onLoad&&!e.onError&&e.src&&typeof e.src==="string")return!0}return!1}function n1(d){return d.type==="stylesheet"&&(d.state.loading&3)===0?!1:!0}function YJ(d,e,a,t){if(a.type==="stylesheet"&&(typeof t.media!=="string"||matchMedia(t.media).matches!==!1)&&(a.state.loading&4)===0){if(a.instance===null){var r=Wt(t.href),o=e.querySelector(go(r));if(o){e=o._p,e!==null&&typeof e==="object"&&typeof e.then==="function"&&(d.count++,d=RU.bind(d),e.then(d,d)),a.state.loading|=4,a.instance=o,Rd(o);return}o=e.ownerDocument||e,t=s1(t),(r=se.get(r))&&a0(t,r),o=o.createElement("link"),Rd(o);var i=o;i._p=new Promise(function(U,n){i.onload=U,i.onerror=n}),Ed(o,"link",t),a.instance=o}d.stylesheets===null&&(d.stylesheets=new Map),d.stylesheets.set(a,e),(e=a.state.preload)&&(a.state.loading&3)===0&&(d.count++,a=RU.bind(d),e.addEventListener("load",a),e.addEventListener("error",a))}}var Tn=0;function zJ(d,e){return d.stylesheets&&d.count===0&&Ki(d,d.stylesheets),0<d.count||0<d.imgCount?function(a){var t=setTimeout(function(){if(d.stylesheets&&Ki(d,d.stylesheets),d.unsuspend){var o=d.unsuspend;d.unsuspend=null,o()}},60000+e);0<d.imgBytes&&Tn===0&&(Tn=62500*mJ());var r=setTimeout(function(){if(d.waitingForImages=!1,d.count===0&&(d.stylesheets&&Ki(d,d.stylesheets),d.unsuspend)){var o=d.unsuspend;d.unsuspend=null,o()}},(d.imgBytes>Tn?50:800)+e);return d.unsuspend=a,function(){d.unsuspend=null,clearTimeout(t),clearTimeout(r)}}:null}function RU(){if(this.count--,this.count===0&&(this.imgCount===0||!this.waitingForImages)){if(this.stylesheets)Ki(this,this.stylesheets);else if(this.unsuspend){var d=this.unsuspend;this.unsuspend=null,d()}}}var mU=null;function Ki(d,e){d.stylesheets=null,d.unsuspend!==null&&(d.count++,mU=new Map,e.forEach(SJ,d),mU=null,RU.call(d))}function SJ(d,e){if(!(e.state.loading&4)){var a=mU.get(d);if(a)var t=a.get(null);else{a=new Map,mU.set(d,a);for(var r=d.querySelectorAll("link[data-precedence],style[data-precedence]"),o=0;o<r.length;o++){var i=r[o];if(i.nodeName==="LINK"||i.getAttribute("media")!=="not all")a.set(i.dataset.precedence,i),t=i}t&&a.set(null,t)}r=e.instance,i=r.getAttribute("data-precedence"),o=a.get(i)||t,o===t&&a.set(null,r),a.set(i,r),this.count++,t=RU.bind(this),r.addEventListener("load",t),r.addEventListener("error",t),o?o.parentNode.insertBefore(r,o.nextSibling):(d=d.nodeType===9?d.head:d,d.insertBefore(r,d.firstChild)),e.state.loading|=4}}var Do={$$typeof:Ie,Provider:null,Consumer:null,_currentValue:Ka,_currentValue2:Ka,_threadCount:0};function ZJ(d,e,a,t,r,o,i,U,n){this.tag=1,this.containerInfo=d,this.pingCache=this.current=this.pendingChildren=null,this.timeoutHandle=-1,this.callbackNode=this.next=this.pendingContext=this.context=this.cancelPendingCommit=null,this.callbackPriority=0,this.expirationTimes=Zs(-1),this.entangledLanes=this.shellSuspendCounter=this.errorRecoveryDisabledLanes=this.expiredLanes=this.warmLanes=this.pingedLanes=this.suspendedLanes=this.pendingLanes=0,this.entanglements=Zs(0),this.hiddenUpdates=Zs(null),this.identifierPrefix=t,this.onUncaughtError=r,this.onCaughtError=o,this.onRecoverableError=i,this.pooledCache=null,this.pooledCacheLanes=0,this.formState=n,this.incompleteTransitions=new Map}function CJ(d,e,a,t,r,o,i,U,n,D,T,R){return d=new ZJ(d,e,a,i,n,D,T,R,U),e=1,o===!0&&(e|=24),o=Zd(3,null,null,e),d.current=o,o.stateNode=d,e=xc(),e.refCount++,d.pooledCache=e,e.refCount++,o.memoizedState={element:t,isDehydrated:a,cache:e},jc(o),d}function MJ(d){if(!d)return vt;return d=vt,d}function c1(d,e,a,t,r,o){r=MJ(r),t.context===null?t.context=r:t.pendingContext=r,t=qa(e),t.payload={element:a},o=o===void 0?null:o,o!==null&&(t.callback=o),a=Na(d,t,e),a!==null&&(Id(a,d,e),_r(a,d,e))}function Vf(d,e){if(d=d.memoizedState,d!==null&&d.dehydrated!==null){var a=d.retryLane;d.retryLane=a!==0&&a<e?a:e}}function r0(d,e){Vf(d,e),(d=d.alternate)&&Vf(d,e)}function l1(d){if(d.tag===13||d.tag===31){var e=Ut(d,67108864);e!==null&&Id(e,d,67108864),r0(d,67108864)}}function Af(d){if(d.tag===13||d.tag===31){var e=ie();e=Kf(e);var a=Ut(d,e);a!==null&&Id(a,d,e),r0(d,e)}}var pU=!0;function _J(d,e,a,t){var r=j.T;j.T=null;var o=_.p;try{_.p=2,o0(d,e,a,t)}finally{_.p=o,j.T=r}}function KJ(d,e,a,t){var r=j.T;j.T=null;var o=_.p;try{_.p=8,o0(d,e,a,t)}finally{_.p=o,j.T=r}}function o0(d,e,a,t){if(pU){var r=Dc(t);if(r===null)un(d,e,t,JU,a),xf(d,t);else if(GJ(r,d,e,a,t))t.stopPropagation();else if(xf(d,t),e&4&&-1<kJ.indexOf(d)){for(;r!==null;){var o=dr(r);if(o!==null)switch(o.tag){case 3:if(o=o.stateNode,o.current.memoizedState.isDehydrated){var i=Za(o.pendingLanes);if(i!==0){var U=o;U.pendingLanes|=2;for(U.entangledLanes|=2;i;){var n=1<<31-Kd(i);U.entanglements[1]|=n,i&=~n}Ke(o),(M&6)===0&&(lU=Md()+500,$o(0,!1))}}break;case 31:case 13:U=Ut(o,2),U!==null&&Id(U,o,2),QU(),r0(o,2)}if(o=Dc(t),o===null&&un(d,e,t,JU,a),o===r)break;r=o}r!==null&&t.stopPropagation()}else un(d,e,t,null,a)}}function Dc(d){return d=mc(d),i0(d)}var JU=null;function i0(d){if(JU=null,d=Et(d),d!==null){var e=bo(d);if(e===null)d=null;else{var a=e.tag;if(a===13){if(d=Xf(e),d!==null)return d;d=null}else if(a===31){if(d=If(e),d!==null)return d;d=null}else if(a===3){if(e.stateNode.current.memoizedState.isDehydrated)return e.tag===3?e.stateNode.containerInfo:null;d=null}else e!==d&&(d=null)}}return JU=d,null}function D1(d){switch(d){case"beforetoggle":case"cancel":case"click":case"close":case"contextmenu":case"copy":case"cut":case"auxclick":case"dblclick":case"dragend":case"dragstart":case"drop":case"focusin":case"focusout":case"input":case"invalid":case"keydown":case"keypress":case"keyup":case"mousedown":case"mouseup":case"paste":case"pause":case"play":case"pointercancel":case"pointerdown":case"pointerup":case"ratechange":case"reset":case"resize":case"seeked":case"submit":case"toggle":case"touchcancel":case"touchend":case"touchstart":case"volumechange":case"change":case"selectionchange":case"textInput":case"compositionstart":case"compositionend":case"compositionupdate":case"beforeblur":case"afterblur":case"beforeinput":case"blur":case"fullscreenchange":case"focus":case"hashchange":case"popstate":case"select":case"selectstart":return 2;case"drag":case"dragenter":case"dragexit":case"dragleave":case"dragover":case"mousemove":case"mouseout":case"mouseover":case"pointermove":case"pointerout":case"pointerover":case"scroll":case"touchmove":case"wheel":case"mouseenter":case"mouseleave":case"pointerenter":case"pointerleave":return 8;case"message":switch(Am()){case Yf:return 2;case zf:return 8;case Ni:case xm:return 32;case Sf:return 268435456;default:return 32}default:return 32}}var fc=!1,ha=null,Pa=null,Ra=null,fo=new Map,uo=new Map,Ua=[],kJ="mousedown mouseup touchcancel touchend touchstart auxclick dblclick pointercancel pointerdown pointerup dragend dragstart drop compositionend compositionstart keydown keypress keyup input textInput copy cut paste click change contextmenu reset".split(" ");function xf(d,e){switch(d){case"focusin":case"focusout":ha=null;break;case"dragenter":case"dragleave":Pa=null;break;case"mouseover":case"mouseout":Ra=null;break;case"pointerover":case"pointerout":fo.delete(e.pointerId);break;case"gotpointercapture":case"lostpointercapture":uo.delete(e.pointerId)}}function Lr(d,e,a,t,r,o){if(d===null||d.nativeEvent!==o)return d={blockedOn:e,domEventName:a,eventSystemFlags:t,nativeEvent:o,targetContainers:[r]},e!==null&&(e=dr(e),e!==null&&l1(e)),d;return d.eventSystemFlags|=t,e=d.targetContainers,r!==null&&e.indexOf(r)===-1&&e.push(r),d}function GJ(d,e,a,t,r){switch(e){case"focusin":return ha=Lr(ha,d,e,a,t,r),!0;case"dragenter":return Pa=Lr(Pa,d,e,a,t,r),!0;case"mouseover":return Ra=Lr(Ra,d,e,a,t,r),!0;case"pointerover":var o=r.pointerId;return fo.set(o,Lr(fo.get(o)||null,d,e,a,t,r)),!0;case"gotpointercapture":return o=r.pointerId,uo.set(o,Lr(uo.get(o)||null,d,e,a,t,r)),!0}return!1}function f1(d){var e=Et(d.target);if(e!==null){var a=bo(e);if(a!==null){if(e=a.tag,e===13){if(e=Xf(a),e!==null){d.blockedOn=e,uD(d.priority,function(){Af(a)});return}}else if(e===31){if(e=If(a),e!==null){d.blockedOn=e,uD(d.priority,function(){Af(a)});return}}else if(e===3&&a.stateNode.current.memoizedState.isDehydrated){d.blockedOn=a.tag===3?a.stateNode.containerInfo:null;return}}}d.blockedOn=null}function ki(d){if(d.blockedOn!==null)return!1;for(var e=d.targetContainers;0<e.length;){var a=Dc(d.nativeEvent);if(a===null){a=d.nativeEvent;var t=new a.constructor(a.type,a);An=t,a.target.dispatchEvent(t),An=null}else return e=dr(a),e!==null&&l1(e),d.blockedOn=a,!1;e.shift()}return!0}function Lf(d,e,a){ki(d)&&a.delete(e)}function wJ(){fc=!1,ha!==null&&ki(ha)&&(ha=null),Pa!==null&&ki(Pa)&&(Pa=null),Ra!==null&&ki(Ra)&&(Ra=null),fo.forEach(Lf),uo.forEach(Lf)}function xi(d,e){d.blockedOn===e&&(d.blockedOn=null,fc||(fc=!0,Ya(ya,wJ)))}var Li=null;function vf(d){Li!==d&&(Li=d,Ya(ya,function(){Li===d&&(Li=null);for(var e=0;e<d.length;e+=3){var a=d[e],t=d[e+1],r=d[e+2];if(typeof t!=="function")if(i0(t||a)===null)continue;else break;var o=dr(a);o!==null&&(d.splice(e,3),e-=3,_n(o,{pending:!0,data:r,method:a.method,action:t},t,r))}}))}function Ot(d){function e(n){return xi(n,d)}ha!==null&&xi(ha,d),Pa!==null&&xi(Pa,d),Ra!==null&&xi(Ra,d),fo.forEach(e),uo.forEach(e);for(var a=0;a<Ua.length;a++){var t=Ua[a];t.blockedOn===d&&(t.blockedOn=null)}for(;0<Ua.length&&(a=Ua[0],a.blockedOn===null);)f1(a),a.blockedOn===null&&Ua.shift();if(a=(d.ownerDocument||d).$$reactFormReplay,a!=null)for(t=0;t<a.length;t+=3){var r=a[t],o=a[t+1],i=r[Qd]||null;if(typeof o==="function")i||vf(a);else if(i){var U=null;if(o&&o.hasAttribute("formAction")){if(r=o,i=o[Qd]||null)U=i.formAction;else if(i0(r)!==null)continue}else U=i.action;typeof U==="function"?a[t+1]=U:(a.splice(t,3),t-=3),vf(a)}}}function qJ(){function d(o){o.canIntercept&&o.info==="react-transition"&&o.intercept({handler:function(){return new Promise(function(i){return r=i})},focusReset:"manual",scroll:"manual"})}function e(){r!==null&&(r(),r=null),t||setTimeout(a,20)}function a(){if(!t&&!navigation.transition){var o=navigation.currentEntry;o&&o.url!=null&&navigation.navigate(o.url,{state:o.getState(),info:"react-transition",history:"replace"})}}if(typeof navigation==="object"){var t=!1,r=null;return navigation.addEventListener("navigate",d),navigation.addEventListener("navigatesuccess",e),navigation.addEventListener("navigateerror",e),setTimeout(a,100),function(){t=!0,navigation.removeEventListener("navigate",d),navigation.removeEventListener("navigatesuccess",e),navigation.removeEventListener("navigateerror",e),r!==null&&(r(),r=null)}}}function U0(d){this._internalRoot=d}s0.prototype.render=U0.prototype.render=function(d){var e=this._internalRoot;if(e===null)throw Error(p(409));var a=e.current,t=ie();c1(a,t,d,e,null,null)};s0.prototype.unmount=U0.prototype.unmount=function(){var d=this._internalRoot;if(d!==null){this._internalRoot=null;var e=d.containerInfo;c1(d.current,2,null,d,null,null),QU(),e[Po]=null}};function s0(d){this._internalRoot=d}s0.prototype.unstable_scheduleHydration=function(d){if(d){var e=kf();d={blockedOn:null,target:d,priority:e};for(var a=0;a<Ua.length&&e!==0&&e<Ua[a].priority;a++);Ua.splice(a,0,d),a===0&&f1(d)}};var jf=Hs;if(jf!=="19.2.5")throw Error(p(527,jf,"19.2.5"));_.findDOMNode=function(d){var e=d._reactInternals;if(e===void 0){if(typeof d.render==="function")throw Error(p(188));throw d=Object.keys(d).join(","),Error(p(268,d))}return d=Jm(e),d=d!==null?Qf(d):null,d=d===null?null:d.stateNode,d};var NJ={bundleType:0,version:"19.2.5",rendererPackageName:"react-dom",currentDispatcherRef:j,reconcilerVersion:"19.2.5"};if(typeof __REACT_DEVTOOLS_GLOBAL_HOOK__<"u"){if(Ht=__REACT_DEVTOOLS_GLOBAL_HOOK__,!Ht.isDisabled&&Ht.supportsFiber)try{To=Ht.inject(NJ),_d=Ht}catch(d){}}var Ht;var n0=function(d,e){if(!pm(d))throw Error(p(299));var a=!1,t="",r=Kp,o=kp,i=Gp;return e!==null&&e!==void 0&&(e.unstable_strictMode===!0&&(a=!0),e.identifierPrefix!==void 0&&(t=e.identifierPrefix),e.onUncaughtError!==void 0&&(r=e.onUncaughtError),e.onCaughtError!==void 0&&(o=e.onCaughtError),e.onRecoverableError!==void 0&&(i=e.onRecoverableError)),e=CJ(d,1,!1,null,null,a,t,null,r,o,i,qJ),d[Po]=e.current,d1(d),new U0(e)};u1();function Bo({backgroundColor:d}){return s("div",{"aria-hidden":"true",style:{position:"fixed",top:0,left:0,right:0,height:"env(safe-area-inset-top, 0px)",backgroundColor:d??"transparent",zIndex:60,pointerEvents:"none"}})}var b1="universo-incontrolavel-dono";function dH(){try{let d=new URLSearchParams(window.location.search);if(d.get("oliver")==="1"){localStorage.setItem(b1,"1"),d.delete("oliver");let e=d.toString();return window.history.replaceState(null,"",window.location.pathname+(e?`?${e}`:"")+window.location.hash),!0}if(localStorage.getItem(b1)==="1")return!0;if(localStorage.getItem("universo-oliver-codigo")){localStorage.setItem(b1,"1");return!0}try{if(window.AndroidApp&&window.AndroidApp.flavor&&String(window.AndroidApp.flavor())==="oliver"){localStorage.setItem(b1,"1");return!0}}catch{}return!1}catch{return!1}}function T1(){return{you:{owner:dH()},present:[]}}var c0=[{"text": "Qual é a estrela mais perto da Terra?", "choices": ["A Lua", "O Sol", "Marte", "Vênus", "Júpiter"], "correct": 1, "explain": "O Sol é a nossa estrela! A luz dele demora uns 8 minutos para chegar até nós."}, {"text": "Qual planeta é conhecido como o Planeta Vermelho?", "choices": ["Júpiter", "Marte", "Mercúrio", "Netuno", "Vênus"], "correct": 1, "explain": "Marte é avermelhado por causa da poeira com ferro enferrujado na superfície."}, {"text": "O que a Lua faz ao redor da Terra?", "choices": ["Some de dia", "Gira em volta do Sol", "Fica sempre cheia", "Gira em volta dela", "Fica parada"], "correct": 3, "explain": "A Lua gira em volta da Terra, e é por isso que vemos as fases dela: nova, crescente, cheia e minguante."}, {"text": "Qual é o maior planeta do Sistema Solar?", "choices": ["Urano", "Terra", "Saturno", "Júpiter", "Netuno"], "correct": 3, "explain": "Júpiter é tão grande que caberiam mais de mil Terras dentro dele!"}, {"text": "Qual planeta tem anéis bem brilhantes ao redor?", "choices": ["Marte", "Mercúrio", "Terra", "Saturno", "Vênus"], "correct": 3, "explain": "Os anéis de Saturno são feitos de pedacinhos de gelo e pedra girando juntinhos."}, {"text": "Por que vemos estrelas brilhando no céu à noite?", "choices": ["São sóis muito longe", "São lâmpadas no céu", "São vagalumes", "Planetas brilhando", "Cometas parados"], "correct": 0, "explain": "Cada estrela é um sol gigante, mas está tão longe que parece um pontinho de luz."}, {"text": "Qual planeta é o mais perto do Sol?", "choices": ["Mercúrio", "Terra", "Marte", "Saturno", "Vênus"], "correct": 0, "explain": "Mercúrio é o vizinho mais perto do Sol e corre rapidinho ao redor dele."}, {"text": "O que é uma galáxia?", "choices": ["Um monte enorme de estrelas juntas", "Uma estrela gigante", "Um anel de planetas", "Um planeta gigante", "Uma nave espacial"], "correct": 0, "explain": "A nossa galáxia se chama Via Láctea e tem bilhões de estrelas — o Sol é só uma delas!"}, {"text": "Qual planeta é o mais quente de todos?", "choices": ["Mercúrio", "Júpiter", "Vênus", "Marte", "Urano"], "correct": 2, "explain": "Vênus guarda tanto calor que é o planeta mais quente, mesmo não sendo o mais perto do Sol."}, {"text": "O que os astronautas usam para respirar no espaço?", "choices": ["Um capacete de bicicleta", "Um snorkel", "Uma roupa especial com oxigênio", "Nada, lá tem ar", "Uma máscara de mergulho"], "correct": 2, "explain": "No espaço não tem ar para respirar, por isso a roupa do astronauta leva oxigênio."}, {"text": "Quanto tempo a Terra demora para dar uma volta no Sol?", "choices": ["Um dia", "Um mês", "Um ano", "Uma semana", "Seis meses"], "correct": 2, "explain": "Um ano é o tempo da volta completa da Terra ao redor do Sol. O dia é o giro dela mesma!"}, {"text": "Qual é o nome da nossa galáxia?", "choices": ["Andrômeda", "Galáxia do Chapéu", "Galáxia do Triângulo", "Nuvem de Magalhães", "Via Láctea"], "correct": 4, "explain": "Moramos na Via Láctea. Andrômeda é a galáxia vizinha, bem longe daqui."}, {"text": "O que acontece com um buraco negro?", "choices": ["Ele é um buraco no céu", "Ele ilumina tudo ao redor", "Ele é uma estrela apagada sem força", "Ele cospe estrelas", "Ele puxa tudo com muita força, até a luz"], "correct": 4, "explain": "O buraco negro puxa com tanta força que nem a luz consegue escapar dele!"}, {"text": "Qual planeta é azul e tem muita água?", "choices": ["Marte", "Mercúrio", "Netuno", "A Terra", "Vênus"], "correct": 3, "explain": "A Terra é o Planeta Azul porque a maior parte dela é coberta de oceanos."}];function eH(){let d=c0.map((e,a)=>a);for(let e=d.length-1;e>0;e--){let a=Math.floor(Math.random()*(e+1)),t=d[e]??0;d[e]=d[a]??0,d[a]=t}return d.slice(0,10)}async function Ge(d,e){let a;try{a=await fetch(d,{method:e===void 0?"GET":"POST",headers:e===void 0?void 0:{"Content-Type":"application/json"},body:e===void 0?void 0:JSON.stringify(e)})}catch{throw Error("Sem internet agora. Confere a conexão e tenta de novo.")}let t=await a.json().catch(()=>({}));if(!a.ok){let r=t.error??"";if(r.includes("não encontrada"))throw Error("Sala não encontrada. Confira o código do convite.");if(r.includes("cheia"))throw Error("A sala já está cheia: são no máximo 4 pessoas.");if(r.includes("não está na sala"))throw Error("Você saiu desta sala. Entre de novo com o código.");throw Error("Algo não deu certo. Tente de novo.")}return t}function P1(d,e){return{planet:d,status:"lobby",questionIdx:0,order:[],hostId:e,answers:{},players:{[e]:{num:1,colorIdx:0,ready:!0,score:0,steps:0}}}}function sr(d){if(d.state&&d.state.players)return d.state;let e=d.players.find((t)=>t.host)??d.players[0],a=P1("marte",e?.id??"");return d.players.forEach((t,r)=>{a.players[t.id]={num:r+1,colorIdx:r%4,ready:t.id===a.hostId,score:0,steps:0}}),a}function nr(d,e){let a=d.players[e];if(a)return a;let t=Object.values(d.players).map((i)=>i.num),r=new Set(Object.values(d.players).map((i)=>i.colorIdx)),o=0;while(r.has(o)&&o<3)o++;return{num:(t.length?Math.max(...t):0)+1,colorIdx:o,ready:!1,score:0,steps:0}}function Ur(d,e){let a=sr(d),t=Date.now(),r=a.status==="reveal"||a.status==="finished",o=a.order[a.questionIdx],i=a.status==="lobby"||o===void 0?null:c0[o]??null,U=a.answers[String(a.questionIdx)]??{},n=d.players.map((T)=>{let R=nr(a,T.id),c=U[T.id];return{id:R.num,name:T.name,character:T.character??"luna",photoUrl:T.photo??null,colorIdx:R.colorIdx,isHost:a.hostId===T.id,ready:R.ready,score:R.score,steps:R.steps,online:t-(T.data?.lastSeen??0)<45000,answered:Boolean(c),lastChoice:r&&c?c.choice:null,lastCorrect:r&&c?c.correct:null}}).sort((T,R)=>T.id-R.id),D=e?d.players.find((T)=>T.id===e):void 0;return{code:d.code,planet:a.planet,status:a.status,questionIdx:a.questionIdx,totalQuestions:10,players:n,meId:D?nr(a,D.id).num:null,question:i?{text:i.text,choices:i.choices,correct:r?i.correct:null,explain:r?i.explain:null}:null}}async function Ea(d){return(await Ge(`/api/rooms/${encodeURIComponent(d.trim().toUpperCase())}`)).room}async function zU(d,e){return(await Ge(`/api/rooms/${encodeURIComponent(d)}/state`,{state:e})).room}async function aH(d,e){await Ge(`/api/rooms/${encodeURIComponent(d)}/player`,{playerId:e,data:{lastSeen:Date.now()}}).catch(()=>{return})}async function ir(d,e,a){let t=await Ea(d);if(!t.players.some((i)=>i.id===e))throw Error("Você saiu desta sala. Entre de novo com o código.");let r=JSON.parse(JSON.stringify(sr(t)));for(let i of t.players)if(!r.players[i.id])r.players[i.id]=nr(r,i.id);a(r,t);let o=await zU(t.code,r);return aH(t.code,e),Ur(o,e)}function h1(d){if(d.status!=="playing")return;let e=d.answers[String(d.questionIdx)]??{};for(let[a,t]of Object.entries(e)){if(!t.correct)continue;let r=d.players[a];if(!r)continue;r.score+=10,r.steps=Math.min(10,r.steps+1)}d.status="reveal"}function YU(d,e,a){if(d.hostId!==e)throw Error(a)}var nd={async createRoom(d){let e=await Ge("/api/rooms",{name:d.name,character:d.character,photo:d.photo??null,data:{lastSeen:Date.now()},state:null}),a=P1(d.planet,e.playerId),t=await zU(e.room.code,a);return{code:t.code,playerId:1,token:e.playerId,state:Ur(t,e.playerId)}},async joinRoom(d){let e=await Ea(d.code);if(sr(e).status!=="lobby")throw Error("Essa partida já começou. Peça para criarem uma sala nova ou esperarem a revanche.");if(e.players.length>=4)throw Error("A sala já está cheia: são no máximo 4 pessoas.");let t=await Ge(`/api/rooms/${encodeURIComponent(e.code)}/join`,{name:d.name,character:d.character,photo:d.photo??null,data:{lastSeen:Date.now()}}),r=JSON.parse(JSON.stringify(sr(t.room)));if(!r.players[t.playerId])r.players[t.playerId]=nr(r,t.playerId);let o=await zU(t.room.code,r),i=r.players[t.playerId];return{code:o.code,playerId:i?.num??o.players.length,token:t.playerId,state:Ur(o,t.playerId)}},async getRoom(d){let e=await Ea(d.code);if(!e.players.some((a)=>a.id===d.token))throw Error("Você saiu desta sala. Entre de novo com o código.");return Ur(e,d.token)},async heartbeat(d){return await Ge(`/api/rooms/${encodeURIComponent(d.code.trim().toUpperCase())}/player`,{playerId:d.token,data:{lastSeen:Date.now()}}),{ok:!0}},async setCharacter(d){let e=await Ea(d.code);if(sr(e).status!=="lobby")throw Error("O personagem só troca antes de a partida começar.");return await Ge(`/api/rooms/${encodeURIComponent(e.code)}/player`,{playerId:d.token,character:d.character,data:{lastSeen:Date.now()}}),Ur(await Ea(e.code),d.token)},async setPhoto(d){let e=await Ea(d.code);return await Ge(`/api/rooms/${encodeURIComponent(e.code)}/join`,{playerId:d.token,photo:d.photo,data:{lastSeen:Date.now()}}),Ur(await Ea(e.code),d.token)},async setReady(d){return ir(d.code,d.token,(e)=>{let a=e.players[d.token];if(a)a.ready=d.ready})},async startGame(d){return ir(d.code,d.token,(e)=>{if(YU(e,d.token,"Só quem criou a sala pode começar a partida."),e.status!=="lobby")throw Error("A partida já começou.");e.answers={};for(let a of Object.values(e.players))a.score=0,a.steps=0;e.status="playing",e.questionIdx=0,e.order=eH()})},async answer(d){return ir(d.code,d.token,(e,a)=>{if(e.status!=="playing")throw Error("Agora não é hora de responder.");let t=e.order[e.questionIdx],r=t===void 0?void 0:c0[t];if(!r)throw Error("Pergunta não encontrada.");let o=String(e.questionIdx),i=e.answers[o]??={};if(!i[d.token])i[d.token]={choice:d.choice,correct:d.choice===r.correct};let U=Date.now();if(a.players.filter((D)=>U-(D.data?.lastSeen??0)<45000||D.id===d.token).every((D)=>i[D.id]))h1(e)})},async revealNow(d){return ir(d.code,d.token,(e)=>{if(YU(e,d.token,"Só quem criou a sala pode mostrar o resultado."),e.status!=="playing")throw Error("Não há pergunta esperando resultado.");h1(e)})},async nextQuestion(d){return ir(d.code,d.token,(e)=>{if(YU(e,d.token,"Só quem criou a sala avança a partida."),e.status!=="reveal")throw Error("Espere o resultado aparecer primeiro.");let a=e.questionIdx>=9;if(e.status=a?"finished":"playing",!a)e.questionIdx+=1})},async rematch(d){return ir(d.code,d.token,(e)=>{YU(e,d.token,"Só quem criou a sala pode pedir revanche."),e.answers={};for(let[a,t]of Object.entries(e.players))t.score=0,t.steps=0,t.ready=a===e.hostId;e.status="lobby",e.questionIdx=0,e.order=[]})},async leaveRoom(d){try{let e=await Ea(d.code),a=sr(e),t=e.players.filter((r)=>r.id!==d.token);if(a.hostId===d.token&&t.length>0){let r=t.slice().sort((o,i)=>nr(a,o.id).num-nr(a,i.id).num)[0];if(r){let o=JSON.parse(JSON.stringify(a));o.hostId=r.id;let i=o.players[r.id];if(i)i.ready=!0;delete o.players[d.token],await zU(e.code,o)}}await Ge(`/api/rooms/${encodeURIComponent(e.code)}/leave`,{playerId:d.token})}catch{}return{ok:!0}}};var l0="./assets/luna-estudos-f5sf8bmq.webp";var SU="./assets/luna-sirius-sol-v2-cjr6tn7f.webp";var D0="./assets/luna-sirius-mercurio-v2-t652e92p.webp";var f0="./assets/luna-sirius-venus-v2-7p3n3qkc.webp";var u0="./assets/luna-sirius-terra-v2-xveyk32e.webp";var ZU="./assets/mercurio-z5h7nagh.webp";var CU="./assets/venus-2xhmkcc1.webp";var MU="./assets/terra-2nr9pzax.webp";var Vo="./assets/marte-ktdhm354.webp";var Ao="./assets/jupiter-zn0qzz6a.webp";var xo="./assets/saturno-c9fsy96y.webp";var Lo="./assets/urano-5t42bhzg.webp";var vo="./assets/netuno-fyjrhgby.webp";var _U="./assets/espaco-btmygahs.jpg";var b0="./assets/andromeda-aq5ay0rp.webp";var R1="./assets/posto-un-k1y5a72e.jpg";var m1=`<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8" />
@@ -6209,37 +6209,197 @@ INICIAR</button>
       ],
       word: { text: "FUSÃO", desc: "Quando duas coisinhas se juntam e viram uma só, soltando muita energia. É o que acontece no centro do Sol!" },
       questionsBySecret: [
-        [ { q: "O que é o Sol?", options: ["Um planeta bem grande", "Uma estrela", "Uma lua que brilha"], correct: 1,
-            explica: "O Sol é uma estrela, uma bola gigante de gás quente. Ele parece enorme porque é a estrela mais perto da Terra." },
-          { q: "Por que o Sol parece maior que as outras estrelas?", options: ["Porque ele está mais perto da Terra", "Porque ele é a maior estrela de todas", "Porque ele fica dentro da Terra"], correct: 0,
-            explica: "Ele parece grande porque é a estrela mais perto da gente. As outras estão muuuito mais longe." },
-          { q: "O Sol é feito principalmente de quê?", options: ["Pedra dura", "Gelo", "Gás bem quente"], correct: 2,
-            explica: "O Sol é uma bola gigante de gás bem quente, não é de pedra nem de gelo." } ],
-        [ { q: "Por que o Sol solta luz e calor?", options: ["Porque tem uma fogueira de madeira dentro dele", "Porque é uma lâmpada gigante", "Porque no centro dele acontece a fusão"], correct: 2,
-            explica: "No centro do Sol, pedacinhos se juntam na fusão e soltam luz e calor. Nada de fogueira nem lâmpada!" },
-          { q: "A palavra nova FUSÃO quer dizer o quê?", options: ["Pedacinhos se juntam e viram uma coisa só", "Separar tudo em pedacinhos", "Congelar até virar gelo"], correct: 0,
-            explica: "Fusão é quando pedacinhos se juntam e viram uma coisa só, soltando muita energia." },
-          { q: "A fusão no centro do Sol solta o quê?", options: ["Chuva e vento frio", "Luz e calor", "Neve"], correct: 1,
-            explica: "É a fusão que solta a luz e o calor que chegam até a gente todos os dias." } ],
-        [ { q: "Quantas Terras cabem dentro do Sol?", options: ["Umas 10 Terras", "Cerca de 1,3 milhão de Terras", "Umas 100 Terras"], correct: 1,
-            explica: "Cabem cerca de 1,3 milhão de Terras dentro do Sol. Se ele fosse uma bola de praia, a Terra seria um grãozinho." },
-          { q: "Se o Sol fosse uma bola de praia, a Terra seria...", options: ["Outra bola de praia", "Maior que a bola", "Um grãozinho, tipo cabecinha de alfinete"], correct: 2,
-            explica: "A Terra seria só um grãozinho perto do Sol, de tão gigante que ele é." },
-          { q: "1,3 milhão quer dizer quanto?", options: ["Um milhão e trezentas mil", "Treze", "Mil"], correct: 0,
-            explica: "1,3 milhão é um milhão e trezentas mil Terras cabendo dentro do Sol!" } ],
-        [ { q: "Quanto tempo a luz do Sol leva para chegar à Terra?", options: ["Cerca de 8 minutos", "Cerca de 8 segundos", "Cerca de 8 dias"], correct: 0,
-            explica: "A luz leva cerca de 8 minutos. A luz que você vê agora saiu do Sol há 8 minutos!" },
-          { q: "A luz que você vê agora saiu do Sol quando?", options: ["Agora mesmo, neste segundo", "Há cerca de 8 minutos", "Ontem"], correct: 1,
-            explica: "Ela saiu há cerca de 8 minutos. Você vê o Sol um pouquinho no passado!" },
-          { q: "A luz é...", options: ["Devagar igual a uma tartaruga", "Parada, sem se mexer", "A coisa mais rápida que existe"], correct: 2,
-            explica: "A luz é a coisa mais rápida que existe, e mesmo assim leva 8 minutos do Sol até aqui." } ],
-        [ { q: "O que a gente deve fazer com os olhos e o Sol?", options: ["Olhar direto, só rapidinho", "Olhar direto com óculos de sol comum", "Nunca olhar direto para o Sol"], correct: 2,
-            explica: "Nunca se olha direto para o Sol, porque machuca os olhos. Na nave, usamos escudo especial e ficamos longe." },
-          { q: "Óculos de sol comum protege para olhar direto para o Sol?", options: ["Não protege de verdade", "Sim, sempre protege", "Só protege ao meio-dia"], correct: 0,
-            explica: "Não! Óculos de sol comum não protege para olhar direto para o Sol. Machuca os olhos." },
-          { q: "Perto do Sol, a Luna usa o quê na nave?", options: ["Óculos de sol comum", "Um escudo especial, e fica bem longe", "Fecha um olho só"], correct: 1,
-            explica: "A nave usa escudo especial e fica bem longe, porque as explosões e a luz do Sol são fortes demais." } ]
-      ],
+ [
+  {
+   "q": "O que é o Sol?",
+   "options": [
+    "Um planeta bem grande",
+    "Uma estrela",
+    "Uma lua que brilha",
+    "Um cometa gigante",
+    "Uma bola de pedra com fogo por fora"
+   ],
+   "correct": 1,
+   "explica": "O Sol é uma estrela, uma bola gigante de gás quente. Ele parece enorme porque é a estrela mais perto da Terra."
+  },
+  {
+   "q": "Por que o Sol parece maior que as outras estrelas?",
+   "options": [
+    "Porque ele é a maior estrela de todas",
+    "Porque ele fica dentro da Terra",
+    "Porque as outras estrelas são luas",
+    "Porque ele está mais perto da Terra",
+    "Porque ele só brilha durante o dia"
+   ],
+   "correct": 3,
+   "explica": "Ele parece grande porque é a estrela mais perto da gente. As outras estão muuuito mais longe."
+  },
+  {
+   "q": "O Sol é feito principalmente de quê?",
+   "options": [
+    "Pedra dura",
+    "Gelo",
+    "Água bem quente",
+    "Metal derretido",
+    "Gás bem quente"
+   ],
+   "correct": 4,
+   "explica": "O Sol é uma bola gigante de gás bem quente, não é de pedra nem de gelo."
+  }
+ ],
+ [
+  {
+   "q": "Por que o Sol solta luz e calor?",
+   "options": [
+    "Porque tem uma fogueira de madeira dentro dele",
+    "Porque é uma lâmpada gigante",
+    "Porque no centro dele acontece a fusão",
+    "Porque ele reflete a luz da Lua",
+    "Porque tem carvão queimando no centro"
+   ],
+   "correct": 2,
+   "explica": "No centro do Sol, pedacinhos se juntam na fusão e soltam luz e calor. Nada de fogueira nem lâmpada!"
+  },
+  {
+   "q": "A palavra nova FUSÃO quer dizer o quê?",
+   "options": [
+    "Separar tudo em pedacinhos",
+    "Congelar até virar gelo",
+    "Girar bem rápido",
+    "Apagar a luz aos poucos",
+    "Pedacinhos se juntam e viram uma coisa só"
+   ],
+   "correct": 4,
+   "explica": "Fusão é quando pedacinhos se juntam e viram uma coisa só, soltando muita energia."
+  },
+  {
+   "q": "A fusão no centro do Sol solta o quê?",
+   "options": [
+    "Luz e calor",
+    "Chuva e vento frio",
+    "Neve",
+    "Fumaça de madeira",
+    "Água e gelo"
+   ],
+   "correct": 0,
+   "explica": "É a fusão que solta a luz e o calor que chegam até a gente todos os dias."
+  }
+ ],
+ [
+  {
+   "q": "Quantas Terras cabem dentro do Sol?",
+   "options": [
+    "Umas 10 Terras",
+    "Umas 100 Terras",
+    "Umas 1.000 Terras",
+    "Cerca de 1,3 milhão de Terras",
+    "Só uma Terra e meia"
+   ],
+   "correct": 3,
+   "explica": "Cabem cerca de 1,3 milhão de Terras dentro do Sol. Se ele fosse uma bola de praia, a Terra seria um grãozinho."
+  },
+  {
+   "q": "Se o Sol fosse uma bola de praia, a Terra seria...",
+   "options": [
+    "Outra bola de praia",
+    "Um grãozinho, tipo cabecinha de alfinete",
+    "Maior que a bola",
+    "Uma bola de futebol",
+    "Do mesmo tamanho da bola"
+   ],
+   "correct": 1,
+   "explica": "A Terra seria só um grãozinho perto do Sol, de tão gigante que ele é."
+  },
+  {
+   "q": "1,3 milhão quer dizer quanto?",
+   "options": [
+    "Treze",
+    "Mil",
+    "Um milhão e trezentas mil",
+    "Treze mil",
+    "Um milhão e treze"
+   ],
+   "correct": 2,
+   "explica": "1,3 milhão é um milhão e trezentas mil Terras cabendo dentro do Sol!"
+  }
+ ],
+ [
+  {
+   "q": "Quanto tempo a luz do Sol leva para chegar à Terra?",
+   "options": [
+    "Cerca de 8 segundos",
+    "Cerca de 8 dias",
+    "Cerca de 8 horas",
+    "Ela chega no mesmo instante",
+    "Cerca de 8 minutos"
+   ],
+   "correct": 4,
+   "explica": "A luz leva cerca de 8 minutos. A luz que você vê agora saiu do Sol há 8 minutos!"
+  },
+  {
+   "q": "A luz que você vê agora saiu do Sol quando?",
+   "options": [
+    "Há cerca de 8 minutos",
+    "Agora mesmo, neste segundo",
+    "Ontem",
+    "Há cerca de 8 dias",
+    "Ela ainda vai sair do Sol"
+   ],
+   "correct": 0,
+   "explica": "Ela saiu há cerca de 8 minutos. Você vê o Sol um pouquinho no passado!"
+  },
+  {
+   "q": "A luz é...",
+   "options": [
+    "Devagar igual a uma tartaruga",
+    "Parada, sem se mexer",
+    "Rápida, mas mais lenta que um avião",
+    "A coisa mais rápida que existe",
+    "Igual à velocidade do som"
+   ],
+   "correct": 3,
+   "explica": "A luz é a coisa mais rápida que existe, e mesmo assim leva 8 minutos do Sol até aqui."
+  }
+ ],
+ [
+  {
+   "q": "O que a gente deve fazer com os olhos e o Sol?",
+   "options": [
+    "Olhar direto, só rapidinho",
+    "Nunca olhar direto para o Sol",
+    "Olhar direto com óculos de sol comum",
+    "Olhar direto com um olho fechado",
+    "Olhar direto só ao meio-dia"
+   ],
+   "correct": 1,
+   "explica": "Nunca se olha direto para o Sol, porque machuca os olhos. Na nave, usamos escudo especial e ficamos longe."
+  },
+  {
+   "q": "Óculos de sol comum protege para olhar direto para o Sol?",
+   "options": [
+    "Sim, sempre protege",
+    "Só protege ao meio-dia",
+    "Não protege de verdade",
+    "Protege se for bem escuro",
+    "Protege só por alguns segundos"
+   ],
+   "correct": 2,
+   "explica": "Não! Óculos de sol comum não protege para olhar direto para o Sol. Machuca os olhos."
+  },
+  {
+   "q": "Perto do Sol, a Luna usa o quê na nave?",
+   "options": [
+    "Um escudo especial, e fica bem longe",
+    "Óculos de sol comum",
+    "Fecha um olho só",
+    "Um guarda-sol comum",
+    "Nada, chega bem pertinho"
+   ],
+   "correct": 0,
+   "explica": "A nave usa escudo especial e fica bem longe, porque as explosões e a luz do Sol são fortes demais."
+  }
+ ]
+],
       game: { sparks: 6, fusions: 4, earthTaps: 10, earthEach: 130000,
               sequence: ["1","2","3","4","5","6","7","8"], seqGoal: "Minutos",
               flareMs: 18000, spawnMs: 850, flareSpeed: 0.16 },
@@ -6290,37 +6450,197 @@ INICIAR</button>
       ],
       word: { text: "PLASMA", desc: "Gás tão quente que os átomos se desmontam em pedacinhos com carga elétrica. O Sol inteiro é feito de plasma!" },
       questionsBySecret: [
-        [ { q: "Como os físicos classificam o Sol?", options: ["Anã amarela, tipo G", "Gigante azul", "Anã branca"], correct: 0,
-            explica: "O Sol é uma anã amarela do tipo G, uma estrela comum e estável." },
-          { q: "Qual é a idade aproximada do Sol?", options: ["4,6 milhões de anos", "4,6 bilhões de anos", "46 bilhões de anos"], correct: 1,
-            explica: "O Sol nasceu há cerca de 4,6 bilhões de anos, junto com os planetas." },
-          { q: "Quanto da massa do Sistema Solar está no Sol?", options: ["Cerca de 50%", "Cerca de 10%", "Cerca de 99,86%"], correct: 2,
-            explica: "O Sol guarda 99,86% da massa. Os planetas todos juntos são só o restinho!" } ],
-        [ { q: "Qual é a temperatura do núcleo do Sol?", options: ["Cerca de 5.500 °C", "Cerca de 15 milhões de °C", "Cerca de 100 °C"], correct: 1,
-            explica: "O núcleo chega a 15 milhões de graus. Os 5.500 °C são da superfície, a fotosfera." },
-          { q: "Na fusão do Sol, o que se transforma em quê?", options: ["Hidrogênio vira hélio", "Oxigênio vira água", "Ferro vira ouro"], correct: 0,
-            explica: "Núcleos de hidrogênio se fundem e viram hélio, liberando energia." },
-          { q: "A cada segundo, o Sol converte cerca de quanto hidrogênio?", options: ["600 quilos", "6 toneladas", "600 milhões de toneladas"], correct: 2,
-            explica: "São cerca de 600 milhões de toneladas por segundo. Um pedacinho vira luz e calor." } ],
-        [ { q: "Quantas Terras enfileiradas cabem no diâmetro do Sol?", options: ["109 Terras", "10 Terras", "1.000 Terras"], correct: 0,
-            explica: "Cabem 109 Terras lado a lado no diâmetro de 1,39 milhão de quilômetros do Sol." },
-          { q: "A massa do Sol equivale a quantas Terras?", options: ["333 Terras", "333 mil Terras", "3 Terras"], correct: 1,
-            explica: "O Sol pesa como 333 mil Terras juntas. É por isso que a gravidade dele manda no Sistema Solar." },
-          { q: "No volume do Sol, cabem cerca de quantas Terras?", options: ["109 Terras", "13 mil Terras", "1,3 milhão de Terras"], correct: 2,
-            explica: "No volume cabem 1,3 milhão de Terras. Os 109 são só enfileiradas no diâmetro." } ],
-        [ { q: "Qual é a temperatura da fotosfera, a superfície visível do Sol?", options: ["Cerca de 5.500 °C", "Cerca de 15 milhões de °C", "Cerca de 0 °C"], correct: 0,
-            explica: "A fotosfera tem cerca de 5.500 °C. Os 15 milhões são lá no núcleo." },
-          { q: "E a coroa, a atmosfera do Sol?", options: ["É mais fria que a superfície", "Passa de 1 milhão de graus", "Tem a mesma temperatura da Terra"], correct: 1,
-            explica: "A coroa passa de 1 milhão de graus, muito mais quente que a superfície. É um mistério em estudo!" },
-          { q: "O que é plasma, a palavra nova do nível Físico?", options: ["Gelo espacial", "Metal derretido", "Gás tão quente que os átomos se desmontam"], correct: 2,
-            explica: "Plasma é gás tão quente que os átomos se desmontam em pedacinhos com carga elétrica. O Sol é plasma!" } ],
-        [ { q: "Depois que escapa do Sol, quanto tempo a luz leva até a Terra?", options: ["8 minutos e 20 segundos", "8 segundos", "8 horas"], correct: 0,
-            explica: "São 8 minutos e 20 segundos de voo pelo espaço até chegar aqui." },
-          { q: "Um fóton pode levar quanto tempo para atravessar o interior do Sol?", options: ["8 minutos", "Dezenas ou centenas de milhares de anos", "1 segundo"], correct: 1,
-            explica: "Batendo de partícula em partícula, o fóton pode levar dezenas ou centenas de milhares de anos para sair!" },
-          { q: "A gravidade na superfície do Sol, comparada à da Terra, é...", options: ["Igualzinha", "Metade", "Cerca de 28 vezes maior"], correct: 2,
-            explica: "É cerca de 28 vezes a da Terra. É essa gravidade que segura os planetas em órbita." } ]
-      ],
+ [
+  {
+   "q": "Um colega diz: “São tantos planetas que, juntos, eles devem pesar quase igual ao Sol.” Qual resposta corrige o colega e classifica o Sol do jeito dos físicos?",
+   "options": [
+    "O Sol é uma gigante azul e guarda cerca de 50% da massa; os planetas guardam a outra metade.",
+    "O Sol é uma anã branca e os planetas juntos guardam 99,86% da massa do Sistema Solar.",
+    "O Sol é uma anã amarela, tipo G, e guarda 99,86% da massa; todos os planetas juntos são só o restinho.",
+    "O Sol é uma anã amarela, tipo G, mas guarda só 9,986% da massa; os planetas são quase tudo.",
+    "O Sol é uma anã amarela, tipo G, e cada planeta guarda 99,86% da massa do Sistema Solar."
+   ],
+   "correct": 2,
+   "explica": "Junte os dois dados: o Sol é uma anã amarela do tipo G e concentra 99,86% da massa. Sobra só um restinho para todos os planetas juntos."
+  },
+  {
+   "q": "Alguém trocou a idade do Sol e disse “4,6 milhões de anos” em vez de 4,6 bilhões de anos. Quantas vezes menor ficou a idade nessa troca?",
+   "options": [
+    "1.000 vezes menor",
+    "10 vezes menor",
+    "100 vezes menor",
+    "10.000 vezes menor",
+    "Não muda: milhão e bilhão são a mesma coisa"
+   ],
+   "correct": 0,
+   "explica": "Um bilhão é mil milhões. Então 4,6 bilhões de anos é 1.000 vezes mais que 4,6 milhões de anos."
+  },
+  {
+   "q": "Se o Sol guarda 99,86% de toda a massa do Sistema Solar, quanto sobra, junto, para planetas e todo o resto?",
+   "options": [
+    "0,86%",
+    "1,14%",
+    "14%",
+    "0,24%",
+    "0,14%"
+   ],
+   "correct": 4,
+   "explica": "É uma conta de completar 100%: 100% − 99,86% = 0,14%. É por isso que o estudo chama os planetas de “só o restinho”."
+  }
+ ],
+ [
+  {
+   "q": "Qual par junta corretamente a temperatura do núcleo com o que essa temperatura e a pressão enorme fazem lá dentro?",
+   "options": [
+    "5.500 °C; núcleos de hélio se fundem e viram hidrogênio.",
+    "15 milhões de °C; núcleos de hidrogênio se fundem e viram hélio.",
+    "15 milhões de °C; núcleos de hélio se fundem e viram hidrogênio.",
+    "1 milhão de graus; núcleos de hidrogênio se fundem e viram hélio.",
+    "15 bilhões de °C; núcleos de hidrogênio se separam e viram gelo."
+   ],
+   "correct": 1,
+   "explica": "No núcleo são 15 milhões de graus, com pressão enorme: hidrogênio se funde e vira hélio. Os 5.500 °C são da superfície e 1 milhão de graus é a coroa."
+  },
+  {
+   "q": "O Sol converte cerca de 600 milhões de toneladas de hidrogênio a cada segundo. Mantendo esse ritmo, quanto ele converte em 2 segundos?",
+   "options": [
+    "600 milhões de toneladas",
+    "120 milhões de toneladas",
+    "1,2 milhão de toneladas",
+    "Cerca de 1,2 bilhão de toneladas",
+    "Cerca de 12 bilhões de toneladas"
+   ],
+   "correct": 3,
+   "explica": "É só dobrar o valor de um segundo: 600 milhões + 600 milhões = 1.200 milhões, ou seja, cerca de 1,2 bilhão de toneladas."
+  },
+  {
+   "q": "Na fusão nuclear do Sol, qual frase junta a transformação certa com o destino de um pedacinho da massa?",
+   "options": [
+    "Hélio vira hidrogênio, e um pedacinho da massa vira energia pura.",
+    "Hidrogênio vira hélio, mas nenhuma parte da massa vira energia.",
+    "Hidrogênio vira hélio, e um pedacinho da massa vira energia pura: a luz e o calor que recebemos.",
+    "Oxigênio vira água, e um pedacinho da massa vira luz e calor.",
+    "Hidrogênio vira ferro, e toda a massa vira energia de uma vez."
+   ],
+   "correct": 2,
+   "explica": "O hidrogênio se funde e vira hélio; um pedacinho dessa massa se converte em energia pura, que chega até nós como luz e calor."
+  }
+ ],
+ [
+  {
+   "q": "Um aluno escreveu: “Cabem 109 Terras dentro do Sol, então o volume dele é de 109 Terras.” Onde ele misturou os números?",
+   "options": [
+    "Não misturou: 109 é o volume, e 1,3 milhão é o número de Terras enfileiradas.",
+    "Ele trocou tudo: o diâmetro tem 333 mil Terras e o volume tem 109 Terras.",
+    "Ele usou o número da massa: são 109 Terras de massa e 1,39 milhão no volume.",
+    "O diâmetro é de 109 quilômetros, e cabem 1,3 milhão de Terras enfileiradas nele.",
+    "109 Terras cabem enfileiradas no diâmetro de 1,39 milhão de quilômetros; no volume, cabem cerca de 1,3 milhão de Terras."
+   ],
+   "correct": 4,
+   "explica": "109 é a fila de um lado ao outro do Sol, no diâmetro de 1,39 milhão de quilômetros. Dentro do volume inteiro cabem cerca de 1,3 milhão de Terras."
+  },
+  {
+   "q": "Qual par separa corretamente a massa do Sol do volume dele, usando Terras como medida?",
+   "options": [
+    "Massa de 333 mil Terras; volume onde cabem cerca de 1,3 milhão de Terras.",
+    "Massa de 1,3 milhão de Terras; volume onde cabem 333 mil Terras.",
+    "Massa de 109 Terras; volume onde cabem 333 mil Terras.",
+    "Massa de 333 mil Terras; volume onde cabem só 109 Terras.",
+    "Massa e volume iguais: 333 mil Terras nos dois casos."
+   ],
+   "correct": 0,
+   "explica": "Não confunda pesar com caber dentro: a massa equivale a 333 mil Terras, mas no volume cabem cerca de 1,3 milhão de Terras."
+  },
+  {
+   "q": "Se 109 Terras enfileiradas atravessam o diâmetro do Sol, uma fila com o dobro de Terras, 218, atravessaria quantos diâmetros solares?",
+   "options": [
+    "1 diâmetro solar",
+    "2 diâmetros solares",
+    "10 diâmetros solares",
+    "109 diâmetros solares",
+    "218 diâmetros solares"
+   ],
+   "correct": 1,
+   "explica": "218 é o dobro de 109. Se 109 Terras enchem um diâmetro, o dobro enche dois diâmetros."
+  }
+ ],
+ [
+  {
+   "q": "Comparando as camadas do Sol, qual afirmação coloca a fotosfera e a coroa nos lugares e nas temperaturas certas?",
+   "options": [
+    "A fotosfera fica acima da coroa, passa de 1 milhão de graus, e a coroa tem 5.500 °C.",
+    "A fotosfera e a coroa têm a mesma temperatura: cerca de 5.500 °C.",
+    "A coroa é a superfície que enxergamos, com 5.500 °C, e a fotosfera fica acima dela, passando de 1 milhão de graus.",
+    "A fotosfera é a superfície que enxergamos, com cerca de 5.500 °C; acima dela, a coroa passa de 1 milhão de graus.",
+    "A fotosfera tem 15 milhões de graus e a coroa, logo acima, tem 5.500 °C."
+   ],
+   "correct": 3,
+   "explica": "A superfície visível, a fotosfera, tem cerca de 5.500 °C. Acima dela, a coroa passa de 1 milhão de graus — bem mais quente que a superfície."
+  },
+  {
+   "q": "Por que o estudo chama o gás do Sol de plasma, e não de gás comum?",
+   "options": [
+    "Porque é um gás frio, com os átomos bem juntinhos e parados.",
+    "Porque é metal derretido girando muito rápido.",
+    "Porque é gás tão quente que os átomos se desmontam em pedacinhos com carga elétrica.",
+    "Porque é gás misturado com gelo espacial.",
+    "Porque é gás que só existe dentro da fotosfera, nunca na coroa."
+   ],
+   "correct": 2,
+   "explica": "Plasma é gás tão quente que os átomos se desmontam em pedacinhos com carga elétrica. O Sol inteiro é feito de plasma."
+  },
+  {
+   "q": "Sobre a coroa ser muito mais quente que a fotosfera, qual conclusão combina com o estudo, sem inventar uma explicação pronta?",
+   "options": [
+    "Já está tudo resolvido: a coroa é quente porque fica encostada no núcleo.",
+    "A coroa não é mais quente; quem passa de 1 milhão de graus é a fotosfera.",
+    "A fotosfera esquenta a coroa até as duas ficarem iguais, a 5.500 °C.",
+    "O plasma da coroa é frio, e é isso que explica a temperatura alta.",
+    "É um mistério que os físicos ainda investigam: a coroa passa de 1 milhão de graus, embora a superfície tenha cerca de 5.500 °C."
+   ],
+   "correct": 4,
+   "explica": "O estudo não finge que já sabe: como a coroa, acima da superfície de 5.500 °C, passa de 1 milhão de graus ainda é um mistério em investigação."
+  }
+ ],
+ [
+  {
+   "q": "A luz que escapa do Sol leva 8 minutos e 20 segundos até a Terra. Quantos segundos são no total?",
+   "options": [
+    "500 segundos",
+    "480 segundos",
+    "520 segundos",
+    "820 segundos",
+    "80 segundos"
+   ],
+   "correct": 0,
+   "explica": "Cada minuto tem 60 segundos: 8 × 60 = 480, mais os 20 segundos = 500 segundos de voo."
+  },
+  {
+   "q": "Qual frase compara corretamente a viagem de um fóton dentro do Sol com a viagem depois que ele escapa?",
+   "options": [
+    "Dentro do Sol ele leva 8 minutos e 20 segundos; depois de escapar, leva dezenas de milhares de anos até a Terra.",
+    "Dentro do Sol ele pode levar dezenas ou centenas de milhares de anos, batendo de partícula em partícula; depois de escapar, chega à Terra em 8 minutos e 20 segundos.",
+    "Dentro e fora do Sol ele leva o mesmo tempo: 8 minutos e 20 segundos.",
+    "Dentro do Sol ele voa livre e rápido; é no espaço até a Terra que ele fica batendo de partícula em partícula por milhares de anos.",
+    "Dentro do Sol ele leva centenas de anos; depois de escapar, leva 8 horas e 20 minutos até a Terra."
+   ],
+   "correct": 1,
+   "explica": "A parte demorada é atravessar o interior do Sol, batendo de partícula em partícula. Depois que escapa, são só 8 minutos e 20 segundos até a Terra."
+  },
+  {
+   "q": "A gravidade na superfície do Sol é cerca de 28 vezes a da Terra. Se uma mochila é puxada na Terra com uma força que chamaremos de 2 unidades, com quantas unidades ela seria puxada na superfície do Sol?",
+   "options": [
+    "14 unidades",
+    "28 unidades",
+    "2 unidades, igualzinho",
+    "56 unidades",
+    "84 unidades"
+   ],
+   "correct": 3,
+   "explica": "É multiplicar pela comparação do estudo: 2 × 28 = 56 unidades. A gravidade do Sol puxa cerca de 28 vezes mais forte que a da Terra."
+  }
+ ]
+],
       game: { sparks: 9, fusions: 6, earthTaps: 13, earthEach: 100000,
               sequence: ["1","2","3","4","5","6","7","8","+20s"], seqGoal: "Tempo da luz",
               flareMs: 24000, spawnMs: 680, flareSpeed: 0.21 },
@@ -6371,37 +6691,197 @@ INICIAR</button>
       ],
       word: { text: "ÓRBITA", desc: "O caminho de quem cai ao redor de um planeta ou estrela sem parar, rápido demais para acertar o chão. A Terra está em órbita do Sol!" },
       questionsBySecret: [
-        [ { q: "A que distância o Sol fica da Terra?", options: ["150 milhões de quilômetros", "150 mil quilômetros", "15 milhões de quilômetros"], correct: 0,
-            explica: "São cerca de 150 milhões de quilômetros: 1 unidade astronômica, 1 UA." },
-          { q: "1 unidade astronômica (1 UA) é...", options: ["O tamanho de uma nave", "A distância média da Terra ao Sol", "A velocidade da luz"], correct: 1,
-            explica: "1 UA é a distância média da Terra ao Sol, cerca de 150 milhões de quilômetros." },
-          { q: "Um sinal de rádio da Terra até perto do Sol leva...", options: ["Nada, é instantâneo", "Cerca de 1 dia", "Cerca de 8 minutos"], correct: 2,
-            explica: "O sinal viaja na velocidade da luz e leva cerca de 8 minutos. A resposta, mais 8!" } ],
-        [ { q: "Como a sonda Parker se protege do calor do Sol?", options: ["Com um escudo de carbono", "Com gelo ao redor", "Com um espelho comum"], correct: 0,
-            explica: "O escudo de carbono encara o Sol e mantém os instrumentos fresquinhos atrás dele." },
-          { q: "A frente do escudo da Parker aguenta cerca de quantos graus?", options: ["100 °C", "1.370 °C", "30 °C"], correct: 1,
-            explica: "A frente aguenta cerca de 1.370 °C. Os 30 °C são atrás do escudo, onde ficam os instrumentos." },
-          { q: "A Parker chegou a que distância da superfície do Sol?", options: ["Tocou a superfície", "6 mil quilômetros", "Cerca de 6,1 milhões de quilômetros"], correct: 2,
-            explica: "Cerca de 6,1 milhões de quilômetros da superfície: o mais perto que um objeto humano já chegou." } ],
-        [ { q: "Uma tempestade solar forte pode afetar o quê na Terra?", options: ["Satélites, GPS e comunicações", "Só as nuvens", "Nada, nunca"], correct: 0,
-            explica: "Erupções e ejeções de massa coronal podem bagunçar satélites, GPS e comunicações." },
-          { q: "Na Estação Espacial, durante uma tempestade solar, os astronautas...", options: ["Vão olhar pela janela", "Se abrigam na parte mais protegida da estação", "Saem para passear"], correct: 1,
-            explica: "Eles se abrigam onde há mais proteção contra a radiação, longe das paredes finas." },
-          { q: "Uma ejeção de massa coronal é...", options: ["Uma chuva no Sol", "Um eclipse", "Uma nuvem gigante de partículas lançada pelo Sol"], correct: 2,
-            explica: "É uma nuvem gigante de partículas que o Sol lança no espaço: tempo espacial!" } ],
-        [ { q: "Estar em órbita quer dizer...", options: ["Cair ao redor sem parar, rápido demais para acertar o chão", "Ficar parado no espaço", "Voar sempre em linha reta"], correct: 0,
-            explica: "Órbita é cair ao redor sem parar. A Terra cai ao redor do Sol há bilhões de anos!" },
-          { q: "Para que a Parker usou a gravidade de Vênus?", options: ["Para pousar e abastecer", "Assistência gravitacional: ajustar o caminho e perder energia", "Para tirar fotos de férias"], correct: 1,
-            explica: "A assistência gravitacional de Vênus ajustou o caminho da Parker para chegar perto do Sol." },
-          { q: "Por que a nave não aponta reto para o Sol e acelera?", options: ["Porque não tem estrada", "Porque o Sol foge", "Porque ela já voa rapidíssimo ao redor do Sol e precisa perder energia"], correct: 2,
-            explica: "A nave herda a velocidade da Terra ao redor do Sol. Para cair em direção a ele, precisa perder energia." } ],
-        [ { q: "Para que serve a viseira dourada do astronauta?", options: ["Filtrar a luz forte e a radiação, protegendo os olhos", "É só enfeite bonito", "Para enxergar no escuro"], correct: 0,
-            explica: "A viseira dourada filtra luz e radiação. Sem ela, o brilho do Sol machucaria os olhos." },
-          { q: "Olhar o Sol com telescópio comum, sem filtro especial...", options: ["É seguro", "Nunca: machuca os olhos e estraga o equipamento", "Pode, só rapidinho"], correct: 1,
-            explica: "Nunca! Só com filtro solar especial, feito para isso. Olho não tem conserto." },
-          { q: "O traje do astronauta protege contra o quê?", options: ["Só do frio", "Só da chuva", "Temperatura extrema, radiação e micrometeoritos"], correct: 2,
-            explica: "O traje é uma navezinha pessoal: protege de temperatura, radiação e pedrinhas espaciais velozes." } ]
-      ],
+ [
+  {
+   "q": "A Luna, numa nave perto do Sol, manda uma pergunta por rádio para a Terra e a equipe responde no mesmo instante em que recebe. Quanto tempo, no mínimo, ela espera até ouvir a resposta?",
+   "options": [
+    "Cerca de 8 minutos",
+    "Cerca de 4 minutos",
+    "Cerca de 24 minutos",
+    "Cerca de 16 minutos",
+    "Nenhum: rádio no espaço é instantâneo"
+   ],
+   "correct": 3,
+   "explica": "São dois trechos de viagem do sinal: cerca de 8 minutos para a pergunta chegar à Terra e mais 8 para a resposta voltar. Total: cerca de 16 minutos."
+  },
+  {
+   "q": "No plano de voo está escrito: “destino a 1 UA da Terra, na direção do Sol”. O que a tripulação deve entender dessa anotação?",
+   "options": [
+    "Que vão viajar só 150 mil quilômetros, e o rádio chega na hora.",
+    "Que a distância é de cerca de 150 milhões de quilômetros, e um sinal de rádio leva cerca de 8 minutos para atravessá-la.",
+    "Que 1 UA é a velocidade da nave, e o sinal leva 1 minuto.",
+    "Que a distância é de 15 milhões de quilômetros, e o sinal leva cerca de 8 minutos.",
+    "Que 1 UA mede o tamanho da nave, não uma distância."
+   ],
+   "correct": 1,
+   "explica": "1 unidade astronômica é a distância média da Terra ao Sol: cerca de 150 milhões de quilômetros. Nem o rádio, na velocidade da luz, atravessa isso na hora: leva cerca de 8 minutos."
+  },
+  {
+   "q": "Qual afirmação sobre a distância até o Sol está ERRADA?",
+   "options": [
+    "O Sol fica a cerca de 150 milhões de quilômetros da Terra.",
+    "Essa distância se chama 1 unidade astronômica, ou 1 UA.",
+    "Um sinal de rádio viaja na velocidade da luz e leva cerca de 8 minutos para ir da Terra até perto do Sol.",
+    "A resposta da Terra leva mais cerca de 8 minutos para voltar.",
+    "Como o rádio é rápido, um astronauta perto do Sol pode esperar ordens instantâneas da Terra para cada manobra."
+   ],
+   "correct": 4,
+   "explica": "Essa é a errada: o sinal leva cerca de 8 minutos para ir e 8 para voltar, então perto do Sol ninguém pode depender de ordens instantâneas da Terra."
+  }
+ ],
+ [
+  {
+   "q": "Na Parker Solar Probe, a frente do escudo aguenta cerca de 1.370 °C e os instrumentos atrás dele ficam a uns 30 °C. Qual é a diferença de temperatura entre a frente e a parte de trás do escudo?",
+   "options": [
+    "Cerca de 1.340 °C",
+    "Cerca de 1.400 °C",
+    "Cerca de 1.370 °C",
+    "Cerca de 30 °C",
+    "Cerca de 1.040 °C"
+   ],
+   "correct": 0,
+   "explica": "É uma subtração: 1.370 − 30 = 1.340 °C de diferença. O escudo encara o calor para os instrumentos ficarem fresquinhos atrás dele."
+  },
+  {
+   "q": "Qual par junta, sem trocar os números, a maior aproximação da Parker com a velocidade dela?",
+   "options": [
+    "Chegou a 690 mil quilômetros da superfície, voando a mais de 6,1 milhões de km/h.",
+    "Tocou a superfície do Sol, voando a mais de 690 mil km/h.",
+    "Chegou a cerca de 6,1 milhões de quilômetros da superfície, voando a mais de 690 mil km/h.",
+    "Chegou a cerca de 6,1 mil quilômetros da superfície, voando a mais de 690 km/h.",
+    "Chegou a cerca de 61 milhões de quilômetros da superfície, voando a mais de 69 mil km/h."
+   ],
+   "correct": 2,
+   "explica": "A Parker chegou a cerca de 6,1 milhões de quilômetros da superfície — o objeto humano que mais se aproximou do Sol — voando a mais de 690 mil km/h."
+  },
+  {
+   "q": "Um engenheiro pergunta: “Se a frente do escudo da Parker chega a cerca de 1.370 °C, por que os instrumentos não derretem junto?” Qual é a explicação certa?",
+   "options": [
+    "Porque a sonda leva gelo ao redor dos instrumentos o tempo todo.",
+    "Porque os instrumentos ficam na frente do escudo, virados para o Sol.",
+    "Porque a sonda desliga tudo e espera o calor passar sozinho.",
+    "Porque o escudo de carbono encara o Sol e os instrumentos ficam atrás dele, a uns 30 °C.",
+    "Porque a 6,1 milhões de quilômetros já não faz calor nenhum."
+   ],
+   "correct": 3,
+   "explica": "O truque é a posição: o escudo de carbono fica entre o Sol e os instrumentos. A frente aguenta cerca de 1.370 °C, e atrás fica em torno de 30 °C."
+  }
+ ],
+ [
+  {
+   "q": "Depois de uma ejeção de massa coronal, o GPS de vários lugares começa a falhar e satélites têm problemas. Qual explicação liga a causa ao efeito do jeito do estudo?",
+   "options": [
+    "A nuvem de partículas apagou as nuvens da Terra, e sem nuvens o GPS não funciona.",
+    "O Sol lançou uma nuvem gigante de partículas; esse tempo espacial pode bagunçar satélites, GPS e comunicações na Terra.",
+    "Um eclipse causado pela ejeção bloqueou os satélites.",
+    "A ejeção fez chover no Sol, e a chuva chegou aos satélites.",
+    "Nada a ver: tempestade solar nunca afeta nada na Terra."
+   ],
+   "correct": 1,
+   "explica": "Erupções e ejeções de massa coronal lançam nuvens gigantes de partículas. Esse tempo espacial pode bagunçar satélites, GPS e comunicações aqui na Terra."
+  },
+  {
+   "q": "Alerta na Estação Espacial: uma tempestade solar forte está chegando. Qual é a atitude certa da tripulação, e por quê?",
+   "options": [
+    "Ir para perto das janelas, para vigiar a tempestade chegando.",
+    "Sair da estação, porque fora dela há menos radiação.",
+    "Ficar encostada nas paredes finas, que protegem melhor.",
+    "Desligar os rádios e esperar sem se mover de onde estiver.",
+    "Se abrigar na parte mais protegida da estação, longe das paredes finas, por causa da radiação."
+   ],
+   "correct": 4,
+   "explica": "Durante uma tempestade solar forte, os astronautas se abrigam onde há mais proteção contra a radiação, longe das paredes finas da estação."
+  },
+  {
+   "q": "Qual afirmação sobre tempestades solares está CERTA?",
+   "options": [
+    "Uma ejeção de massa coronal é uma nuvem gigante de partículas lançada pelo Sol, parte do tempo espacial.",
+    "Uma ejeção de massa coronal é uma chuva que cai de volta no Sol e nunca sai de lá.",
+    "Tempestade solar é outro nome para eclipse do Sol.",
+    "Erupções solares só afetam o Sol; satélites e GPS ficam sempre a salvo.",
+    "Na Estação Espacial, tempestade solar é hora de passear do lado de fora."
+   ],
+   "correct": 0,
+   "explica": "A ejeção de massa coronal é uma nuvem gigante de partículas que o Sol lança no espaço. É o tempo espacial, que pode afetar satélites, GPS e comunicações."
+  }
+ ],
+ [
+  {
+   "q": "A Luna pergunta: “Por que a nave não aponta reto para o Sol e acelera de uma vez?” Qual resposta usa a ideia de órbita do estudo?",
+   "options": [
+    "Porque o Sol se move e foge da nave.",
+    "Porque não existe caminho em linha reta no espaço.",
+    "Porque a nave já voa rapidíssimo ao redor do Sol junto com a Terra; para chegar perto dele, ela precisa perder energia, não só acelerar para a frente.",
+    "Porque acelerar em direção ao Sol faria a nave parar de cair ao redor dele na hora.",
+    "Porque a gravidade do Sol empurra as naves para longe."
+   ],
+   "correct": 2,
+   "explica": "A nave herda a velocidade da Terra ao redor do Sol. Estar em órbita é cair ao redor sem parar, rápido demais para acertar o chão — por isso, para se aproximar, é preciso perder energia."
+  },
+  {
+   "q": "A Parker passou várias vezes perto de Vênus antes de chegar tão perto do Sol. Para que serviram essas passagens?",
+   "options": [
+    "Para pousar, abastecer e seguir viagem.",
+    "Para ganhar cada vez mais energia e se afastar do Sol.",
+    "Para tirar fotos e descansar os instrumentos.",
+    "Para usar a gravidade de Vênus na assistência gravitacional: ajustar o caminho e perder energia.",
+    "Para se esconder do calor atrás de Vênus até o Sol esfriar."
+   ],
+   "correct": 3,
+   "explica": "A assistência gravitacional de Vênus, usada várias vezes, ajustou o caminho da Parker e fez ela perder energia, para conseguir chegar perto do Sol."
+  },
+  {
+   "q": "Qual cenário descreve corretamente uma nave em órbita do Sol?",
+   "options": [
+    "A nave está parada no espaço, esperando o Sol passar por ela.",
+    "A nave cai ao redor do Sol sem parar, rápida demais para acertar a superfície dele.",
+    "A nave voa sempre em linha reta, sem nunca curvar o caminho.",
+    "A nave está sem gravidade nenhuma agindo sobre ela, por isso não cai.",
+    "A nave aponta para o Sol e acelera até encostar nele devagarinho."
+   ],
+   "correct": 1,
+   "explica": "Órbita é cair ao redor sem parar, rápido demais para acertar o chão. É assim que a Terra — e qualquer nave junto dela — gira ao redor do Sol."
+  }
+ ],
+ [
+  {
+   "q": "Numa caminhada espacial perto do Sol, o que protege os olhos do astronauta e o que protege o resto do corpo?",
+   "options": [
+    "Os olhos, óculos de sol comum; o corpo, só o tecido do traje contra a chuva.",
+    "Os olhos, a viseira dourada só como enfeite; o corpo, nada além do traje comum.",
+    "Os olhos, fechar um olho de cada vez; o corpo, o escudo de carbono da Parker.",
+    "Os olhos, a viseira virada para trás; o corpo, a sombra da estação.",
+    "Os olhos, a viseira dourada, que filtra a luz forte e a radiação; o corpo, o traje, contra temperatura extrema, radiação e micrometeoritos."
+   ],
+   "correct": 4,
+   "explica": "A viseira dourada não é enfeite: filtra luz forte e radiação para proteger os olhos. E o traje protege o corpo de temperatura extrema, radiação e micrometeoritos, as pedrinhas espaciais velozes."
+  },
+  {
+   "q": "Um amigo quer observar o Sol com um telescópio comum, sem filtro, “só rapidinho, para não machucar”. Qual é a resposta certa de astronauta?",
+   "options": [
+    "Nunca: sem filtro solar especial, machuca os olhos e ainda estraga o equipamento.",
+    "Pode, se for bem rapidinho mesmo.",
+    "Pode, usando óculos de sol comum junto com o telescópio.",
+    "Pode, se fechar um olho e usar só o outro.",
+    "Pode ao meio-dia, quando o Sol está mais fraco."
+   ],
+   "correct": 0,
+   "explica": "Nunca se olha direto para o Sol, nem com telescópio comum sem filtro solar especial: machuca os olhos e estraga o equipamento. Rapidinho também machuca."
+  },
+  {
+   "q": "Qual afirmação junta corretamente a função da viseira dourada com a regra que vale para todo mundo?",
+   "options": [
+    "A viseira dourada serve para enxergar no escuro, e na Terra pode-se olhar o Sol com óculos de sol comum.",
+    "A viseira dourada é só enfeite bonito, e a regra é nunca olhar o Sol só de telescópio.",
+    "A viseira dourada filtra a luz forte e a radiação para proteger os olhos do astronauta; e ninguém, em lugar nenhum, deve olhar direto para o Sol sem proteção especial.",
+    "A viseira dourada protege contra micrometeoritos, e o traje é que filtra a luz dos olhos.",
+    "A viseira dourada deixa o astronauta olhar o Sol de perto sem escudo nenhum na nave."
+   ],
+   "correct": 2,
+   "explica": "A viseira dourada filtra luz e radiação, protegendo os olhos. E a regra vale para todo mundo: nunca olhar direto para o Sol sem proteção especial."
+  }
+ ]
+],
       game: { sparks: 12, fusions: 8, earthTaps: 26, earthEach: 50000,
               sequence: ["1","2","3","4","5","6","7","8","↩7","↩6","↩5","↩4","↩3","↩2","↩1"], seqGoal: "Sinal ida e volta",
               flareMs: 30000, spawnMs: 540, flareSpeed: 0.26 },
@@ -6459,37 +6939,197 @@ INICIAR</button>
       ],
       word: { text: "CRATERA", desc: "Buraquinho redondo que uma pedra espacial faz ao cair num planeta ou numa lua. Mercúrio é cheio de crateras!" },
       questionsBySecret: [
-        [ { q: "Mercúrio é o planeta...", options: ["Maior de todos", "Menor de todos, e o mais perto do Sol", "Mais longe do Sol"], correct: 1,
-            explica: "Mercúrio é o menor planeta e o mais pertinho do Sol." },
-          { q: "Qual planeta fica mais perto do Sol?", options: ["Mercúrio", "Terra", "Marte"], correct: 0,
-            explica: "É Mercúrio, o primeiro planeta a partir do Sol." },
-          { q: "Mercúrio é um pouquinho maior que o quê?", options: ["Que Júpiter", "Que a Terra", "Que a nossa Lua"], correct: 2,
-            explica: "Ele é só um pouquinho maior que a Lua. Pequenininho!" } ],
-        [ { q: "Os buraquinhos redondos de Mercúrio se chamam...", options: ["Crateras", "Piscinas", "Janelas"], correct: 0,
-            explica: "São crateras, feitas por pedras espaciais que caíram lá." },
-          { q: "Em Mercúrio, o ar para respirar...", options: ["É igual ao da Terra", "Quase não tem", "Tem até demais"], correct: 1,
-            explica: "Quase não tem ar. Por isso a Luna usa capacete de vidro!" },
-          { q: "Mercúrio parece muito com o quê?", options: ["Com o mar", "Com uma floresta", "Com a Lua, cheio de crateras"], correct: 2,
-            explica: "Cinzento e cheio de crateras, igualzinho à Lua." } ],
-        [ { q: "De dia, em Mercúrio, faz...", options: ["Um calorzão de uns 430 graus", "Frio de neve", "Igual à Terra"], correct: 0,
-            explica: "Uns 430 graus de dia, mais quente que forno de pizza!" },
-          { q: "E de noite, em Mercúrio...", options: ["Continua quente", "Esfria até uns 180 graus abaixo de zero", "Chove"], correct: 1,
-            explica: "Sem ar para segurar o calor, a noite congela: uns 180 abaixo de zero." },
-          { q: "Por que a noite de Mercúrio esfria tanto?", options: ["Porque neva", "Porque o Sol apaga", "Porque quase não tem ar para segurar o calor"], correct: 2,
-            explica: "Sem ar, o calor escapa rapidinho e a noite fica geladíssima." } ],
-        [ { q: "O ano de Mercúrio dura quanto?", options: ["88 dias da Terra", "365 dias", "10 anos"], correct: 0,
-            explica: "Só 88 dias! Dá para fazer 4 aniversários num ano da Terra." },
-          { q: "Ao redor do Sol, Mercúrio é...", options: ["O mais devagar", "O mais rápido de todos", "Parado"], correct: 1,
-            explica: "Ele corre ao redor do Sol mais rápido que qualquer outro planeta." },
-          { q: "Num ano da Terra, quantos anos de Mercúrio passam, mais ou menos?", options: ["1", "2", "4"], correct: 2,
-            explica: "Uns 4 anos de Mercúrio cabem num ano nosso." } ],
-        [ { q: "Girando em si mesmo, Mercúrio é...", options: ["Bem devagar", "Rapidíssimo", "Não gira"], correct: 0,
-            explica: "Ele gira devagarinho: o dia lá dura muito mais que o nosso." },
-          { q: "O céu de Mercúrio de dia é...", options: ["Azul igual ao nosso", "Preto, cheio de estrelas", "Verde"], correct: 1,
-            explica: "Preto mesmo de dia, porque quase não tem ar para espalhar a luz." },
-          { q: "Visto de Mercúrio, o Sol parece...", options: ["Menor", "Igual", "Bem maior"], correct: 2,
-            explica: "Bem maior, porque Mercúrio fica pertinho dele." } ]
-      ],
+ [
+  {
+   "q": "Mercúrio é o planeta...",
+   "options": [
+    "Menor de todos, e o mais perto do Sol",
+    "Maior de todos",
+    "Mais longe do Sol",
+    "Do mesmo tamanho da Terra",
+    "O segundo mais perto do Sol"
+   ],
+   "correct": 0,
+   "explica": "Mercúrio é o menor planeta e o mais pertinho do Sol."
+  },
+  {
+   "q": "Qual planeta fica mais perto do Sol?",
+   "options": [
+    "Terra",
+    "Marte",
+    "Vênus",
+    "Mercúrio",
+    "Júpiter"
+   ],
+   "correct": 3,
+   "explica": "É Mercúrio, o primeiro planeta a partir do Sol."
+  },
+  {
+   "q": "Mercúrio é um pouquinho maior que o quê?",
+   "options": [
+    "Que Júpiter",
+    "Que a nossa Lua",
+    "Que a Terra",
+    "Que Marte",
+    "Que o Sol"
+   ],
+   "correct": 1,
+   "explica": "Ele é só um pouquinho maior que a Lua. Pequenininho!"
+  }
+ ],
+ [
+  {
+   "q": "Os buraquinhos redondos de Mercúrio se chamam...",
+   "options": [
+    "Piscinas",
+    "Janelas",
+    "Montanhas",
+    "Lagos",
+    "Crateras"
+   ],
+   "correct": 4,
+   "explica": "São crateras, feitas por pedras espaciais que caíram lá."
+  },
+  {
+   "q": "Em Mercúrio, o ar para respirar...",
+   "options": [
+    "É igual ao da Terra",
+    "Tem até demais",
+    "Quase não tem",
+    "É igual ao do mar",
+    "Só aparece de dia"
+   ],
+   "correct": 2,
+   "explica": "Quase não tem ar. Por isso a Luna usa capacete de vidro!"
+  },
+  {
+   "q": "Mercúrio parece muito com o quê?",
+   "options": [
+    "Com a Lua, cheio de crateras",
+    "Com o mar",
+    "Com uma floresta",
+    "Com um deserto de areia amarela",
+    "Com uma bola de neve"
+   ],
+   "correct": 0,
+   "explica": "Cinzento e cheio de crateras, igualzinho à Lua."
+  }
+ ],
+ [
+  {
+   "q": "De dia, em Mercúrio, faz...",
+   "options": [
+    "Frio de neve",
+    "Um calorzão de uns 430 graus",
+    "Igual à Terra",
+    "Uns 30 graus",
+    "Um friozinho de geladeira"
+   ],
+   "correct": 1,
+   "explica": "Uns 430 graus de dia, mais quente que forno de pizza!"
+  },
+  {
+   "q": "E de noite, em Mercúrio...",
+   "options": [
+    "Continua quente",
+    "Chove",
+    "Fica igual ao dia",
+    "Esquenta ainda mais",
+    "Esfria até uns 180 graus abaixo de zero"
+   ],
+   "correct": 4,
+   "explica": "Sem ar para segurar o calor, a noite congela: uns 180 abaixo de zero."
+  },
+  {
+   "q": "Por que a noite de Mercúrio esfria tanto?",
+   "options": [
+    "Porque neva",
+    "Porque o Sol apaga",
+    "Porque quase não tem ar para segurar o calor",
+    "Porque a Lua tampa o Sol",
+    "Porque chove gelo"
+   ],
+   "correct": 2,
+   "explica": "Sem ar, o calor escapa rapidinho e a noite fica geladíssima."
+  }
+ ],
+ [
+  {
+   "q": "O ano de Mercúrio dura quanto?",
+   "options": [
+    "365 dias",
+    "10 anos",
+    "200 dias",
+    "88 dias da Terra",
+    "30 dias"
+   ],
+   "correct": 3,
+   "explica": "Só 88 dias! Dá para fazer 4 aniversários num ano da Terra."
+  },
+  {
+   "q": "Ao redor do Sol, Mercúrio é...",
+   "options": [
+    "O mais rápido de todos",
+    "O mais devagar",
+    "Parado",
+    "Igual à Terra",
+    "O segundo mais devagar"
+   ],
+   "correct": 0,
+   "explica": "Ele corre ao redor do Sol mais rápido que qualquer outro planeta."
+  },
+  {
+   "q": "Num ano da Terra, quantos anos de Mercúrio passam, mais ou menos?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "6",
+    "4"
+   ],
+   "correct": 4,
+   "explica": "Uns 4 anos de Mercúrio cabem num ano nosso."
+  }
+ ],
+ [
+  {
+   "q": "Girando em si mesmo, Mercúrio é...",
+   "options": [
+    "Rapidíssimo",
+    "Não gira",
+    "Bem devagar",
+    "Igual a um pião",
+    "Só gira de dia"
+   ],
+   "correct": 2,
+   "explica": "Ele gira devagarinho: o dia lá dura muito mais que o nosso."
+  },
+  {
+   "q": "O céu de Mercúrio de dia é...",
+   "options": [
+    "Azul igual ao nosso",
+    "Preto, cheio de estrelas",
+    "Verde",
+    "Laranja o dia todo",
+    "Branco de nuvens"
+   ],
+   "correct": 1,
+   "explica": "Preto mesmo de dia, porque quase não tem ar para espalhar a luz."
+  },
+  {
+   "q": "Visto de Mercúrio, o Sol parece...",
+   "options": [
+    "Menor",
+    "Igual",
+    "Um pontinho bem longe",
+    "Bem maior",
+    "Não dá para ver"
+   ],
+   "correct": 3,
+   "explica": "Bem maior, porque Mercúrio fica pertinho dele."
+  }
+ ]
+],
       phaseLearned: [
         "Você aprendeu: Mercúrio é o menor planeta e o mais perto do Sol.",
         "Você aprendeu: Mercúrio é cheio de crateras e quase não tem ar.",
@@ -6531,37 +7171,197 @@ INICIAR</button>
       ],
       word: { text: "EXOSFERA", desc: "Camada de átomos tão fininha ao redor de um planeta que nem conta como ar. É o que Mercúrio tem no lugar de atmosfera." },
       questionsBySecret: [
-        [ { q: "Qual é o diâmetro aproximado de Mercúrio?", options: ["4.879 km", "12.742 km, igual à Terra", "139.820 km"], correct: 0,
-            explica: "São cerca de 4.879 km: menor que a Terra, um pouco maior que a Lua." },
-          { q: "A gravidade em Mercúrio é cerca de quanto da da Terra?", options: ["100%", "38%", "300%"], correct: 1,
-            explica: "Cerca de 38%. Você pesaria pouco mais de um terço do seu peso aqui." },
-          { q: "Mercúrio é um pouco maior que...", options: ["Marte", "A Terra", "A Lua"], correct: 2,
-            explica: "Só um pouco maior que a Lua, mesmo sendo um planeta." } ],
-        [ { q: "A que distância Mercúrio fica do Sol?", options: ["Cerca de 58 milhões de km", "150 milhões de km", "5 milhões de km"], correct: 0,
-            explica: "Cerca de 58 milhões de km, ou 0,39 UA. A Terra fica a 150 milhões." },
-          { q: "A luz do Sol leva quanto tempo para chegar a Mercúrio?", options: ["8 minutos", "Uns 3 minutos", "1 hora"], correct: 1,
-            explica: "Uns 3 minutos. Até a Terra são 8 minutos." },
-          { q: "Visto de Mercúrio, o Sol parece...", options: ["Menor que da Terra", "Igual", "Umas 3 vezes maior"], correct: 2,
-            explica: "Umas 3 vezes maior no céu, de tão pertinho que Mercúrio fica." } ],
-        [ { q: "Qual é a temperatura de dia em Mercúrio?", options: ["Cerca de 430 °C", "Cerca de 40 °C", "Cerca de 0 °C"], correct: 0,
-            explica: "Cerca de 430 °C no lado virado para o Sol." },
-          { q: "E de noite?", options: ["Cerca de 20 °C", "Cerca de −180 °C", "Cerca de 100 °C"], correct: 1,
-            explica: "Cerca de −180 °C. A diferença passa de 600 graus!" },
-          { q: "A palavra nova EXOSFERA quer dizer...", options: ["Ar bem grosso", "Oceano", "Camada de átomos tão fininha que nem conta como ar"], correct: 2,
-            explica: "É a camadinha fininha de átomos que Mercúrio tem no lugar de atmosfera." } ],
-        [ { q: "Quanto dura o ano de Mercúrio?", options: ["88 dias da Terra", "365 dias", "687 dias"], correct: 0,
-            explica: "88 dias, voando a quase 47 km por segundo ao redor do Sol." },
-          { q: "Mercúrio gira em si mesmo em quanto tempo?", options: ["24 horas", "59 dias da Terra", "1 ano"], correct: 1,
-            explica: "59 dias para dar uma volta em si mesmo. Bem devagar!" },
-          { q: "Um dia solar completo em Mercúrio dura...", options: ["24 horas", "88 dias", "176 dias da Terra"], correct: 2,
-            explica: "176 dias: dois anos mercurianos inteiros num dia só!" } ],
-        [ { q: "O núcleo de Mercúrio é...", options: ["De ferro e enorme, a maior parte do planeta", "De gelo", "Oco, cheio de ar"], correct: 0,
-            explica: "Um coração de ferro gigante com uma casquinha de pedra por cima." },
-          { q: "O campo magnético de Mercúrio é...", options: ["Mais forte que o da Terra", "Fraquinho, umas 100 vezes mais fraco que o da Terra", "Não existe"], correct: 1,
-            explica: "Existe, mas é fraquinho: cerca de 100 vezes mais fraco que o nosso." },
-          { q: "Nas crateras dos polos de Mercúrio, na sombra eterna, existe...", options: ["Lava", "Floresta", "Gelo de água"], correct: 2,
-            explica: "Gelo de água escondido onde o Sol nunca bate. Surpresa gelada!" } ]
-      ],
+ [
+  {
+   "q": "Uma criança pesa 50 kg na Terra. Com a gravidade de Mercúrio, de cerca de 38% da da Terra, ela pesaria lá mais ou menos quanto?",
+   "options": [
+    "13 kg",
+    "19 kg",
+    "25 kg",
+    "32 kg",
+    "50 kg"
+   ],
+   "correct": 1,
+   "explica": "50 × 38% = 19 kg. É pouco mais de um terço do peso na Terra."
+  },
+  {
+   "q": "Qual frase junta certo o tamanho e a gravidade de Mercúrio?",
+   "options": [
+    "É maior que a Terra e a gravidade é 38% da da Terra",
+    "É um pouco maior que a Lua e a gravidade é igual à da Terra",
+    "É menor que a Lua e a gravidade é 38% da da Terra",
+    "É menor que a Terra e a gravidade é 3 vezes a da Terra",
+    "É um pouco maior que a Lua e a gravidade é pouco mais de um terço da da Terra"
+   ],
+   "correct": 4,
+   "explica": "Mercúrio é só um pouco maior que a Lua, e 38% é pouco mais de um terço da gravidade da Terra."
+  },
+  {
+   "q": "Mercúrio tem cerca de 4.879 km de diâmetro. Se colocássemos dois Mercúrios lado a lado, encostados, a largura dos dois juntos seria de cerca de quanto?",
+   "options": [
+    "9.758 km",
+    "4.879 km",
+    "7.300 km",
+    "12.000 km",
+    "48.790 km"
+   ],
+   "correct": 0,
+   "explica": "4.879 + 4.879 = 9.758 km."
+  }
+ ],
+ [
+  {
+   "q": "A luz do Sol leva uns 3 minutos para chegar a Mercúrio e 8 minutos para chegar à Terra. Quantos minutos antes ela chega a Mercúrio?",
+   "options": [
+    "2 minutos",
+    "3 minutos",
+    "8 minutos",
+    "5 minutos",
+    "11 minutos"
+   ],
+   "correct": 3,
+   "explica": "8 − 3 = 5 minutos antes. Mercúrio fica bem mais pertinho do Sol."
+  },
+  {
+   "q": "Mercúrio fica a cerca de 58 milhões de km do Sol, ou 0,39 unidade astronômica. O que isso quer dizer sobre a distância dele, comparada à da Terra?",
+   "options": [
+    "É 0,39 milhão de km, quase colado no Sol",
+    "É um pouco mais da metade da distância da Terra ao Sol",
+    "É menos da metade da distância da Terra ao Sol",
+    "É quase igual à distância da Terra ao Sol",
+    "É 39 vezes a distância da Terra ao Sol"
+   ],
+   "correct": 2,
+   "explica": "0,39 é menos que a metade (0,50). Por isso Mercúrio fica a menos da metade da distância da Terra ao Sol."
+  },
+  {
+   "q": "A Luna fotografa o Sol de Mercúrio e anota o tempo da luz. Qual anotação está certa nos dois dados?",
+   "options": [
+    "Sol umas 3 vezes menor; luz leva uns 8 minutos",
+    "Sol igual ao da Terra; luz leva uns 3 minutos",
+    "Sol umas 3 vezes maior; luz leva uns 8 minutos",
+    "Sol umas 8 vezes maior; luz leva uns 3 minutos",
+    "Sol umas 3 vezes maior; luz leva uns 3 minutos"
+   ],
+   "correct": 4,
+   "explica": "De pertinho, o Sol parece umas 3 vezes maior, e a luz dele leva só uns 3 minutos para chegar."
+  }
+ ],
+ [
+  {
+   "q": "De dia faz cerca de 430 °C e de noite cerca de −180 °C em Mercúrio. Qual é a diferença entre essas duas temperaturas?",
+   "options": [
+    "610 graus",
+    "600 graus",
+    "430 graus",
+    "250 graus",
+    "180 graus"
+   ],
+   "correct": 0,
+   "explica": "430 − (−180) = 610 graus de diferença. Por isso o estudo diz: mais de 600 graus!"
+  },
+  {
+   "q": "Por que a temperatura de Mercúrio muda tanto do dia para a noite?",
+   "options": [
+    "Porque a exosfera grossa guarda o calor de dia e solta de noite",
+    "Porque o núcleo de ferro esquenta o dia e congela a noite",
+    "Porque o gelo dos polos derrete de dia e congela de noite",
+    "Porque não há atmosfera de verdade para espalhar e guardar o calor, só uma exosfera fininha",
+    "Porque o campo magnético empurra o calor para fora à noite"
+   ],
+   "correct": 3,
+   "explica": "Sem atmosfera para espalhar e guardar o calor, o lado do Sol torra e o lado da noite congela. A exosfera é fininha demais para ajudar."
+  },
+  {
+   "q": "Qual afirmação sobre Mercúrio está ERRADA?",
+   "options": [
+    "De dia, a superfície chega a cerca de 430 °C",
+    "A exosfera funciona como um cobertor grosso que guarda o calor da noite",
+    "De noite, a temperatura cai para cerca de −180 °C",
+    "A diferença entre o dia e a noite passa de 600 graus",
+    "A exosfera é uma camada de átomos tão fininha que nem conta como ar"
+   ],
+   "correct": 1,
+   "explica": "Essa é a errada: a exosfera é fininha demais, não guarda calor nenhum. Por isso a noite cai para −180 °C."
+  }
+ ],
+ [
+  {
+   "q": "O ano de Mercúrio dura 88 dias da Terra e um dia solar completo lá dura 176 dias. Quantos anos de Mercúrio cabem num dia solar dele?",
+   "options": [
+    "Meio ano",
+    "1 ano",
+    "3 anos",
+    "4 anos",
+    "2 anos"
+   ],
+   "correct": 4,
+   "explica": "176 ÷ 88 = 2. Um dia solar de Mercúrio dura dois anos mercurianos inteiros!"
+  },
+  {
+   "q": "Mercúrio gira em si mesmo em 59 dias e dá a volta no Sol em 88 dias. Qual conclusão está certa?",
+   "options": [
+    "Girar em si mesmo leva mais tempo que dar a volta no Sol",
+    "Girar em si mesmo leva menos tempo que dar a volta no Sol, mas o dia solar completo dura 176 dias",
+    "Girar em si mesmo e dar a volta no Sol levam o mesmo tempo: 88 dias",
+    "O dia solar dura 59 dias, igual à rotação",
+    "O ano dura 176 dias e a rotação dura 88 dias"
+   ],
+   "correct": 1,
+   "explica": "59 é menos que 88, mas juntando os dois movimentos, do nascer ao próximo nascer do Sol vão 176 dias."
+  },
+  {
+   "q": "Mercúrio voa ao redor do Sol a quase 47 km por segundo. Em 2 segundos, ele percorre mais ou menos quanto?",
+   "options": [
+    "47 km",
+    "59 km",
+    "94 km",
+    "88 km",
+    "176 km"
+   ],
+   "correct": 2,
+   "explica": "47 × 2 = 94 km em só 2 segundos. É o planeta mais rápido do Sistema Solar!"
+  }
+ ],
+ [
+  {
+   "q": "Qual frase junta certo o interior e o campo magnético de Mercúrio?",
+   "options": [
+    "Núcleo de ferro pequeno; campo 100 vezes mais forte que o da Terra",
+    "Núcleo de gelo enorme; campo igual ao da Terra",
+    "Núcleo de ferro enorme, a maior parte do planeta; campo cerca de 100 vezes mais fraco que o da Terra",
+    "Núcleo de ferro enorme; campo 100 vezes mais forte que o da Terra",
+    "Planeta oco, sem núcleo; campo fraquinho"
+   ],
+   "correct": 2,
+   "explica": "É quase só coração de ferro com uma casquinha de pedra, mas o campo magnético é fraquinho: umas 100 vezes mais fraco que o nosso."
+  },
+  {
+   "q": "Mercúrio é o planeta mais perto do Sol, mas guarda gelo de água. Onde esse gelo consegue ficar sem derreter?",
+   "options": [
+    "Nas crateras dos polos, que nunca veem o Sol",
+    "No lado virado para o Sol, debaixo da superfície quente",
+    "Na exosfera, flutuando acima do planeta",
+    "Perto do núcleo de ferro, que é bem frio",
+    "Espalhado por toda a superfície, porque lá quase não tem ar"
+   ],
+   "correct": 0,
+   "explica": "Nas crateras dos polos o Sol nunca bate, então o gelo fica escondido na sombra, sem derreter."
+  },
+  {
+   "q": "Se o campo magnético da Terra valesse 100 unidades, o de Mercúrio, que é cerca de 100 vezes mais fraco, valeria mais ou menos quanto?",
+   "options": [
+    "100 unidades",
+    "50 unidades",
+    "10 unidades",
+    "1 unidade",
+    "0 unidade, porque ele não tem campo magnético"
+   ],
+   "correct": 3,
+   "explica": "100 ÷ 100 = 1 unidade. O campo existe, só é fraquinho — não é zero!"
+  }
+ ]
+],
       phaseLearned: [
         "Você aprendeu: Mercúrio tem 4.879 km e gravidade de 38% da da Terra.",
         "Você aprendeu: são 58 milhões de km até o Sol, e a luz leva uns 3 minutos.",
@@ -6603,37 +7403,197 @@ INICIAR</button>
       ],
       word: { text: "TERMINADOR", desc: "A linha que separa o dia da noite num planeta. Perto do terminador de Mercúrio, a temperatura fica amena: lugar perfeito para a base!" },
       questionsBySecret: [
-        [ { q: "Qual foi a primeira sonda a visitar Mercúrio?", options: ["Mariner 10, em 1974 e 1975", "Voyager 1", "Apollo 11"], correct: 0,
-            explica: "A Mariner 10 passou voando em 1974 e 1975 e fotografou quase metade do planeta." },
-          { q: "A sonda MESSENGER fez o quê?", options: ["Pousou com astronautas", "Orbitou Mercúrio de 2011 a 2015", "Trouxe pedras para a Terra"], correct: 1,
-            explica: "Ela orbitou por 4 anos estudando Mercúrio, até cair na superfície em 2015." },
-          { q: "A MESSENGER terminou a missão como?", options: ["Voltou para a Terra", "Virou uma lua", "Caiu na superfície de Mercúrio"], correct: 2,
-            explica: "No fim do combustível, ela caiu em Mercúrio em 2015, como planejado." } ],
-        [ { q: "A Bacia Caloris é...", options: ["Uma cratera gigante de uns 1.550 km", "Um oceano", "Uma montanha de gelo"], correct: 0,
-            explica: "Uma cratera de impacto com cerca de 1.550 km de largura!" },
-          { q: "Por que as crateras de Mercúrio duram bilhões de anos?", options: ["Porque são de metal", "Porque quase não há ar nem chuva para apagar", "Porque alguém cuida delas"], correct: 1,
-            explica: "Sem ar, sem chuva e sem rios, nada apaga as crateras." },
-          { q: "A Bacia Caloris nasceu de quê?", options: ["De um vulcão de água", "De um terremoto", "Do impacto de uma pedra espacial gigantesca"], correct: 2,
-            explica: "Um impacto gigantesco, bilhões de anos atrás." } ],
-        [ { q: "A palavra nova TERMINADOR quer dizer...", options: ["A linha que separa o dia da noite", "O fim da missão", "Um robô"], correct: 0,
-            explica: "É a fronteira entre o lado do dia e o lado da noite do planeta." },
-          { q: "Perto do terminador de Mercúrio, a temperatura...", options: ["É a mais quente", "Fica bem mais amena", "É sempre −180 °C"], correct: 1,
-            explica: "Amena! É o lugar mais esperto para montar uma base." },
-          { q: "Em alguns lugares de Mercúrio, o Sol...", options: ["Nunca nasce", "Nasce e se põe em 1 hora", "Sobe, para, volta um pouquinho e sobe de novo"], correct: 2,
-            explica: "Um nascer do Sol duplo, por causa da rotação lenta e da órbita rápida." } ],
-        [ { q: "Por que paraquedas não funciona em Mercúrio?", options: ["Porque quase não há ar para segurar a queda", "Porque é proibido", "Porque o tecido derrete sempre"], correct: 0,
-            explica: "Sem atmosfera, nada segura o paraquedas. Só foguetes de freio!" },
-          { q: "Para pousar em Mercúrio, a nave usa...", options: ["Paraquedas gigante", "Foguetes de freio até encostar devagarinho", "Asas de avião"], correct: 1,
-            explica: "Foguetes de freio queimando combustível até o toque suave." },
-          { q: "A luz do Sol em Mercúrio, comparada à da Terra, é...", options: ["Mais fraca", "Igual", "Muito mais forte"], correct: 2,
-            explica: "Muito mais forte. O escudo térmico tem que ser caprichado!" } ],
-        [ { q: "Onde fica o gelo de água de Mercúrio?", options: ["Nas crateras dos polos, onde o Sol nunca bate", "No meio do lado quente", "Em rios"], correct: 0,
-            explica: "Na sombra eterna das crateras polares, sempre abaixo de zero." },
-          { q: "Esse gelo é um tesouro porque dele dá para tirar...", options: ["Ouro", "Água para beber e oxigênio para respirar", "Combustível de foguete pronto"], correct: 1,
-            explica: "Água e oxigênio: exatamente o que uma base precisa!" },
-          { q: "A pedra de metal da carga da Luna lembra o quê?", options: ["O gelo dos polos", "As nuvens", "O núcleo de ferro gigante de Mercúrio"], correct: 2,
-            explica: "O coração de ferro enorme que Mercúrio guarda por dentro." } ]
-      ],
+ [
+  {
+   "q": "Qual linha do tempo das visitas a Mercúrio está certa?",
+   "options": [
+    "A MESSENGER passou voando em 1974 e a Mariner 10 orbitou de 2011 a 2015",
+    "A Mariner 10 orbitou por 4 anos e a MESSENGER fotografou metade do planeta em 1975",
+    "A Mariner 10 passou voando em 1974 e 1975; depois a MESSENGER orbitou de 2011 até cair na superfície em 2015",
+    "A Mariner 10 pousou em 1974 e a MESSENGER trouxe pedras em 2015",
+    "As duas sondas orbitaram juntas de 2011 a 2015"
+   ],
+   "correct": 2,
+   "explica": "Primeiro a Mariner 10 passou voando, em 1974 e 1975. Décadas depois, a MESSENGER orbitou de 2011 a 2015."
+  },
+  {
+   "q": "Por que a MESSENGER conseguiu estudar Mercúrio por muito mais tempo que a Mariner 10?",
+   "options": [
+    "Porque ela entrou em órbita e ficou estudando por 4 anos, enquanto a Mariner 10 só passou voando",
+    "Porque ela pousou com astronautas que ficaram 4 anos lá",
+    "Porque a Mariner 10 caiu na superfície em 1975, no fim da missão",
+    "Porque ela voltou para a Terra e retornou várias vezes a Mercúrio",
+    "Porque a Mariner 10 fotografou o planeta inteiro e não precisou ficar"
+   ],
+   "correct": 0,
+   "explica": "Passar voando é rapidinho; orbitar é ficar dando voltas estudando. A MESSENGER fez isso de 2011 a 2015."
+  },
+  {
+   "q": "A MESSENGER entrou em órbita em 2011 e a missão terminou em 2015. Quanto tempo ela estudou Mercúrio e como terminou?",
+   "options": [
+    "4 anos, e voltou para a Terra",
+    "1 ano, e caiu na superfície",
+    "4 anos, e virou uma lua de Mercúrio",
+    "41 anos, e continua orbitando",
+    "4 anos, e caiu na superfície de Mercúrio"
+   ],
+   "correct": 4,
+   "explica": "2015 − 2011 = 4 anos de estudo, até cair na superfície no fim da missão."
+  }
+ ],
+ [
+  {
+   "q": "A Luna sobrevoa a Bacia Caloris e anota duas coisas. Qual anotação está certa nos dois dados?",
+   "options": [
+    "Tem uns 1.550 km de largura e nasceu de um vulcão de água",
+    "Tem uns 1.550 km de largura, caberia um país inteiro dentro, e nasceu do impacto de uma pedra espacial gigantesca",
+    "Tem uns 155 km de largura e nasceu do impacto de uma pedra espacial gigantesca",
+    "Tem uns 1.550 km de largura e é um oceano congelado",
+    "Caberia um país inteiro dentro e nasceu de um terremoto recente"
+   ],
+   "correct": 1,
+   "explica": "São cerca de 1.550 km de largura, de um impacto gigantesco bilhões de anos atrás."
+  },
+  {
+   "q": "Uma cratera bem antiga de Mercúrio continua quase igual depois de bilhões de anos. Por que ela não foi apagada?",
+   "options": [
+    "Porque a chuva de Mercúrio é fraquinha e apaga devagar",
+    "Porque o gelo dos polos protege todas as crateras",
+    "Porque o vento lá é forte e redesenha a cratera",
+    "Porque quase não há ar nem chuva para apagar as crateras",
+    "Porque a lava nova cobre a cratera e a deixa igual"
+   ],
+   "correct": 3,
+   "explica": "Sem ar e sem chuva, nada desgasta nem apaga as crateras: elas ficam guardadas por bilhões de anos."
+  },
+  {
+   "q": "Qual afirmação sobre a Bacia Caloris está ERRADA?",
+   "options": [
+    "Ela é um oceano que secou e virou uma cratera",
+    "Ela tem cerca de 1.550 km de largura",
+    "Caberia um país inteiro dentro dela",
+    "Ela nasceu do impacto de uma pedra espacial gigantesca",
+    "Ela existe há bilhões de anos"
+   ],
+   "correct": 0,
+   "explica": "Essa é a errada: a Caloris não é oceano nenhum, é a cicatriz de um impacto gigantesco."
+  }
+ ],
+ [
+  {
+   "q": "A Luna precisa escolher onde montar a base em Mercúrio. Qual escolha usa melhor o que o estudo ensina?",
+   "options": [
+    "No meio do lado do dia, onde a luz do Sol é mais forte",
+    "No meio do lado da noite, onde faz sempre abaixo de zero",
+    "Dentro de uma cratera do polo, onde o Sol nunca bate",
+    "Longe do terminador, para não ficar na fronteira do dia com a noite",
+    "Perto do terminador, onde a temperatura fica bem mais amena"
+   ],
+   "correct": 4,
+   "explica": "Perto do terminador, a fronteira entre o dia e a noite, a temperatura é amena: longe do forno e do congelador."
+  },
+  {
+   "q": "Em alguns lugares de Mercúrio acontece um nascer do Sol duplo: o Sol sobe, para, volta um pouquinho e sobe de novo. Por que isso acontece?",
+   "options": [
+    "Porque as nuvens de Mercúrio tampam e destampam o Sol",
+    "Porque a Luna da nave passa na frente do Sol duas vezes",
+    "Porque Mercúrio gira devagar em si mesmo, mas corre ao redor do Sol",
+    "Porque o gelo dos polos reflete o Sol de volta ao céu",
+    "Porque o terminador anda para frente e para trás sozinho"
+   ],
+   "correct": 2,
+   "explica": "É a combinação da rotação devagar com a corrida ao redor do Sol que faz o Sol subir, voltar um pouquinho e subir de novo."
+  },
+  {
+   "q": "Qual frase explica certo a palavra TERMINADOR?",
+   "options": [
+    "É a linha dos polos onde fica o gelo de água",
+    "É a linha que separa o dia da noite, e perto dela a temperatura fica amena",
+    "É o lugar mais quente de Mercúrio, bem no meio do dia",
+    "É a camada de ar grosso que separa o planeta do espaço",
+    "É o ponto onde a missão termina e a nave pousa"
+   ],
+   "correct": 1,
+   "explica": "O terminador é a fronteira do dia com a noite. Perto dele, nem forno nem congelador: temperatura amena."
+  }
+ ],
+ [
+  {
+   "q": "A nave da Luna vai pousar em Mercúrio. Qual plano de pouso funciona lá?",
+   "options": [
+    "Usar foguetes de freio, queimando combustível até encostar devagarinho, porque sem ar o paraquedas não segura a queda",
+    "Abrir um paraquedas gigante, porque a atmosfera de Mercúrio segura bem a queda",
+    "Usar asas de avião para planar até o aeroporto extraterrestre",
+    "Desligar os motores e deixar o ar frear a nave sozinho",
+    "Pousar de paraquedas no lado da noite, onde o ar é mais grosso"
+   ],
+   "correct": 0,
+   "explica": "Sem atmosfera, paraquedas não funciona. Só foguetes de freio até o toque suave."
+  },
+  {
+   "q": "A nave precisa de escudo térmico caprichado e de foguetes de freio. Qual frase liga certo cada equipamento ao seu motivo?",
+   "options": [
+    "Escudo térmico porque não há ar; foguetes de freio porque a luz do Sol é forte",
+    "Escudo térmico para segurar o paraquedas; foguetes de freio para derreter o gelo",
+    "Os dois servem para proteger a nave do gelo dos polos",
+    "Escudo térmico porque o campo magnético é fraco; foguetes de freio porque o núcleo é de ferro",
+    "Escudo térmico porque a luz do Sol é muito mais forte que na Terra; foguetes de freio porque não há ar para segurar a queda"
+   ],
+   "correct": 4,
+   "explica": "Sol de pertinho pede escudo térmico; falta de ar pede foguete de freio. Cada problema, sua solução."
+  },
+  {
+   "q": "Qual afirmação sobre pousar em Mercúrio está ERRADA?",
+   "options": [
+    "Paraquedas não funciona porque quase não há ar para segurar a queda",
+    "A nave usa foguetes de freio até encostar devagarinho",
+    "A luz do Sol lá é muito mais forte que na Terra",
+    "A atmosfera grossa de Mercúrio freia a nave como na Terra",
+    "O astronauta vive entre o forno e o congelador"
+   ],
+   "correct": 3,
+   "explica": "Essa é a errada: Mercúrio quase não tem ar, então nada freia a nave de graça. É foguete de freio até o fim."
+  }
+ ],
+ [
+  {
+   "q": "A base da Luna precisa de água para beber e oxigênio para respirar, sem trazer tudo da Terra. Qual é o plano certo?",
+   "options": [
+    "Derreter a pedra de metal do núcleo para tirar água dela",
+    "Coletar gelo no meio do lado quente, onde o Sol bate forte",
+    "Esperar chover nas crateras dos polos para encher os tanques",
+    "Usar o gelo de água das crateras dos polos, onde o Sol nunca bate e a temperatura fica sempre abaixo de zero",
+    "Tirar água do ar, que em Mercúrio é bem úmido"
+   ],
+   "correct": 3,
+   "explica": "O gelo guardado na sombra eterna dos polos vira água para beber e oxigênio para respirar. Um tesouro de missão!"
+  },
+  {
+   "q": "Como pode existir gelo num planeta conhecido pelo calorão do lado do Sol?",
+   "options": [
+    "Porque de noite chove e a água congela em todo o planeta",
+    "Porque nas crateras dos polos o Sol nunca bate, então lá fica sempre abaixo de zero e o gelo não derrete",
+    "Porque o núcleo de ferro é gelado e congela a superfície",
+    "Porque a atmosfera grossa guarda o frio dos polos",
+    "Porque o gelo fica debaixo do escudo térmico das sondas"
+   ],
+   "correct": 1,
+   "explica": "O calorão é do lado virado para o Sol. Na sombra eterna das crateras polares, o Sol nunca chega e o gelo sobrevive."
+  },
+  {
+   "q": "A carga da Luna traz dois tesouros de Mercúrio. Qual frase liga certo cada tesouro ao seu valor?",
+   "options": [
+    "O gelo lembra o núcleo de ferro; a pedra de metal dá água e oxigênio",
+    "O gelo serve de combustível pronto; a pedra de metal serve para beber",
+    "O gelo das crateras polares dá água e oxigênio; a pedra de metal lembra o núcleo de ferro gigante",
+    "Os dois tesouros vieram das crateras dos polos, onde o Sol nunca bate",
+    "O gelo veio do terminador; a pedra de metal veio do gelo dos polos"
+   ],
+   "correct": 2,
+   "explica": "Gelo polar é água e oxigênio para a base; a pedra de metal é o lembrete do coração de ferro gigante de Mercúrio."
+  }
+ ]
+],
       phaseLearned: [
         "Você aprendeu: Mariner 10 visitou em 1974 e a MESSENGER orbitou de 2011 a 2015.",
         "Você aprendeu: a Bacia Caloris tem uns 1.550 km de largura.",
@@ -6683,37 +7643,197 @@ INICIAR</button>
       ],
       word: { text: "ESTUFA", desc: "Efeito estufa é quando o ar segura o calor igual a um cobertor. Em Vênus, o cobertor de gás carbônico é tão grosso que o planeta ferve!" },
       questionsBySecret: [
-        [ { q: "Vênus é qual planeta a partir do Sol?", options: ["O primeiro", "O segundo", "O último"], correct: 1,
-            explica: "Vênus é o segundo planeta a partir do Sol, depois de Mercúrio." },
-          { q: "Por que Vênus é chamado de irmão da Terra?", options: ["Porque tem quase o mesmo tamanho da Terra", "Porque tem mar igual", "Porque tem lua igual"], correct: 0,
-            explica: "Ele tem quase o mesmo tamanho da Terra. Irmãozinhos!" },
-          { q: "A estrela d'alva que brilha de manhã é...", options: ["Uma estrela de verdade", "A Lua", "O planeta Vênus"], correct: 2,
-            explica: "É Vênus brilhando! Ele é o planeta que mais brilha no nosso céu." } ],
-        [ { q: "Qual é o planeta mais quente de todos?", options: ["Mercúrio", "Vênus", "Marte"], correct: 1,
-            explica: "Vênus! Uns 465 graus, de dia e de noite." },
-          { q: "Quantos graus faz em Vênus, mais ou menos?", options: ["Uns 40 graus", "Uns 100 graus", "Uns 465 graus"], correct: 2,
-            explica: "Uns 465 graus: mais quente que forno de pizza!" },
-          { q: "O que segura o calor em Vênus igual a um cobertor?", options: ["O gás carbônico do ar dele", "A neve", "O mar"], correct: 0,
-            explica: "O ar grossinho, cheio de gás carbônico, segura o calor: efeito estufa." } ],
-        [ { q: "Vênus gira...", options: ["Igual a todos os planetas", "Ao contrário, de costas", "Ele não gira"], correct: 1,
-            explica: "Vênus gira ao contrário dos outros planetas!" },
-          { q: "Em Vênus, o dia dura...", options: ["Mais que o ano inteiro", "Igual ao nosso dia", "Só 1 hora"], correct: 0,
-            explica: "Ele gira tão devagar que o dia dura mais que o ano!" },
-          { q: "Girando em si mesmo, Vênus é...", options: ["Rapidíssimo", "Bem devagarinho", "Parado para sempre"], correct: 1,
-            explica: "Bem devagarinho: por isso o dia lá é tão comprido." } ],
-        [ { q: "De fora, o que a gente vê de Vênus?", options: ["O chão cheio de crateras", "Nuvens amarelas grossas", "Mares azuis"], correct: 1,
-            explica: "Só as nuvens amarelas! O chão fica escondido embaixo." },
-          { q: "Embaixo das nuvens de Vênus tem...", options: ["Montanhas e vulcões", "Florestas verdes", "Cidades"], correct: 0,
-            explica: "Montanhas e vulcões por todo lado." },
-          { q: "Quantas luas Vênus tem?", options: ["Duas", "Uma, igual à nossa", "Nenhuma"], correct: 2,
-            explica: "Nenhuma lua gira ao redor de Vênus." } ],
-        [ { q: "Os dinossauros de Vênus do nosso jogo são...", options: ["De verdade, moram lá", "Imaginação, uma brincadeira", "Robôs da NASAS"], correct: 1,
-            explica: "Imaginação da missão! Vênus de verdade é quente demais para dinossauro." },
-          { q: "Por que não tem dinossauro de verdade em Vênus?", options: ["Porque é quente demais", "Porque chove muito", "Porque é escuro"], correct: 0,
-            explica: "Quente demais para qualquer bicho: uns 465 graus!" },
-          { q: "Na missão de Vênus, a Luna usa...", options: ["Chapéu de palha", "Capacete de vidro e laço roxo", "Guarda-chuva"], correct: 1,
-            explica: "Capacete de vidro para se proteger e o laço roxo da heroína, igual à capa!" } ]
-      ],
+ [
+  {
+   "correct": 2,
+   "explica": "Vênus é o segundo planeta a partir do Sol, depois de Mercúrio.",
+   "options": [
+    "O primeiro",
+    "O terceiro",
+    "O segundo",
+    "O quarto",
+    "O último"
+   ],
+   "q": "Vênus é qual planeta a partir do Sol?"
+  },
+  {
+   "correct": 0,
+   "explica": "Ele tem quase o mesmo tamanho da Terra. Irmãozinhos!",
+   "options": [
+    "Porque tem quase o mesmo tamanho da Terra",
+    "Porque tem mar igual",
+    "Porque tem lua igual",
+    "Porque gira igualzinho à Terra",
+    "Porque tem nuvens amarelas igual à Terra"
+   ],
+   "q": "Por que Vênus é chamado de irmão da Terra?"
+  },
+  {
+   "correct": 4,
+   "explica": "É Vênus brilhando! Ele é o planeta que mais brilha no nosso céu.",
+   "options": [
+    "Uma estrela de verdade",
+    "A Lua",
+    "O planeta Marte",
+    "Um cometa",
+    "O planeta Vênus"
+   ],
+   "q": "A estrela d'alva que brilha de manhã é..."
+  }
+ ],
+ [
+  {
+   "correct": 1,
+   "explica": "Vênus! Uns 465 graus, de dia e de noite.",
+   "options": [
+    "Mercúrio",
+    "Vênus",
+    "Marte",
+    "Terra",
+    "Júpiter"
+   ],
+   "q": "Qual é o planeta mais quente de todos?"
+  },
+  {
+   "correct": 3,
+   "explica": "Uns 465 graus: mais quente que forno de pizza!",
+   "options": [
+    "Uns 40 graus",
+    "Uns 100 graus",
+    "Uns 250 graus",
+    "Uns 465 graus",
+    "Uns 700 graus"
+   ],
+   "q": "Quantos graus faz em Vênus, mais ou menos?"
+  },
+  {
+   "correct": 0,
+   "explica": "O ar grossinho, cheio de gás carbônico, segura o calor: efeito estufa.",
+   "options": [
+    "O gás carbônico do ar dele",
+    "A neve",
+    "O mar",
+    "Um vento bem frio",
+    "A sombra das montanhas"
+   ],
+   "q": "O que segura o calor em Vênus igual a um cobertor?"
+  }
+ ],
+ [
+  {
+   "correct": 4,
+   "explica": "Vênus gira ao contrário dos outros planetas!",
+   "options": [
+    "Igual a todos os planetas",
+    "Ele não gira",
+    "Só gira no verão",
+    "Bem rapidinho, igual a um pião",
+    "Ao contrário, de costas"
+   ],
+   "q": "Vênus gira..."
+  },
+  {
+   "correct": 2,
+   "explica": "Ele gira tão devagar que o dia dura mais que o ano!",
+   "options": [
+    "Igual ao nosso dia",
+    "Só 1 hora",
+    "Mais que o ano inteiro",
+    "Metade do ano",
+    "Exatamente um ano"
+   ],
+   "q": "Em Vênus, o dia dura..."
+  },
+  {
+   "correct": 1,
+   "explica": "Bem devagarinho: por isso o dia lá é tão comprido.",
+   "options": [
+    "Rapidíssimo",
+    "Bem devagarinho",
+    "Parado para sempre",
+    "Só gira durante a noite",
+    "Cada vez mais rápido"
+   ],
+   "q": "Girando em si mesmo, Vênus é..."
+  }
+ ],
+ [
+  {
+   "correct": 3,
+   "explica": "Só as nuvens amarelas! O chão fica escondido embaixo.",
+   "options": [
+    "O chão cheio de crateras",
+    "Mares azuis",
+    "Florestas verdes",
+    "Nuvens amarelas grossas",
+    "Anéis brilhantes"
+   ],
+   "q": "De fora, o que a gente vê de Vênus?"
+  },
+  {
+   "correct": 0,
+   "explica": "Montanhas e vulcões por todo lado.",
+   "options": [
+    "Montanhas e vulcões",
+    "Florestas verdes",
+    "Cidades",
+    "Oceanos azuis",
+    "Desertos de gelo"
+   ],
+   "q": "Embaixo das nuvens de Vênus tem..."
+  },
+  {
+   "correct": 2,
+   "explica": "Nenhuma lua gira ao redor de Vênus.",
+   "options": [
+    "Duas",
+    "Uma, igual à nossa",
+    "Nenhuma",
+    "Três",
+    "Cinco"
+   ],
+   "q": "Quantas luas Vênus tem?"
+  }
+ ],
+ [
+  {
+   "correct": 4,
+   "explica": "Imaginação da missão! Vênus de verdade é quente demais para dinossauro.",
+   "options": [
+    "De verdade, moram lá",
+    "Robôs da NASAS",
+    "Fósseis já encontrados lá",
+    "Animais escondidos nas nuvens",
+    "Imaginação, uma brincadeira"
+   ],
+   "q": "Os dinossauros de Vênus do nosso jogo são..."
+  },
+  {
+   "correct": 1,
+   "explica": "Quente demais para qualquer bicho: uns 465 graus!",
+   "options": [
+    "Porque chove muito",
+    "Porque é quente demais",
+    "Porque é escuro",
+    "Porque não tem montanhas",
+    "Porque não tem lua"
+   ],
+   "q": "Por que não tem dinossauro de verdade em Vênus?"
+  },
+  {
+   "correct": 3,
+   "explica": "Capacete de vidro para se proteger e o laço roxo da heroína, igual à capa!",
+   "options": [
+    "Chapéu de palha",
+    "Guarda-chuva",
+    "Boné azul",
+    "Capacete de vidro e laço roxo",
+    "Máscara de mergulho"
+   ],
+   "q": "Na missão de Vênus, a Luna usa..."
+  }
+ ]
+],
       phaseLearned: [
         "Você aprendeu: Vênus é o segundo planeta e quase do tamanho da Terra.",
         "Você aprendeu: Vênus é o mais quente de todos, uns 465 graus, por causa do efeito estufa.",
@@ -6755,37 +7875,197 @@ INICIAR</button>
       ],
       word: { text: "RETRÓGRADO", desc: "Girar ao contrário dos outros. Vênus gira retrógrado: o Sol lá nasce no oeste e se põe no leste!" },
       questionsBySecret: [
-        [ { q: "Qual é o diâmetro aproximado de Vênus?", options: ["12.104 km", "4.879 km", "139.820 km"], correct: 0,
-            explica: "12.104 km: só um pouquinho menor que a Terra." },
-          { q: "A gravidade em Vênus é cerca de quanto da da Terra?", options: ["38%", "90%", "250%"], correct: 1,
-            explica: "Uns 90%: você pesaria quase igual lá." },
-          { q: "A que distância Vênus fica do Sol?", options: ["Cerca de 58 milhões de km", "Cerca de 108 milhões de km", "Cerca de 228 milhões de km"], correct: 1,
-            explica: "Uns 108 milhões de km: 0,72 unidades astronômicas." } ],
-        [ { q: "Qual é a temperatura da superfície de Vênus?", options: ["Cerca de 100 °C", "Cerca de 465 °C", "Cerca de 30 °C"], correct: 1,
-            explica: "Uns 465 °C o tempo todo: derrete chumbo!" },
-          { q: "A atmosfera de Vênus é quase toda de...", options: ["Oxigênio", "Gás carbônico: 96,5%", "Hidrogênio"], correct: 1,
-            explica: "96,5% gás carbônico: o cobertor do efeito estufa." },
-          { q: "A pressão do ar na superfície de Vênus é...", options: ["Igual à da Terra", "Quase zero", "Umas 92 vezes a da Terra"], correct: 2,
-            explica: "92 vezes: igual a mergulhar quase 1 km no mar!" } ],
-        [ { q: "Quanto tempo Vênus leva para girar uma vez?", options: ["24 horas", "243 dias da Terra", "88 dias"], correct: 1,
-            explica: "243 dias girando ao contrário: rotação retrógrada." },
-          { q: "E o ano de Vênus, a volta ao redor do Sol, dura...", options: ["225 dias da Terra", "365 dias", "687 dias"], correct: 0,
-            explica: "225 dias: menos que o dia dele de 243!" },
-          { q: "Em Vênus, o Sol nasce...", options: ["No leste, igual aqui", "No oeste, ao contrário daqui", "Ele nunca nasce"], correct: 1,
-            explica: "No oeste! Porque o planeta gira ao contrário." } ],
-        [ { q: "As nuvens amarelas de Vênus são de...", options: ["Vapor de água", "Ácido sulfúrico", "Algodão-doce"], correct: 1,
-            explica: "Gotinhas de ácido sulfúrico, entre 45 e 70 km de altura." },
-          { q: "Os ventos no alto das nuvens de Vênus chegam a...", options: ["36 km/h", "360 km/h", "10 km/h"], correct: 1,
-            explica: "Até 360 km/h: dão a volta no planeta em 4 dias!" },
-          { q: "A chuva de ácido de Vênus...", options: ["Molha o chão todo dia", "Evapora antes de chegar no chão", "Vira neve"], correct: 1,
-            explica: "Evapora no caminho, de tão quente que é lá embaixo." } ],
-        [ { q: "Quantos vulcões Vênus tem mapeados?", options: ["Uns 100", "Mais de 85 mil", "Nenhum"], correct: 1,
-            explica: "Mais de 85 mil: o planeta com mais vulcões!" },
-          { q: "A montanha mais alta de Vênus se chama...", options: ["Monte Olimpo", "Maxwell Montes, uns 11 km", "Everest"], correct: 1,
-            explica: "Maxwell Montes: uns 11 km, mais alta que o Everest." },
-          { q: "A superfície de Vênus é quase toda de...", options: ["Oceanos", "Planícies de lava endurecida", "Gelo"], correct: 1,
-            explica: "Lava endurecida dos vulcões, por todo lado." } ]
-      ],
+ [
+  {
+   "correct": 1,
+   "explica": "90% de 40 é 36: ela pesaria só um pouquinho menos que na Terra.",
+   "options": [
+    "40 kg, exatamente igual",
+    "Cerca de 36 kg",
+    "Cerca de 44 kg",
+    "Cerca de 20 kg",
+    "Cerca de 90 kg"
+   ],
+   "q": "A Luna pesa 40 kg na Terra. Como a gravidade de Vênus é de uns 90% da nossa, uma balança lá marcaria mais ou menos quanto?"
+  },
+  {
+   "correct": 4,
+   "explica": "São cerca de 108 milhões de km, isto é, 0,72 unidades astronômicas: mais perto do Sol que a Terra.",
+   "options": [
+    "Fica a 108 milhões de km e mais longe do Sol que a Terra",
+    "Fica a 0,72 milhões de km do Sol",
+    "Fica a 12.104 km do Sol, a 0,72 unidades astronômicas",
+    "Fica a 108 unidades astronômicas do Sol",
+    "Fica a cerca de 108 milhões de km, ou 0,72 unidades astronômicas, mais perto do Sol que a Terra"
+   ],
+   "q": "Qual afirmação junta certo a distância de Vênus ao Sol com a comparação com a Terra?"
+  },
+  {
+   "correct": 2,
+   "explica": "Diâmetro de 12.104 km, gravidade de uns 90% da nossa e distância de 108 milhões de km, ou 0,72 unidades astronômicas.",
+   "options": [
+    "12.104 é a temperatura e 90% é a distância ao Sol",
+    "108 milhões é o diâmetro e 0,72 é a gravidade",
+    "12.104 km é o diâmetro, 90% é a gravidade comparada à da Terra, e 108 milhões de km são 0,72 unidades astronômicas",
+    "90% é o diâmetro comparado ao da Terra e 12.104 km é a distância ao Sol",
+    "0,72 é a gravidade e 108 milhões é a temperatura"
+   ],
+   "q": "Uma viajante anotou quatro números de Vênus: 12.104, 90%, 108 milhões e 0,72. Qual ligação entre número e significado está certa?"
+  }
+ ],
+ [
+  {
+   "correct": 3,
+   "explica": "A pressão lá é umas 92 vezes a da Terra: 92 unidades, como mergulhar quase 1 km debaixo do mar.",
+   "options": [
+    "9,2 unidades",
+    "46 unidades",
+    "465 unidades",
+    "92 unidades",
+    "96,5 unidades"
+   ],
+   "q": "Se a pressão do ar na Terra vale 1 unidade, quanto vale mais ou menos a pressão na superfície de Vênus, que é como mergulhar quase 1 km no mar?"
+  },
+  {
+   "correct": 0,
+   "explica": "O ar é 96,5% gás carbônico: o efeito estufa descontrolado segura o calor e mantém uns 465 °C.",
+   "options": [
+    "Porque a atmosfera, 96,5% gás carbônico, produz um efeito estufa descontrolado que segura o calor",
+    "Porque as nuvens de ácido sulfúrico esfriam o chão até ele esquentar",
+    "Porque a pressão lá é bem menor que a da Terra e deixa o calor entrar",
+    "Porque os ventos de 360 km/h sopram o calor do Sol para o chão",
+    "Porque a gravidade de 90% aperta o planeta e o faz ferver"
+   ],
+   "q": "Segundo o estudo, por que Vênus fica em uns 465 °C o tempo todo, até derretendo chumbo?"
+  },
+  {
+   "correct": 4,
+   "explica": "A pressão é umas 92 vezes a da Terra, e não menor: é esmagadora, como quase 1 km debaixo do mar.",
+   "options": [
+    "A superfície fica em uns 465 °C, quente o bastante para derreter chumbo",
+    "A atmosfera é 96,5% gás carbônico",
+    "A pressão do ar é umas 92 vezes a da Terra",
+    "A pressão é como mergulhar quase 1 km debaixo do mar",
+    "A pressão é menor que a da Terra, por isso pousar lá seria bem fácil"
+   ],
+   "q": "Qual destas afirmações sobre Vênus está ERRADA?"
+  }
+ ],
+ [
+  {
+   "correct": 2,
+   "explica": "243 menos 225 é igual a 18: o dia dura 18 dias a mais que o ano.",
+   "options": [
+    "8 dias",
+    "28 dias",
+    "18 dias",
+    "243 dias",
+    "225 dias"
+   ],
+   "q": "Vênus leva 243 dias da Terra para girar uma vez e 225 dias para dar a volta no Sol. Quantos dias o giro dura a mais que o ano?"
+  },
+  {
+   "correct": 1,
+   "explica": "O ano dura 225 dias e o giro, 243: depois de um ano ainda faltam 18 dias para fechar o giro.",
+   "options": [
+    "Sim, e ainda sobraram 18 dias de giro",
+    "Não: faltam 18 dias, porque o giro leva 243 dias",
+    "Sim, exatamente no último dia",
+    "Não: faltam 225 dias para completar o giro",
+    "Sim, completou dois giros inteiros"
+   ],
+   "q": "A nave da Luna esperou exatamente um ano de Vênus, 225 dias. Nesse tempo, Vênus já completou um giro inteiro em si mesmo?"
+  },
+  {
+   "correct": 3,
+   "explica": "A rotação é retrógrada, ao contrário: por isso o Sol nasce no oeste e se põe no leste.",
+   "options": [
+    "O Sol nasce no leste e se põe no oeste, porque Vênus gira igual à Terra",
+    "O Sol nasce no oeste e se põe no oeste, porque Vênus não gira",
+    "O Sol nasce no leste e se põe no leste, porque o dia é mais comprido que o ano",
+    "O Sol nasce no oeste e se põe no leste, porque Vênus gira ao contrário",
+    "O Sol nasce no oeste e se põe no leste, porque os ventos empurram o Sol"
+   ],
+   "q": "Um astronauta em Vênus vê o Sol nascer de um lado e se pôr do outro. O que ele observa, e por quê?"
+  }
+ ],
+ [
+  {
+   "correct": 0,
+   "explica": "12 dividido por 4 é igual a 3: a atmosfera gira muito mais rápido que o chão.",
+   "options": [
+    "3 voltas",
+    "4 voltas",
+    "6 voltas",
+    "12 voltas",
+    "48 voltas"
+   ],
+   "q": "Os ventos do alto das nuvens, de até 360 km/h, dão a volta em Vênus em só 4 dias. Em 12 dias, quantas voltas a atmosfera daria nesse ritmo?"
+  },
+  {
+   "correct": 4,
+   "explica": "70 menos 45 é igual a 25: a faixa de nuvens tem uns 25 km de espessura.",
+   "options": [
+    "15 km",
+    "70 km",
+    "45 km",
+    "115 km",
+    "25 km"
+   ],
+   "q": "As nuvens de ácido sulfúrico ficam entre uns 45 e 70 km de altura. Qual é a espessura dessa faixa de nuvens?"
+  },
+  {
+   "correct": 1,
+   "explica": "A chuva de ácido evapora antes de chegar ao chão, de tão quente que é lá embaixo.",
+   "options": [
+    "Chega ao chão e forma um rio de ácido",
+    "Evapora antes de chegar ao chão, porque lá embaixo é quente demais",
+    "Congela e cai como neve ácida",
+    "Vira água potável ao atravessar as nuvens",
+    "Para no ar, porque a pressão empurra a gota para cima"
+   ],
+   "q": "Uma gotinha de ácido sulfúrico cai das nuvens de Vênus em direção ao chão. O que acontece com ela, e por quê?"
+  }
+ ],
+ [
+  {
+   "correct": 3,
+   "explica": "A Maxwell Montes tem uns 11 km de altura: mais alta que o Everest.",
+   "options": [
+    "A Maxwell Montes tem uns 11 km, mas é mais baixa que o Everest",
+    "Existem 85 mil montanhas chamadas Maxwell Montes",
+    "A Maxwell Montes fica numa planície de oceano endurecido",
+    "A Maxwell Montes tem uns 11 km e é mais alta que o Everest",
+    "Vênus tem 11 mil vulcões e a Maxwell Montes tem 85 km"
+   ],
+   "q": "Qual afirmação compara certo a montanha mais alta de Vênus com o Everest?"
+  },
+  {
+   "correct": 2,
+   "explica": "Metade de 85 mil é 42.500 — e Vênus passa dos 85 mil vulcões mapeados.",
+   "options": [
+    "8.500 vulcões",
+    "85.000 vulcões",
+    "42.500 vulcões",
+    "170.000 vulcões",
+    "4.250 vulcões"
+   ],
+   "q": "Vênus tem mais de 85 mil vulcões mapeados. Quanto é a metade de 85 mil?"
+  },
+  {
+   "correct": 0,
+   "explica": "A superfície é quase toda de planícies de lava endurecida, com mais de 85 mil vulcões; a 465 °C, dinossauro só na imaginação do jogo.",
+   "options": [
+    "Planícies de lava endurecida e muitíssimos vulcões, sem nenhum dinossauro de verdade, porque faz uns 465 °C",
+    "Planícies de lava endurecida cercadas por oceanos, com dinossauros de verdade",
+    "Planícies de gelo e 85 mil vulcões, com dinossauros protegidos do frio",
+    "Florestas sobre lava endurecida e uma montanha de 85 km",
+    "Oceanos de ácido e dinossauros nadando entre os vulcões"
+   ],
+   "q": "Juntando o que o estudo conta da superfície, qual paisagem a Luna encontraria de verdade em Vênus, fora do jogo?"
+  }
+ ]
+],
       phaseLearned: [
         "Você aprendeu: Vênus tem 12.104 km e gravidade de 90% da da Terra.",
         "Você aprendeu: são 465 °C e pressão 92 vezes a da Terra, com ar de gás carbônico.",
@@ -6827,37 +8107,197 @@ INICIAR</button>
       ],
       word: { text: "FOSFINA", desc: "Gás que na Terra é ligado a seres vivos. Sinais dele nas nuvens de Vênus foram anunciados e contestados: mistério ainda em aberto!" },
       questionsBySecret: [
-        [ { q: "Qual sonda pousou primeiro em Vênus e mandou sinal?", options: ["Venera 7, em 1970", "Apollo 11, em 1969", "Voyager 1, em 1977"], correct: 0,
-            explica: "A Venera 7 pousou em 1970 e sinalizou por uns 23 minutos." },
-          { q: "As primeiras fotos da superfície de Vênus vieram da...", options: ["Magellan", "Venera 9, em 1975", "Akatsuki"], correct: 1,
-            explica: "A Venera 9 fotografou pedras e céu amarelo-alaranjado em 1975." },
-          { q: "A Venera 13, em 1982, mandou...", options: ["Astronautas", "Fotos coloridas e o som do vento", "Dinossauros"], correct: 1,
-            explica: "Fotos coloridas e até a gravação do vento de Vênus!" } ],
-        [ { q: "Como a Magellan mapeou o chão escondido de Vênus?", options: ["Com radar, que atravessa as nuvens", "Com telescópio comum", "Pousando em todo lugar"], correct: 0,
-            explica: "Radar atravessa as nuvens: mapeou uns 98% do planeta." },
-          { q: "A sonda que estuda o clima de Vênus da órbita é a...", options: ["Akatsuki, do Japão", "MESSENGER", "Parker"], correct: 0,
-            explica: "A Akatsuki japonesa estuda nuvens e ventos de Vênus." },
-          { q: "O mapa de radar de Vênus revelou...", options: ["Oceanos azuis", "85 mil vulcões e planícies de lava", "Florestas"], correct: 1,
-            explica: "Vulcões e lava endurecida por todo o planeta." } ],
-        [ { q: "Bilhões de anos atrás, Vênus pode ter tido...", options: ["Oceanos de água", "Anéis igual a Saturno", "Duas luas"], correct: 0,
-            explica: "Pode ter tido oceanos, antes do efeito estufa descontrolar." },
-          { q: "O que aconteceu com a água de Vênus?", options: ["Congelou nos polos", "Evaporou com o efeito estufa descontrolado", "Virou rio subterrâneo"], correct: 1,
-            explica: "O calor descontrolou e a água evaporou toda." },
-          { q: "Estudar Vênus ajuda a entender...", options: ["O clima da Terra e o efeito estufa", "As marés da Lua", "Os anéis de Saturno"], correct: 0,
-            explica: "Vênus é o aviso do efeito estufa sem freio." } ],
-        [ { q: "O gás misterioso anunciado nas nuvens de Vênus é a...", options: ["Fosfina", "Oxigênio puro", "Hélio"], correct: 0,
-            explica: "Fosfina: na Terra é ligada a seres vivos." },
-          { q: "A fosfina em Vênus está...", options: ["Provada, com vida confirmada", "Anunciada e contestada: mistério em aberto", "Proibida"], correct: 1,
-            explica: "Mistério em aberto: ninguém provou vida em Vênus." },
-          { q: "Astronauta de verdade, diante de um mistério assim...", options: ["Afirma sem provar", "Só afirma o confirmado e testa a hipótese", "Esconde a descoberta"], correct: 1,
-            explica: "Só o confirmado vira fato; o resto é hipótese para testar!" } ],
-        [ { q: "Para aguentar a pressão de Vênus, a sonda precisa de...", options: ["Casca de titânio", "Guarda-chuva", "Asas de papel"], correct: 0,
-            explica: "Titânio contra 92 atmosferas de pressão!" },
-          { q: "As sondas Venera duraram na superfície no máximo...", options: ["Uns 10 anos", "Umas 2 horas", "Um mês"], correct: 1,
-            explica: "Umas 2 horas no forno de 465 °C. Heroínas de metal!" },
-          { q: "Na colheita da missão, a Luna leva de Vênus...", options: ["Água do mar", "O gás carbônico que ele tem de sobra", "Gelo dos anéis"], correct: 1,
-            explica: "Gás carbônico: 96,5% do ar de Vênus!" } ]
-      ],
+ [
+  {
+   "correct": 4,
+   "explica": "Venera 7 em 1970, Venera 9 em 1975 e Venera 13 em 1982.",
+   "options": [
+    "Venera 9 em 1970, Venera 7 em 1975, Venera 13 em 1982",
+    "Venera 7 em 1975, Venera 9 em 1982, Venera 13 em 1970",
+    "Venera 13 em 1970, Venera 9 em 1975, Venera 7 em 1982",
+    "Venera 7 em 1982, Venera 13 em 1975, Venera 9 em 1970",
+    "Venera 7 em 1970, Venera 9 em 1975, Venera 13 em 1982"
+   ],
+   "q": "Qual é a ordem certa das três sondas Venera citadas no estudo, com seus anos?"
+  },
+  {
+   "correct": 1,
+   "explica": "A Venera 7 sinalizou por uns 23 minutos em 1970; cinco anos depois, em 1975, a Venera 9 fotografou pedras e o céu amarelo-alaranjado.",
+   "options": [
+    "A Venera 7, em 1970",
+    "A Venera 9, em 1975",
+    "A Venera 13, em 1982",
+    "A Magellan, com radar",
+    "A Akatsuki, da órbita"
+   ],
+   "q": "A primeira sonda a pousar macio em outro planeta mandou sinal por só uns 23 minutos. Cinco anos depois, qual sonda tirou as primeiras fotos da superfície de Vênus?"
+  },
+  {
+   "correct": 0,
+   "explica": "A Venera 13, em 1982, mandou fotos coloridas e até gravou o som do vento.",
+   "options": [
+    "A Venera 13, em 1982",
+    "A Venera 9, em 1975, com as primeiras fotos da superfície",
+    "A Venera 7, em 1970, com seu sinal de uns 23 minutos",
+    "A Magellan, mapeando com radar pelas nuvens",
+    "A Akatsuki, estudando o clima da órbita"
+   ],
+   "q": "A equipe da missão quer rever fotos coloridas da superfície de Vênus e ouvir o som do vento de lá. Qual sonda fez exatamente isso?"
+  }
+ ],
+ [
+  {
+   "correct": 2,
+   "explica": "O radar atravessa as nuvens: foi assim que a Magellan mapeou quase 98% de Vênus.",
+   "options": [
+    "Esperando as nuvens abrirem para fotografar o chão",
+    "Pousando em vários lugares e juntando as fotos",
+    "Usando radar, que atravessa as nuvens",
+    "Perguntando aos dinossauros do jogo onde ficam os vulcões",
+    "Usando um telescópio comum bem potente"
+   ],
+   "q": "As nuvens de Vênus escondem o chão. Como a Magellan conseguiu mapear quase 98% do planeta mesmo assim?"
+  },
+  {
+   "correct": 3,
+   "explica": "A Magellan mapeou com radar entre 1990 e 1994; a japonesa Akatsuki estuda clima e ventos da órbita.",
+   "options": [
+    "Magellan estuda o clima da órbita hoje; Akatsuki mapeou 98% com radar",
+    "As duas pousaram na superfície e tiraram fotos coloridas",
+    "Magellan mergulhou nas nuvens; Akatsuki pousou entre os vulcões",
+    "Magellan mapeou quase 98% de Vênus com radar; Akatsuki estuda o clima e os ventos da órbita",
+    "Magellan gravou o som do vento; Akatsuki mandou o primeiro sinal da superfície"
+   ],
+   "q": "Qual par descreve certo o trabalho da Magellan e o da Akatsuki?"
+  },
+  {
+   "correct": 4,
+   "explica": "A Akatsuki não pousou: ela estuda o clima e os ventos de Vênus da órbita. Quem fotografou pedras de perto foram as Veneras.",
+   "options": [
+    "O radar da Magellan atravessava as nuvens de Vênus",
+    "A Magellan mapeou quase 98% de Vênus",
+    "O mapa de radar revelou 85 mil vulcões e planícies de lava",
+    "A Akatsuki estuda o clima e os ventos de Vênus da órbita",
+    "A Akatsuki pousou na superfície e fotografou as pedras de perto"
+   ],
+   "q": "Qual destas afirmações está ERRADA?"
+  }
+ ],
+ [
+  {
+   "correct": 1,
+   "explica": "Com o Sol mais fraquinho, pode ter havido oceanos; o efeito estufa descontrolou e a água evaporou toda.",
+   "options": [
+    "O efeito estufa descontrolou, depois o Sol ficou mais fraquinho e surgiram oceanos",
+    "Bilhões de anos atrás, com o Sol mais fraquinho, Vênus pode ter tido oceanos; depois o efeito estufa descontrolou e a água evaporou toda",
+    "A água evaporou toda, depois surgiram oceanos e o efeito estufa descontrolou",
+    "Vênus teve oceanos porque o efeito estufa descontrolou e esquentou o planeta",
+    "O Sol ficou mais fraquinho, a água evaporou e depois nasceram os oceanos"
+   ],
+   "q": "Qual sequência conta, na ordem do estudo, o que pode ter acontecido com a água de Vênus?"
+  },
+  {
+   "correct": 0,
+   "explica": "Cientistas acham que Vênus pode ter tido oceanos: possibilidade, não prova — e o estudo não fala de vida neles.",
+   "options": [
+    "O estudo diz que Vênus pode ter tido oceanos bilhões de anos atrás: é uma possibilidade dos cientistas, não uma certeza, e nada fala de vida neles",
+    "Ele está certo: os oceanos e a vida de Vênus foram fotografados pelas Veneras",
+    "Ele está certo, mas os oceanos continuam lá hoje, escondidos sob as nuvens",
+    "Está provado que Vênus nunca teve água nenhuma",
+    "Os oceanos de Vênus congelaram e viraram anéis ao redor do planeta"
+   ],
+   "q": "Um colega diz: “Está provado que Vênus teve oceanos cheios de vida”. Qual resposta é a certa, segundo o estudo?"
+  },
+  {
+   "correct": 3,
+   "explica": "Estudar Vênus ajuda a entender o clima da Terra: é o aviso do efeito estufa sem freio.",
+   "options": [
+    "Porque prova que a Terra vai virar Vênus no ano que vem",
+    "Porque mostra que efeito estufa nunca faz mal a um planeta",
+    "Porque ensina a trazer a água de Vênus de volta para a Terra",
+    "Porque Vênus é o aviso do que um efeito estufa sem freio pode fazer com um planeta",
+    "Porque as sondas Venera mediram o clima da Terra de lá"
+   ],
+   "q": "Por que estudar o passado de Vênus ajuda quem cuida do clima da Terra, sem exagerar a conclusão?"
+  }
+ ],
+ [
+  {
+   "correct": 2,
+   "explica": "Anúncio contestado é mistério em aberto: ninguém provou vida em Vênus.",
+   "options": [
+    "Está provado que há seres vivos nas nuvens de Vênus",
+    "Está provado que é impossível existir qualquer vida em Vênus",
+    "É um mistério em aberto: ninguém provou vida em Vênus",
+    "A fosfina foi retirada das nuvens pelos cientistas",
+    "A fosfina prova que os dinossauros do jogo moram nas nuvens"
+   ],
+   "q": "Em 2020 anunciaram sinais de fosfina nas nuvens de Vênus, mas outros cientistas contestaram a medida. Qual é a conclusão correta hoje?"
+  },
+  {
+   "correct": 4,
+   "explica": "Nada de confirmação: a fosfina foi anunciada e contestada, e vida em Vênus não foi provada.",
+   "options": [
+    "Na Terra, a fosfina é ligada a seres vivos",
+    "Sinais de fosfina nas nuvens de Vênus foram anunciados em 2020",
+    "Outros cientistas contestaram a medida da fosfina",
+    "Ninguém provou vida em Vênus até hoje",
+    "Os cientistas confirmaram seres vivos morando nas nuvens de Vênus"
+   ],
+   "q": "Qual destas afirmações sobre a fosfina está ERRADA?"
+  },
+  {
+   "correct": 1,
+   "explica": "Astronauta de verdade só afirma o confirmado; o resto é hipótese para testar.",
+   "options": [
+    "Compartilha a manchete como fato confirmado",
+    "Pede as provas e os testes: só afirma o que foi confirmado, o resto é hipótese para testar",
+    "Esconde a notícia para ninguém ficar sabendo",
+    "Afirma que vida em Vênus é impossível para sempre",
+    "Manda a Luna pousar para cumprimentar os seres vivos"
+   ],
+   "q": "Uma manchete grita: “VIDA ENCONTRADA EM VÊNUS!”, só por causa do anúncio da fosfina. O que uma astronauta de verdade faz?"
+  }
+ ],
+ [
+  {
+   "correct": 0,
+   "explica": "Pousar lá pede casca de titânio contra 92 atmosferas e eletrônica que aguente 465 °C.",
+   "options": [
+    "Casca de titânio contra a pressão de 92 atmosferas e eletrônica que sobreviva a 465 °C",
+    "Casca de titânio contra o calor e guarda-chuva contra a pressão",
+    "Eletrônica que sobreviva a 465 °C e rodas bem grandes para fugir dos dinossauros",
+    "Casca leve de papel para pousar macio e eletrônica comum de celular",
+    "Pressão de 92 atmosferas dentro da sonda e ar gelado do lado de fora"
+   ],
+   "q": "A Luna vai projetar uma sonda para pousar em Vênus. Qual projeto enfrenta os dois perigos que o estudo cita?"
+  },
+  {
+   "correct": 3,
+   "explica": "No máximo umas 2 horas no forno de 465 °C e pressão esmagadora: pousar e durar é o maior desafio.",
+   "options": [
+    "Que uma sonda comum dura anos na superfície de Vênus",
+    "Que a Venera 7 foi a que mais durou, com 2 horas",
+    "Que o recorde é de 23 horas, então é fácil ficar lá",
+    "Que mesmo o recorde foi de umas 2 horas: ficar muito tempo na superfície é o maior desafio",
+    "Que as sondas duram mais quando pousam perto dos dinossauros"
+   ],
+   "q": "A Venera 7 durou uns 23 minutos na superfície, e as Veneras duraram no máximo umas 2 horas. O que isso ensina para uma missão futura?"
+  },
+  {
+   "correct": 2,
+   "explica": "VERITAS e DAVINCI são missões planejadas para mapear e mergulhar nas nuvens; dinossauros só na imaginação, e a colheita é o gás carbônico.",
+   "options": [
+    "VERITAS e DAVINCI vão pousar para capturar dinossauros de verdade",
+    "VERITAS e DAVINCI já pousaram e trouxeram água dos oceanos de Vênus",
+    "VERITAS e DAVINCI estão planejadas para mapear Vênus e mergulhar nas nuvens; dinossauro só no jogo, e a Luna colhe o gás carbônico que Vênus tem de sobra",
+    "VERITAS vai estudar a fosfina e já provou que há vida nas nuvens",
+    "DAVINCI vai derreter a casca de titânio para a Luna colher gelo"
+   ],
+   "q": "Qual plano de missão combina com o estudo: as missões futuras VERITAS e DAVINCI e a colheita da Luna?"
+  }
+ ]
+],
       phaseLearned: [
         "Você aprendeu: a Venera 7 pousou em Vênus em 1970 e a Venera 9 fotografou a superfície em 1975.",
         "Você aprendeu: a Magellan mapeou 98% de Vênus com radar, atravessando as nuvens.",
@@ -6904,37 +8344,197 @@ INICIAR</button>
       ],
       word: { text: "ATMOSFERA", desc: "A capinha de ar ao redor da Terra. Ela guarda o oxigênio que a gente respira e protege a gente do espaço!" },
       questionsBySecret: [
-        [ { q: "A Terra é qual planeta a partir do Sol?", options: ["O primeiro", "O terceiro", "O último"], correct: 1,
-            explica: "A Terra é o terceiro planeta, depois de Mercúrio e Vênus." },
-          { q: "Por que a Terra é azulzinha vista de longe?", options: ["Porque tem muita água", "Porque é de gelo", "Porque o céu pinta ela"], correct: 0,
-            explica: "Mares e oceanos cobrem a maior parte da Terra!" },
-          { q: "A colheita da missão Terra é...", options: ["O ferro", "A água", "O gás carbônico"], correct: 1,
-            explica: "A água: é o que a Terra tem de sobra!" } ],
-        [ { q: "Quem gira ao redor da Terra?", options: ["A Lua", "O Sol", "Marte"], correct: 0,
-            explica: "A Lua é a companheira da Terra." },
-          { q: "A Lua brilha no céu porque...", options: ["Ela tem luz própria", "O Sol ilumina ela", "Ela é uma estrela"], correct: 1,
-            explica: "A luz do Sol bate na Lua e ela brilha para a gente." },
-          { q: "A carinha grandona e redonda da Lua se chama...", options: ["Lua nova", "Lua cheia", "Lua minguante"], correct: 1,
-            explica: "Lua cheia: redondinha e brilhante!" } ],
-        [ { q: "É dia quando o nosso lado da Terra está...", options: ["De costas para o Sol", "Virado para o Sol", "Embaixo da Lua"], correct: 1,
-            explica: "Virado para o Sol é dia; de costas é noite." },
-          { q: "A Terra girando igual a um pião faz...", options: ["O dia e a noite", "A chuva", "Os terremotos"], correct: 0,
-            explica: "Girando, ela mostra um lado de cada vez para o Sol: dia e noite!" },
-          { q: "Primavera, verão, outono e inverno são...", options: ["As fases da Lua", "As estações do ano", "Os planetas"], correct: 1,
-            explica: "São as quatro estações do ano." } ],
-        [ { q: "A capinha de ar ao redor da Terra se chama...", options: ["Atmosfera", "Cobertor", "Nuvem"], correct: 0,
-            explica: "Atmosfera: é nela que fica o ar que respiramos." },
-          { q: "O que a gente respira do ar?", options: ["Oxigênio", "Fumaça", "Areia"], correct: 0,
-            explica: "Oxigênio! As plantas ajudam a fazer ele." },
-          { q: "Quem ajuda a fazer o oxigênio do ar?", options: ["As pedras", "As plantas", "Os carros"], correct: 1,
-            explica: "As plantas fazem oxigênio para a gente respirar." } ],
-        [ { q: "A corrida de kart contra crianças pilotos bonitinhas do nosso jogo é...", options: ["De verdade, na TV", "Imaginação, uma brincadeira", "Um segredo da NASAS"], correct: 1,
-            explica: "Imaginação da missão! Crianças de kart só no nosso jogo." },
-          { q: "Nas corridas, a Luna coleta...", options: ["Gotinhas de água", "Pedras da Lua", "Estrelas cadentes"], correct: 0,
-            explica: "Gotinhas de água para encher o galão da colheita!" },
-          { q: "A água coletada vai para...", options: ["O Planeta Brilho", "O fundo do mar", "A Lua"], correct: 0,
-            explica: "Para o Planeta Brilho, em Andrômeda, onde nasce o mini Sistema Solar!" } ]
-      ],
+ [
+  {
+   "q": "A Terra é qual planeta a partir do Sol?",
+   "options": [
+    "O primeiro",
+    "O segundo",
+    "O terceiro",
+    "O quarto",
+    "O último"
+   ],
+   "correct": 2,
+   "explica": "A Terra é o terceiro planeta, depois de Mercúrio e Vênus."
+  },
+  {
+   "q": "Por que a Terra é azulzinha vista de longe?",
+   "options": [
+    "Porque é feita de gelo",
+    "Porque o céu pinta ela",
+    "Porque tem muita floresta",
+    "Porque tem muita água",
+    "Porque a areia dela é azul"
+   ],
+   "correct": 3,
+   "explica": "Mares e oceanos cobrem a maior parte da Terra!"
+  },
+  {
+   "q": "A colheita da missão Terra é...",
+   "options": [
+    "A água",
+    "O ferro",
+    "O gás carbônico",
+    "O gelo dos anéis",
+    "A areia"
+   ],
+   "correct": 0,
+   "explica": "A água: é o que a Terra tem de sobra!"
+  }
+ ],
+ [
+  {
+   "q": "Quem gira ao redor da Terra?",
+   "options": [
+    "O Sol",
+    "Marte",
+    "Vênus",
+    "A Lua",
+    "Júpiter"
+   ],
+   "correct": 3,
+   "explica": "A Lua é a companheira da Terra."
+  },
+  {
+   "q": "A Lua brilha no céu porque...",
+   "options": [
+    "Ela tem luz própria",
+    "Ela é uma estrela",
+    "O Sol ilumina ela",
+    "As nuvens acendem ela",
+    "Ela tem fogo por dentro"
+   ],
+   "correct": 2,
+   "explica": "A luz do Sol bate na Lua e ela brilha para a gente."
+  },
+  {
+   "q": "A carinha grandona e redonda da Lua se chama...",
+   "options": [
+    "Lua nova",
+    "Lua crescente",
+    "Lua minguante",
+    "Eclipse",
+    "Lua cheia"
+   ],
+   "correct": 4,
+   "explica": "Lua cheia: redondinha e brilhante!"
+  }
+ ],
+ [
+  {
+   "q": "É dia quando o nosso lado da Terra está...",
+   "options": [
+    "De costas para o Sol",
+    "Virado para o Sol",
+    "Embaixo da Lua",
+    "Dentro de uma nuvem",
+    "Atrás de uma montanha"
+   ],
+   "correct": 1,
+   "explica": "Virado para o Sol é dia; de costas é noite."
+  },
+  {
+   "q": "A Terra girando igual a um pião faz...",
+   "options": [
+    "A chuva",
+    "Os terremotos",
+    "As marés",
+    "O dia e a noite",
+    "As estações do ano"
+   ],
+   "correct": 3,
+   "explica": "Girando, ela mostra um lado de cada vez para o Sol: dia e noite!"
+  },
+  {
+   "q": "Primavera, verão, outono e inverno são...",
+   "options": [
+    "Os planetas",
+    "As fases da Lua",
+    "As marés",
+    "As nuvens do ano",
+    "As estações do ano"
+   ],
+   "correct": 4,
+   "explica": "São as quatro estações do ano."
+  }
+ ],
+ [
+  {
+   "q": "A capinha de ar ao redor da Terra se chama...",
+   "options": [
+    "Atmosfera",
+    "Cobertor",
+    "Nuvem",
+    "Oceano",
+    "Montanha"
+   ],
+   "correct": 0,
+   "explica": "Atmosfera: é nela que fica o ar que respiramos."
+  },
+  {
+   "q": "O que a gente respira do ar?",
+   "options": [
+    "Fumaça",
+    "Areia",
+    "Oxigênio",
+    "Água do mar",
+    "Luz do Sol"
+   ],
+   "correct": 2,
+   "explica": "Oxigênio! As plantas ajudam a fazer ele."
+  },
+  {
+   "q": "Quem ajuda a fazer o oxigênio do ar?",
+   "options": [
+    "As pedras",
+    "Os carros",
+    "A Lua",
+    "As nuvens",
+    "As plantas"
+   ],
+   "correct": 4,
+   "explica": "As plantas fazem oxigênio para a gente respirar."
+  }
+ ],
+ [
+  {
+   "q": "A corrida de kart contra crianças pilotos bonitinhas do nosso jogo é...",
+   "options": [
+    "De verdade, na TV",
+    "Um segredo da NASAS",
+    "Imaginação, uma brincadeira",
+    "Uma corrida na Lua",
+    "Um treino de astronautas de verdade"
+   ],
+   "correct": 2,
+   "explica": "Imaginação da missão! Crianças de kart só no nosso jogo."
+  },
+  {
+   "q": "Nas corridas, a Luna coleta...",
+   "options": [
+    "Areia da praia",
+    "Pedras da Lua",
+    "Estrelas cadentes",
+    "Gotinhas de água",
+    "Pedaços de ferro"
+   ],
+   "correct": 3,
+   "explica": "Gotinhas de água para encher o galão da colheita!"
+  },
+  {
+   "q": "A água coletada vai para...",
+   "options": [
+    "O Planeta Brilho",
+    "O fundo do mar",
+    "A Lua",
+    "Marte",
+    "O Sol"
+   ],
+   "correct": 0,
+   "explica": "Para o Planeta Brilho, onde a água da Terra vai ajudar!"
+  }
+ ]
+],
       phaseLearned: [
         "Você aprendeu: a Terra é o terceiro planeta e é azul de tanta água.",
         "Você aprendeu: a Lua gira ao redor da Terra e muda de carinha no céu.",
@@ -6976,37 +8576,197 @@ INICIAR</button>
       ],
       word: { text: "MARÉ", desc: "O mar subindo e descendo por causa da gravidade da Lua puxando os oceanos da Terra." },
       questionsBySecret: [
-        [ { q: "Qual é o diâmetro aproximado da Terra?", options: ["12.742 km", "6.779 km", "139.820 km"], correct: 0,
-            explica: "12.742 km de diâmetro." },
-          { q: "A Terra fica a que distância do Sol?", options: ["Uns 58 milhões de km", "Uns 150 milhões de km: 1 UA", "Uns 228 milhões de km"], correct: 1,
-            explica: "Uns 150 milhões de km: a unidade astronômica." },
-          { q: "A gravidade na superfície da Terra é de...", options: ["3,7 m/s²", "9,8 m/s²", "24,8 m/s²"], correct: 1,
-            explica: "9,8 m/s²: segura a gente e os oceanos no chão." } ],
-        [ { q: "Os oceanos cobrem quanto da superfície da Terra?", options: ["Uns 29%", "Uns 50%", "Uns 71%"], correct: 2,
-            explica: "Uns 71%: a Terra é o planeta água!" },
-          { q: "Quase toda a água da Terra é...", options: ["Doce, de rio", "Salgada, dos oceanos", "Congelada"], correct: 1,
-            explica: "Salgada! Água doce é só uma partezinha." },
-          { q: "A água doce fica principalmente em...", options: ["Rios, lagos e geleiras", "Nos oceanos", "Nas nuvens amarelas"], correct: 0,
-            explica: "Rios, lagos e geleiras guardam a água doce." } ],
-        [ { q: "A Terra gira em si mesma em quanto tempo?", options: ["23 horas e 56 minutos", "243 dias", "10 horas"], correct: 0,
-            explica: "23h56: é o nosso dia!" },
-          { q: "Por que tem ano bissexto de 4 em 4 anos?", options: ["Porque a Lua manda", "Porque o ano tem 365 dias e um quarto", "Porque fevereiro é curto"], correct: 1,
-            explica: "O quartinho de dia soma 1 dia a cada 4 anos: 29 de fevereiro!" },
-          { q: "As estações do ano acontecem porque...", options: ["O Sol esquenta e esfria", "O eixo da Terra é inclinado 23,5 graus", "A Lua tampa o Sol"], correct: 1,
-            explica: "A inclinação de 23,5° do eixo faz as estações." } ],
-        [ { q: "O ar da Terra é quase todo de...", options: ["Gás carbônico", "Nitrogênio: 78%", "Hidrogênio"], correct: 1,
-            explica: "78% nitrogênio e 21% oxigênio." },
-          { q: "Quanto oxigênio tem no ar da Terra?", options: ["Uns 21%", "Uns 50%", "Uns 96,5%"], correct: 0,
-            explica: "Uns 21%: na medida para respirar." },
-          { q: "A temperatura média da superfície da Terra é de...", options: ["465 °C", "Uns 15 °C", "−60 °C"], correct: 1,
-            explica: "Uns 15 °C: nem forno, nem freezer!" } ],
-        [ { q: "A Lua fica a que distância da Terra?", options: ["Uns 38 mil km", "Uns 384.400 km", "Uns 150 milhões de km"], correct: 1,
-            explica: "Uns 384.400 km de distância." },
-          { q: "As marés do mar são causadas por...", options: ["O vento do mar", "A gravidade da Lua puxando os oceanos", "Os terremotos"], correct: 1,
-            explica: "A Lua puxa os oceanos: o mar sobe e desce." },
-          { q: "Na colheita da missão, a Luna leva da Terra...", options: ["A água", "O ferro", "O gelo dos anéis"], correct: 0,
-            explica: "A água: 71% da superfície é oceano!" } ]
-      ],
+ [
+  {
+   "q": "A Luna anotou dois números da Terra sem trocar: o tamanho dela e a distância até o Sol. Qual par está certo?",
+   "options": [
+    "Diâmetro de 12.742 km e distância de 150 milhões de km",
+    "Diâmetro de 127.420 km e distância de 150 milhões de km",
+    "Diâmetro de 12.742 km e distância de 15 milhões de km",
+    "Diâmetro de 6.742 km e distância de 150 milhões de km",
+    "Diâmetro de 12.742 km e distância de 384.400 km"
+   ],
+   "correct": 0,
+   "explica": "A Terra tem cerca de 12.742 km de diâmetro e fica a uns 150 milhões de km do Sol."
+  },
+  {
+   "q": "Qual combinação junta a distância da Terra ao Sol com a força que segura a gente, o ar e os oceanos no chão?",
+   "options": [
+    "1 UA = 12.742 km e gravidade de 9,8 m/s²",
+    "1 UA = 150 milhões de km e gravidade de 3.474 m/s²",
+    "1 UA = 150 milhões de km e gravidade de 9,8 m/s²",
+    "1 UA = 150 milhões de km e gravidade de 23,5 m/s²",
+    "1 UA = 384.400 km e gravidade de 9,8 m/s²"
+   ],
+   "correct": 2,
+   "explica": "150 milhões de km é 1 unidade astronômica (1 UA), e a gravidade da Terra é de 9,8 m/s²."
+  },
+  {
+   "q": "O diâmetro da Terra é de cerca de 12.742 km. Se a Luna traçar uma linha do centro até a superfície, quantos quilômetros ela terá, mais ou menos?",
+   "options": [
+    "Cerca de 12.742 km",
+    "Cerca de 6.731 km",
+    "Cerca de 6.371 km",
+    "Cerca de 5.371 km",
+    "Cerca de 25.484 km"
+   ],
+   "correct": 2,
+   "explica": "Do centro até a superfície é metade do diâmetro: 12.742 ÷ 2 = 6.371 km."
+  }
+ ],
+ [
+  {
+   "q": "Os oceanos cobrem cerca de 71% da superfície da Terra. Então, que parte da superfície NÃO é oceano?",
+   "options": [
+    "Cerca de 78%",
+    "Cerca de 21%",
+    "Cerca de 15%",
+    "Cerca de 29%",
+    "Cerca de 71%"
+   ],
+   "correct": 3,
+   "explica": "É só fazer 100% − 71% = 29% que não é oceano."
+  },
+  {
+   "q": "A Terra é o planeta água, mas nem toda água serve para beber. Qual afirmação está certa?",
+   "options": [
+    "Os oceanos cobrem 71% da Terra e são feitos de água doce",
+    "Rios e lagos cobrem 71% da Terra e são feitos de água salgada",
+    "Toda a água da Terra é salgada, sem nenhuma partezinha doce",
+    "Quase toda a água é doce, e a água salgada dos oceanos é só uma partezinha",
+    "Quase toda a água é salgada, e a água doce de rios e lagos é só uma partezinha"
+   ],
+   "correct": 4,
+   "explica": "Os oceanos são de água salgada; a água doce de rios e lagos é só uma partezinha, por isso cuidar dela é tão importante."
+  },
+  {
+   "q": "Imagina um mapa da Terra dividido em 100 quadradinhos: 71 são oceano. Quantos quadradinhos de oceano há a mais do que quadradinhos que não são oceano?",
+   "options": [
+    "71 quadradinhos a mais",
+    "42 quadradinhos a mais",
+    "29 quadradinhos a mais",
+    "100 quadradinhos a mais",
+    "13 quadradinhos a mais"
+   ],
+   "correct": 1,
+   "explica": "Não oceano são 100 − 71 = 29 quadradinhos. Então 71 − 29 = 42 quadradinhos de oceano a mais."
+  }
+ ],
+ [
+  {
+   "q": "O ano da Terra dura 365 dias e um quarto. Juntando esse quartinho durante 4 anos, o que acontece?",
+   "options": [
+    "Não se junta nada: o quartinho some no fim de cada ano",
+    "Junta-se 1 dia, e de 4 em 4 anos há ano bissexto, com 29 de fevereiro",
+    "Juntam-se 23,5 dias, por causa da inclinação do eixo",
+    "Juntam-se 4 dias, e fevereiro ganha 4 dias a mais todo ano",
+    "Junta-se 1 dia, porque a Terra gira em 23 horas e 56 minutos"
+   ],
+   "correct": 1,
+   "explica": "Quatro quartinhos de dia somam 1 dia inteiro: é o 29 de fevereiro do ano bissexto, de 4 em 4 anos."
+  },
+  {
+   "q": "A Luna misturou três movimentos da Terra. Qual trio coloca cada número no lugar certo?",
+   "options": [
+    "Girar em si mesma: 365 dias e um quarto · dar a volta no Sol: 23h56 · estações: eixo inclinado 23,5 graus",
+    "Girar em si mesma: 365 dias e um quarto · dar a volta no Sol: 23,5 dias · estações: eixo inclinado 9,8 graus",
+    "Girar em si mesma: 23h56 · dar a volta no Sol: 365 dias e um quarto · estações: eixo inclinado 23,5 graus",
+    "Girar em si mesma: 23,5 horas · dar a volta no Sol: 365 dias e um quarto · estações: eixo inclinado 23h56",
+    "Girar em si mesma: 23h56 · dar a volta no Sol: 365 dias e um quarto · estações: gravidade de 9,8 m/s²"
+   ],
+   "correct": 2,
+   "explica": "A Terra gira em si mesma em 23h56, orbita o Sol em 365 dias e um quarto, e o eixo inclinado 23,5 graus faz as estações."
+  },
+  {
+   "q": "Pela regra do estudo, o ano bissexto aparece de 4 em 4 anos. Em 8 anos, quantas vezes aparece o dia 29 de fevereiro?",
+   "options": [
+    "2 vezes",
+    "29 vezes",
+    "8 vezes",
+    "4 vezes",
+    "1 vez"
+   ],
+   "correct": 0,
+   "explica": "Se aparece de 4 em 4 anos, em 8 anos são 8 ÷ 4 = 2 vezes."
+  }
+ ],
+ [
+  {
+   "q": "O ar da Terra é 78% nitrogênio e 21% oxigênio. Que parte do ar sobra para os outros gases e o vapor de água?",
+   "options": [
+    "Cerca de 21%",
+    "Cerca de 99%",
+    "Cerca de 15%",
+    "Cerca de 78%",
+    "Cerca de 1%"
+   ],
+   "correct": 4,
+   "explica": "78% + 21% = 99%. Sobra cerca de 1% para os outros gases e o vapor de água."
+  },
+  {
+   "q": "No ar da Terra há 78% de nitrogênio e 21% de oxigênio. Quantos pontos percentuais de nitrogênio há a mais do que de oxigênio?",
+   "options": [
+    "21 pontos a mais",
+    "78 pontos a mais",
+    "15 pontos a mais",
+    "99 pontos a mais",
+    "57 pontos a mais"
+   ],
+   "correct": 4,
+   "explica": "É só subtrair: 78 − 21 = 57 pontos percentuais a mais de nitrogênio."
+  },
+  {
+   "q": "Qual descrição do ar e da temperatura da Terra está certa, sem trocar os números?",
+   "options": [
+    "Ar com 78% de nitrogênio e 21% de oxigênio, temperatura média de 71 °C",
+    "Ar com 78% de nitrogênio e 21% de oxigênio, temperatura média de 15 °C",
+    "Ar com 21% de nitrogênio e 15% de oxigênio, temperatura média de 78 °C",
+    "Ar com 78% de oxigênio e 21% de nitrogênio, temperatura média de 15 °C",
+    "Ar com 99% de oxigênio e 1% de nitrogênio, temperatura média de 15 °C"
+   ],
+   "correct": 1,
+   "explica": "O ar é 78% nitrogênio e 21% oxigênio, e a temperatura média da superfície é de uns 15 °C: nem forno, nem freezer."
+  }
+ ],
+ [
+  {
+   "q": "Comparando a Terra e a Lua com os números do estudo, qual afirmação está certa?",
+   "options": [
+    "A Terra tem 12.742 km de diâmetro, a Lua tem 3.474 km, e a distância entre elas é de 384.400 km",
+    "A Terra tem 12.742 km de diâmetro, a Lua tem 384.400 km, e a distância entre elas é de 3.474 km",
+    "A Lua tem 12.742 km de diâmetro, a Terra tem 3.474 km, e a distância entre elas é de 384.400 km",
+    "A Terra tem 384.400 km de diâmetro, a Lua tem 3.474 km, e a distância entre elas é de 12.742 km",
+    "A Lua é maior que a Terra e fica a 150 milhões de km dela"
+   ],
+   "correct": 0,
+   "explica": "A Terra tem 12.742 km de diâmetro, a Lua tem 3.474 km — grandona comparada com o planeta dela — e fica a cerca de 384.400 km."
+  },
+  {
+   "q": "Na praia, a Luna viu o mar subir e depois descer no mesmo dia. O que causa isso, e qual é a colheita da missão na Terra?",
+   "options": [
+    "A gravidade da Lua puxa os oceanos e faz as marés; a colheita é o ferro",
+    "A Terra girando em 23h56 levanta o mar; a colheita é o gelo dos anéis",
+    "As estações do ano fazem o mar subir e descer todo dia; a colheita é a água",
+    "A gravidade da Lua puxa os oceanos e faz as marés; a colheita é a água",
+    "O vento empurra o mar para cima e para baixo; a colheita é a água"
+   ],
+   "correct": 3,
+   "explica": "A gravidade da Lua puxa os oceanos e faz as marés, o mar subindo e descendo todo dia. E a colheita da Terra é a água."
+  },
+  {
+   "q": "A Terra tem cerca de 12.742 km de diâmetro e a Lua, cerca de 3.474 km. Quantos quilômetros o diâmetro da Terra tem a mais que o da Lua?",
+   "options": [
+    "Cerca de 9.628 km a mais",
+    "Cerca de 16.216 km a mais",
+    "Cerca de 8.268 km a mais",
+    "Cerca de 9.268 km a mais",
+    "Cerca de 3.474 km a mais"
+   ],
+   "correct": 3,
+   "explica": "É só subtrair: 12.742 − 3.474 = 9.268 km a mais."
+  }
+ ]
+],
       phaseLearned: [
         "Você aprendeu: a Terra tem 12.742 km e fica a 150 milhões de km do Sol (1 UA).",
         "Você aprendeu: os oceanos cobrem 71% da Terra, quase tudo água salgada.",
@@ -7048,37 +8808,197 @@ INICIAR</button>
       ],
       word: { text: "AURORA", desc: "Cortinas de luz colorida no céu dos polos, quando partículas do Sol entram pelo escudo magnético da Terra." },
       questionsBySecret: [
-        [ { q: "A zona habitável é a distância onde...", options: ["A água ferve", "A água fica líquida na superfície", "Tudo congela"], correct: 1,
-            explica: "Nem quente, nem frio: água líquida, igual à Terra!" },
-          { q: "A Terra é o único planeta conhecido com...", options: ["Anéis", "Vida", "Vulcões"], correct: 1,
-            explica: "Vida: oceanos líquidos e ar com oxigênio." },
-          { q: "Em Vênus a água ferveu e em Marte congelou porque...", options: ["Estão fora da zona habitável certinha", "Não têm Lua", "Giram devagar"], correct: 0,
-            explica: "Vênus perto demais, Marte longe demais: a Terra está na medida!" } ],
-        [ { q: "O escudo invisível da Terra é o...", options: ["Campo magnético do núcleo de ferro", "Cobertor de nuvens", "Anel de gelo"], correct: 0,
-            explica: "O núcleo de ferro girando cria o campo magnético." },
-          { q: "O campo magnético protege a Terra de...", options: ["Da chuva", "Das partículas perigosas do vento solar", "Do vento das corridas de kart"], correct: 1,
-            explica: "Ele desvia o vento solar perigoso." },
-          { q: "As cortinas de luz no céu dos polos se chamam...", options: ["Arco-íris", "Auroras", "Estrelas cadentes"], correct: 1,
-            explica: "Auroras: luz verde e roxa dançando na noite polar!" } ],
-        [ { q: "A casca da Terra é quebrada em...", options: ["Placas tectônicas", "Fatias de pizza", "Anéis"], correct: 0,
-            explica: "Placas tectônicas que se movem centímetros por ano." },
-          { q: "Quando as placas se empurram, podem nascer...", options: ["Oceanos de leite", "Montanhas, terremotos e vulcões", "Luas novas"], correct: 1,
-            explica: "Montanhas sobem e a terra treme!" },
-          { q: "As placas se movem mais ou menos na velocidade de...", options: ["Um kart de corrida", "Uma unha crescendo", "Um foguete"], correct: 1,
-            explica: "Centímetros por ano: devagarinho igual à unha!" } ],
-        [ { q: "A Apollo 11 pousou na Lua em...", options: ["1969", "1975", "2020"], correct: 0,
-            explica: "1969: Armstrong e Aldrin andaram na Lua!" },
-          { q: "A ISS é...", options: ["Um kart espacial", "A Estação Espacial Internacional, com astronautas morando nela", "Um satélite de TV"], correct: 1,
-            explica: "Astronautas moram e trabalham na ISS, girando ao redor da Terra." },
-          { q: "Os satélites ao redor da Terra cuidam de...", options: ["GPS, previsão do tempo e internet", "Corridas de kart", "Marés"], correct: 0,
-            explica: "GPS, tempo e internet dependem dos satélites!" } ],
-        [ { q: "O efeito estufa aumentando na Terra...", options: ["Esquenta o planeta e derrete geleiras", "Esfria tudo", "Não muda nada"], correct: 0,
-            explica: "Esquenta o planeta: cuidar da casa azul é missão séria!" },
-          { q: "As crianças de kart do nosso jogo são...", options: ["De verdade", "Imaginação da missão", "Astronautas disfarçados"], correct: 1,
-            explica: "Imaginação! A colheita de verdade é a água." },
-          { q: "Na colheita da missão, a Luna leva da Terra...", options: ["A água, o tesouro azul", "O gás carbônico", "A terra vermelha"], correct: 0,
-            explica: "A água 💧 para o Planeta Brilho!" } ]
-      ],
+ [
+  {
+   "q": "A Luna visitou três lugares: num deles a água ferveu, noutro ela congelou, e na Terra ela fica líquida nos oceanos. O que isso mostra sobre a Terra?",
+   "options": [
+    "Que a Terra está perto demais do Sol, igual ao lugar onde a água ferveu",
+    "Que a Terra está longe demais do Sol, igual ao lugar onde a água congelou",
+    "Que a Terra fica na zona habitável, na distância certinha para a água ficar líquida",
+    "Que a água líquida não tem nada a ver com a distância até o Sol",
+    "Que a Terra só tem água líquida porque tem uma Lua girando ao redor"
+   ],
+   "correct": 2,
+   "explica": "Em Vênus a água ferveu e em Marte congelou. A Terra fica na zona habitável: nem quente, nem frio, com água líquida na superfície."
+  },
+  {
+   "q": "Qual afirmação sobre a Terra e a vida está ERRADA?",
+   "options": [
+    "A Terra é o único planeta que conhecemos com vida",
+    "A temperatura da Terra é na medida para a vida",
+    "A Terra fica na zona habitável do Sol",
+    "A Terra tem oceanos líquidos e atmosfera com oxigênio",
+    "Marte fica na distância certinha e tem oceanos líquidos cheios de vida conhecida"
+   ],
+   "correct": 4,
+   "explica": "Marte está longe demais e a água congelou lá. O único planeta conhecido com vida, oceanos líquidos e ar com oxigênio é a Terra."
+  },
+  {
+   "q": "A Luna quer procurar um planeta onde a vida como a nossa poderia existir. Pelos segredos da Terra, o que ela deve procurar primeiro?",
+   "options": [
+    "Um planeta com corridas de kart, porque onde há kart há vida conhecida",
+    "Um planeta bem perto do Sol, onde a água ferve e faz vapor para respirar",
+    "Um planeta bem longe do Sol, onde a água fica congelada e guardada para sempre",
+    "Um planeta na zona habitável, com água líquida, atmosfera com oxigênio e temperatura na medida",
+    "Um planeta com anéis brilhantes, porque os anéis seguram o oxigênio no lugar"
+   ],
+   "correct": 3,
+   "explica": "A Terra tem vida porque junta tudo: zona habitável, oceanos líquidos, atmosfera com oxigênio e temperatura na medida."
+  }
+ ],
+ [
+  {
+   "q": "Qual cadeia explica, na ordem certa, como a Terra se protege das partículas perigosas do vento solar?",
+   "options": [
+    "O núcleo de ferro para de girar, o campo magnético some e as partículas são desviadas",
+    "O núcleo de ferro gira, cria o campo magnético, e esse escudo desvia as partículas perigosas",
+    "As placas tectônicas giram, criam o campo magnético e empurram o vento solar para os polos",
+    "O vento solar gira o núcleo de ferro, que acende as auroras, que desviam as partículas",
+    "As auroras criam o campo magnético, que gira o núcleo de ferro e desvia as partículas"
+   ],
+   "correct": 1,
+   "explica": "O núcleo de ferro da Terra gira e cria o campo magnético, um escudo invisível que desvia as partículas perigosas do vento solar."
+  },
+  {
+   "q": "Numa noite polar, a Luna viu cortinas de luz verde e roxa dançando no céu perto do polo. Como isso aconteceu, se a Terra tem um escudo magnético?",
+   "options": [
+    "A Lua cheia refletiu a luz dos oceanos e pintou o céu dos polos",
+    "As placas tectônicas se empurraram e soltaram luz verde e roxa pelas montanhas",
+    "O escudo magnético desligou naquela noite e deixou toda a luz do Sol entrar",
+    "Perto dos polos, algumas partículas do Sol entram pelo escudo e acendem o céu: são as auroras",
+    "Os satélites acenderam luzes coloridas para os astronautas da ISS enxergarem"
+   ],
+   "correct": 3,
+   "explica": "O escudo desvia a maior parte das partículas, mas perto dos polos algumas entram e acendem o céu: são as auroras."
+  },
+  {
+   "q": "Qual afirmação sobre o escudo da Terra e as auroras está ERRADA?",
+   "options": [
+    "As auroras são cortinas de luz verde e roxa no céu",
+    "As auroras são o escudo magnético inteiro se abrindo e deixando o vento solar passar por todo o planeta",
+    "O campo magnético é um escudo invisível ao redor da Terra",
+    "As auroras aparecem perto dos polos, na noite polar",
+    "O núcleo de ferro girando ajuda a criar o campo magnético"
+   ],
+   "correct": 1,
+   "explica": "As auroras são só algumas partículas entrando perto dos polos e acendendo o céu. O escudo magnético continua desviando as partículas perigosas."
+  }
+ ],
+ [
+  {
+   "q": "Os continentes da Terra já estiveram juntinhos e hoje estão separados. Como uma coisa tão lenta conseguiu separar continentes inteiros?",
+   "options": [
+    "A Lua puxou os continentes com a gravidade dela até eles se separarem",
+    "Um terremoto gigante partiu os continentes de uma vez e jogou cada pedaço para longe",
+    "Os oceanos empurraram os continentes com as marés durante alguns meses",
+    "As placas tectônicas se movem só uns centímetros por ano, mas ao longo de milhões de anos isso separa os continentes",
+    "As placas tectônicas se movem rápido, igual a um kart, e arrastaram os continentes em poucos anos"
+   ],
+   "correct": 3,
+   "explica": "As placas se movem devagarinho, uns centímetros por ano, igual à unha crescendo. Em milhões de anos, esse pouquinho separa continentes."
+  },
+  {
+   "q": "Numa região, as placas tectônicas estão se empurrando uma contra a outra. O que a Luna pode esperar encontrar ali, com o tempo?",
+   "options": [
+    "Montanhas nascendo, com terremotos e vulcões acontecendo",
+    "Oceanos novos surgindo de um dia para o outro, sem nenhum tremor",
+    "Continentes se juntando em uma semana, sem montanhas nem vulcões",
+    "Auroras verdes e roxas acendendo o céu todas as noites",
+    "A Lua se afastando e as marés parando de acontecer"
+   ],
+   "correct": 0,
+   "explica": "Quando as placas se empurram, nascem montanhas e acontecem terremotos e vulcões."
+  },
+  {
+   "q": "Qual afirmação junta certo a velocidade das placas tectônicas com o efeito delas?",
+   "options": [
+    "Elas se movem na velocidade de um kart de corrida, mas só debaixo dos oceanos",
+    "Elas só se movem quando há terremoto, e entre um terremoto e outro ficam totalmente paradas para sempre",
+    "Elas se movem na velocidade de um foguete, por isso os continentes mudam de lugar todo ano",
+    "Elas se movem uns centímetros por ano, por isso nunca mudam nada no planeta",
+    "Elas se movem devagarinho, igual à unha crescendo, mas esse movimento faz montanhas, terremotos, vulcões e separa continentes"
+   ],
+   "correct": 4,
+   "explica": "Centímetros por ano parece pouco, mas é esse movimento lento das placas que faz montanhas, terremotos, vulcões e separou os continentes."
+  }
+ ],
+ [
+  {
+   "q": "Qual afirmação separa certo o que aconteceu em 1969 do que acontece hoje ao redor da Terra?",
+   "options": [
+    "Em 1969 os satélites pousaram na Lua; hoje Armstrong e Aldrin moram na ISS",
+    "Em 1969 Armstrong e Aldrin moraram na ISS; hoje a Apollo 11 cuida do GPS e da internet",
+    "Em 1969 a Apollo 11 pousou na Lua; hoje a ISS gira ao redor da Terra com astronautas morando nela",
+    "Em 1969 a Apollo 11 girou ao redor da Terra sem pousar; hoje ninguém mora no espaço",
+    "Em 1969 a ISS pousou na Lua; hoje a Apollo 11 gira ao redor da Terra com astronautas morando nela"
+   ],
+   "correct": 2,
+   "explica": "Em 1969, a Apollo 11 pousou na Lua, com Armstrong e Aldrin andando lá. Hoje, a ISS gira ao redor da Terra com astronautas morando nela."
+  },
+  {
+   "q": "De repente, o GPS parou de funcionar, a previsão do tempo sumiu e a internet falhou em vários lugares. Ao mesmo tempo, astronautas continuam morando lá em cima. Quem cuida de cada coisa?",
+   "options": [
+    "A Apollo 11 cuida do GPS, do tempo e da internet; os satélites são a casa dos astronautas",
+    "Os satélites cuidam de GPS, previsão do tempo e internet; a ISS é onde os astronautas moram",
+    "As auroras cuidam do GPS e da internet; os satélites são a casa dos astronautas",
+    "As placas tectônicas cuidam do GPS e da internet; a ISS cuida da previsão do tempo",
+    "O campo magnético cuida do GPS, do tempo e da internet; a Lua é a casa dos astronautas"
+   ],
+   "correct": 1,
+   "explica": "Milhares de satélites cuidam de GPS, previsão do tempo e internet. Já a ISS é a estação onde os astronautas moram, girando ao redor da Terra."
+  },
+  {
+   "q": "Qual afirmação sobre as missões espaciais está ERRADA?",
+   "options": [
+    "A ISS gira ao redor da Lua, e é lá que os astronautas moram hoje",
+    "A ISS é a Estação Espacial Internacional, com astronautas morando nela",
+    "A Apollo 11 pousou na Lua em 1969, e de lá eles olharam a Terra azul de longe",
+    "Milhares de satélites giram ao redor da Terra cuidando de GPS, tempo e internet",
+    "Neil Armstrong e Buzz Aldrin foram os primeiros a andar na Lua"
+   ],
+   "correct": 0,
+   "explica": "A ISS gira ao redor da Terra, não da Lua. Armstrong e Aldrin andaram na Lua em 1969, com a Apollo 11."
+  }
+ ],
+ [
+  {
+   "q": "Qual cadeia mostra, na ordem certa, o que acontece quando o efeito estufa aumenta na Terra?",
+   "options": [
+    "O planeta esquenta porque as geleiras derreteram primeiro, e o efeito estufa aumenta depois",
+    "O efeito estufa aumenta, o planeta esfria, as geleiras crescem e o mar desce",
+    "O efeito estufa aumenta, o planeta esquenta, as geleiras derretem e o nível do mar sobe",
+    "O mar sobe, depois as geleiras derretem, e só então o planeta esquenta",
+    "As geleiras derretem e esfriam o planeta, fazendo o nível do mar baixar"
+   ],
+   "correct": 2,
+   "explica": "O efeito estufa aumentando esquenta o planeta, derrete as geleiras e sobe o nível do mar."
+  },
+  {
+   "q": "A Luna terminou a missão Terra. O que é de verdade e o que é imaginação no que ela fez?",
+   "options": [
+    "De verdade: cuidar da água e das florestas da casa azul e coletar a água, o tesouro da Terra. Imaginação: as crianças de kart",
+    "De verdade: coletar o gás carbônico para o Planeta Brilho. Imaginação: as geleiras derretendo",
+    "De verdade: as crianças de kart e o efeito estufa. Imaginação: cuidar das florestas",
+    "Tudo é de verdade: as crianças de kart, a colheita da água e o cuidado com a casa azul",
+    "De verdade: correr de kart contra crianças pilotos. Imaginação: a água dos oceanos da Terra"
+   ],
+   "correct": 0,
+   "explica": "As crianças de kart são imaginação da missão. De verdade, a Luna coleta a água, o tesouro da Terra, e cuidar da água e das florestas é missão de astronauta."
+  },
+  {
+   "q": "Qual afirmação sobre cuidar da casa azul está certa?",
+   "options": [
+    "Se o efeito estufa aumentar, o planeta esfria e as geleiras ficam maiores, então não precisa cuidar de nada",
+    "O nível do mar sobe quando o planeta esfria, por isso cuidar das florestas esquenta a Terra",
+    "A Terra é só uma de muitas casas com vida conhecida, então derreter as geleiras não importa",
+    "A colheita da Terra é o efeito estufa, que a Luna leva para o Planeta Brilho",
+    "Cuidar da água e das florestas é missão de astronauta de verdade, porque a Terra é a única casa que temos e o efeito estufa aumentando esquenta o planeta"
+   ],
+   "correct": 4,
+   "explica": "A Terra é a única casa que temos. O efeito estufa aumentando esquenta o planeta, derrete geleiras e sobe o mar: cuidar da água e das florestas é missão de verdade."
+  }
+ ]
+],
       phaseLearned: [
         "Você aprendeu: a Terra fica na zona habitável, onde a água fica líquida.",
         "Você aprendeu: o campo magnético é o escudo da Terra e faz as auroras nos polos.",
@@ -7553,10 +9473,10 @@ INICIAR</button>
       "Precisa de <b>pelo menos 3 das 5 do nível</b> · " + blocksHTML();
     $("quizQuestion").textContent = item.q;
     var ouvir = $("quizOuvirBtn");
-    if (ouvir) ouvir.style.display = temGravacao() ? "" : "none";
+    if (ouvir) ouvir.style.display = (temGravacao() && q.levelKey === "ajudante") ? "" : "none"; /* v11: medio/dificil reescritos, audio antigo nao bate; nao tocar pergunta errada */
     var box = $("quizOptions");
     box.innerHTML = "";
-    var letters = ["A","B","C"];
+    var letters = ["A","B","C","D","E"];
     item.options.forEach(function(text, idx){
       var b = document.createElement("button");
       b.type = "button"; b.className = "option";

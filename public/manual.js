@@ -251,7 +251,8 @@
         '<b>1.</b> Escolha o seu <b>nível</b> (logo abaixo a gente explica).',
         '<b>2.</b> Leia o <b>estudo</b> do planeta — ou toque no botão de ouvir e a Luna lê para você.',
         '<b>3.</b> Responda as <b>5 perguntas</b> daquele planeta, <b>sem ajuda</b>. ' +
-        'Você pode ouvir a pergunta, mas a resposta é sua!',
+        'Cada pergunta tem <b>5 opções</b> (A, B, C, D e E) e só uma é a certa. ' +
+        'No nível Ajudante, você pode ouvir a pergunta; a resposta é sua!',
         '<b>4.</b> Passou? <b>Abre o jogo daquele planeta</b>, direto do exercício para a brincadeira. 🎮',
         'Terminou o jogo do planeta? Aí abre o <b>estudo do próximo</b>. ' +
         'Os planetas ficam com <b>cadeadinho 🔒 em sequência</b>: no começo só o Sol está aberto, ' +
@@ -261,9 +262,9 @@
       '🎚️ Os níveis: Ajudante, Físico e Astronauta',
       'rgba(167,139,250,.16)', 'rgba(167,139,250,.55)', [
         'O que muda de um nível para o outro é a <b>dificuldade das perguntas</b>:',
-        '🟢 <b>Ajudante</b> — perguntas mais fáceis, para começar a viagem.',
-        '🟡 <b>Físico</b> — perguntas médias, para quem já aprendeu um bocado.',
-        '🔴 <b>Astronauta</b> — perguntas mais difíceis, para quem já sabe muito do universo.',
+        '🟢 <b>Ajudante (fácil)</b> — perguntas fáceis, para começar a viagem.',
+        '🟡 <b>Físico (médio)</b> — perguntas médias de verdade: tem que pensar, juntar as pistas do estudo e fazer continhas.',
+        '🔴 <b>Astronauta (difícil)</b> — perguntas difíceis de verdade: raciocínio em dois passos, como missão espacial.',
         'Você <b>escolhe o nível antes dos planetas</b>. Se mudar de nível, ' +
         'a viagem <b>volta ao começo</b>, lá no Sol, para fazer tudo no nível novo.'
       ]));
