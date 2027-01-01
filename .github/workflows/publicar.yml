@@ -1,0 +1,37 @@
+name: Publicar pacote
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  publicar:
+    if: github.event.release.tag_name == 'pacote-20270101g'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Baixar e aplicar o pacote v10
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/pacote
+          gh release download pacote-20270101g --pattern 'universo-incontrolavel-web.zip' --dir /tmp/pacote
+          unzip -q /tmp/pacote/universo-incontrolavel-web.zip -d /tmp/pacote/extraido
+          RAIZ=/tmp/pacote/extraido
+          if [ ! -f "$RAIZ/package.json" ]; then
+            RAIZ=$(dirname "$(find /tmp/pacote/extraido -maxdepth 3 -name package.json | head -1)")
+          fi
+          test -f "$RAIZ/package.json"
+          test -d "$RAIZ/public"
+          grep -rqi 'Manual' "$RAIZ/public"
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github -exec rm -rf {} +
+          cp -a "$RAIZ"/. .
+          rm -rf .github
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Botao Manual: estudar para abrir, niveis, premios e planetas (v10)'
+          git push origin main
