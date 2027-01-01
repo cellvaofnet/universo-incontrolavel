@@ -13,7 +13,8 @@ const PUBLIC_DIR = path.join(__dirname, 'public');
 const APK_FILE = path.join(PUBLIC_DIR, 'downloads', 'universo-incontrolavel.apk');
 // APK da versão do Oliver fica CIFRADO fora de public/ (private/): o
 // repositório é público, então o arquivo só abre com o código dele,
-// validado aqui no servidor. Token de download: curto, uso único.
+// validado aqui no servidor. Token de download: curto (30 min), reutilizável
+// dentro da validade — tentativa que não baixa não queima o link.
 const APK_OLIVER_ENC = path.join(__dirname, 'private', 'universo-oliver.apk.enc');
 const OLIVER_SALT = Buffer.from('9f37cb12da710fc0eb2241b154df8bf7', 'hex');
 const OLIVER_HASH = Buffer.from('accbb15a50f63372c870348d5b5c99c0f438de1e4f6538b50cd3e29b7a60f7e2', 'hex');
@@ -166,25 +167,44 @@ const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
     if (url.pathname.startsWith('/api/')) return await api(req, res, url);
-    if (url.pathname === '/atualizar/oliver') {
-      const token = url.searchParams.get('t') || '';
-      const validade = tokensOliver.get(token);
-      if (!validade || validade < Date.now() || !apkOliverClaro) {
-        res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
-        return res.end('Link de atualização vencido. Abre o sininho no jogo e pede de novo.');
+    if (url.pathname === '/atualizar/oliver' || url.pathname === '/baixar') {
+      let dados = null, tamanho = 0;
+      if (url.pathname === '/atualizar/oliver') {
+        const token = url.searchParams.get('t') || '';
+        const validade = tokensOliver.get(token);
+        if (!validade || validade < Date.now() || !apkOliverClaro) {
+          if (validade) tokensOliver.delete(token);
+          res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+          return res.end('Link de atualização vencido. Abre o sininho no jogo e toca em Atualizar de novo.');
+        }
+        dados = apkOliverClaro; tamanho = dados.length;
+      } else {
+        if (!fs.existsSync(APK_FILE)) { res.writeHead(404); return res.end('APK ainda não publicado'); }
+        tamanho = fs.statSync(APK_FILE).size;
       }
-      tokensOliver.delete(token); // uso único
-      res.writeHead(200, { 'Content-Type': MIME['.apk'],
+      // Download retomável (Range) e HEAD, para o navegador do celular
+      // não travar nem recomeçar do zero se a conexão cair.
+      const cabecalhos = { 'Content-Type': MIME['.apk'],
         'Content-Disposition': 'attachment; filename="universo-incontrolavel.apk"',
-        'Content-Length': apkOliverClaro.length, 'Cache-Control': 'no-store' });
-      return res.end(apkOliverClaro);
-    }
-    if (url.pathname === '/baixar') {
-      if (!fs.existsSync(APK_FILE)) { res.writeHead(404); return res.end('APK ainda não publicado'); }
-      res.writeHead(200, { 'Content-Type': MIME['.apk'],
-        'Content-Disposition': 'attachment; filename="universo-incontrolavel.apk"',
-        'Content-Length': fs.statSync(APK_FILE).size });
-      return fs.createReadStream(APK_FILE).pipe(res);
+        'Accept-Ranges': 'bytes', 'Cache-Control': 'no-store',
+        'X-Content-Type-Options': 'nosniff' };
+      let inicio = 0, fim = tamanho - 1, status = 200;
+      const faixa = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+      if (faixa && (faixa[1] || faixa[2])) {
+        if (faixa[1]) { inicio = Number(faixa[1]); if (faixa[2]) fim = Math.min(Number(faixa[2]), fim); }
+        else inicio = Math.max(0, tamanho - Number(faixa[2]));
+        if (inicio > fim || inicio >= tamanho) {
+          res.writeHead(416, { 'Content-Range': 'bytes */' + tamanho });
+          return res.end();
+        }
+        status = 206;
+        cabecalhos['Content-Range'] = 'bytes ' + inicio + '-' + fim + '/' + tamanho;
+      }
+      cabecalhos['Content-Length'] = fim - inicio + 1;
+      res.writeHead(status, cabecalhos);
+      if (req.method === 'HEAD') return res.end();
+      if (dados) return res.end(dados.subarray(inicio, fim + 1));
+      return fs.createReadStream(APK_FILE, { start: inicio, end: fim }).pipe(res);
     }
     let rel = decodeURIComponent(url.pathname);
     if (rel === '/') rel = '/index.html';

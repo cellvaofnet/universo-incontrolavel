@@ -65,14 +65,21 @@
     });
   }
 
+  function urlNavegador(url) {
+    // Aplicativo antigo (WebView sem ponte de download): ele só deixa sair
+    // para o navegador do celular quando o endereço NÃO começa com o
+    // https do jogo; esquema de outro navegador não abre no Android e o botão ficava
+    // travado em "Baixando…". Com http:// ele abre o navegador, o servidor
+    // redireciona para https e o navegador baixa o APK com aviso.
+    return url.replace(/^https:\/\//, 'http://');
+  }
   function baixar(url) {
     // Aplicativo novo: ponte nativa baixa e avisa na barra do celular.
     try {
       if (window.AndroidApp && window.AndroidApp.baixar) { window.AndroidApp.baixar(url); return true; }
     } catch (e) {}
-    // Aplicativo antigo: abre o link no Chrome do celular, que baixa o APK.
     try {
-      window.location.href = 'googlechrome://navigate?url=' + encodeURIComponent(url);
+      window.location.href = urlNavegador(url);
       return true;
     } catch (e) { return false; }
   }
@@ -113,17 +120,43 @@
         'color:#241a00;font-size:18px;font-weight:900;cursor:pointer">' + rotuloBotao + '</button>' +
         '<div id="appUpdateMsg" role="status" style="margin-top:8px;font-size:14px"></div>';
     }
-    function ligarBotao(url) {
+    function ligarBotao(oliver) {
       var btn = caixa.querySelector('#appUpdateBtn');
       var msg = caixa.querySelector('#appUpdateMsg');
       if (!btn) return;
+      var rotulo = btn.textContent;
       btn.addEventListener('click', function () {
-        btn.textContent = '⬇️ Baixando a atualização…';
-        baixar(url);
-        if (msg) msg.innerHTML = 'O celular está baixando. Quando terminar, toca no aviso ' +
-          'de download (ou abre o arquivo baixado) e toca em <b>Instalar</b>. ' +
-          'Se nada acontecer, copia este link e cola no Chrome:<br>' +
-          '<span style="word-break:break-all;font-size:12px">' + url + '</span>';
+        btn.disabled = true;
+        btn.textContent = '🔄 Preparando o download…';
+        if (msg) msg.textContent = '';
+        // Token novo a cada toque (código guardado): nenhuma tentativa
+        // queima o link, e tocar de novo sempre gera um link válido.
+        var promessa = oliver
+          ? verificarCodigo(codigoGuardado()).then(function (r) {
+              if (!r.ok || !r.j || !r.j.ok) throw new Error('codigo');
+              tokenOliver = r.j.token;
+              return ORIGEM + '/atualizar/oliver?t=' + encodeURIComponent(tokenOliver);
+            })
+          : Promise.resolve(ORIGEM + '/baixar');
+        promessa.then(function (url) {
+          btn.textContent = '⬇️ Abrindo o download…';
+          if (!baixar(url)) throw new Error('abrir');
+          if (msg) msg.innerHTML = 'O navegador do celular vai abrir e baixar. ' +
+            'Quando terminar, toca no aviso de download e em <b>Instalar</b>. ' +
+            'Se não abrir nada, toca neste link:<br>' +
+            '<a href="' + urlNavegador(url) + '" style="color:#ffd94d;word-break:break-all;' +
+            'font-size:13px">Baixar a atualização</a>';
+          // Nunca fica travado: volta a ser botão de tentar de novo.
+          setTimeout(function () {
+            btn.disabled = false;
+            btn.textContent = '⬆️ Não baixou? Toca para tentar de novo';
+          }, 4000);
+        }).catch(function () {
+          btn.disabled = false;
+          btn.textContent = rotulo;
+          if (msg) msg.textContent = 'Não consegui preparar o download agora. ' +
+            'Confere a internet e toca no botão de novo.';
+        });
       });
     }
     function entradaOliver() {
@@ -179,7 +212,7 @@
             '<b>Compartilhar</b> e o <b>Teste</b> aparecem quando você fechar e abrir o ' +
             'aplicativo de novo. Para deixar tudo certo de vez, atualiza o aplicativo agora:</div>' +
             htmlAtualizar(info.oliver, '⬆️ Atualizar para a minha versão', true);
-          ligarBotao(ORIGEM + '/atualizar/oliver?t=' + encodeURIComponent(tokenOliver));
+          ligarBotao(true);
         }).catch(function () {
           msg.textContent = 'Não consegui falar com o servidor. Tenta de novo daqui a pouco.';
         });
@@ -207,27 +240,14 @@
       return;
     }
     if (sabor() === 'oliver') {
-      // Já é o aparelho do Oliver: pega o token com o código guardado.
+      // Já é o aparelho do Oliver: o botão pede token novo a cada toque.
       caixa.innerHTML = htmlAtualizar(info.oliver, '⬆️ Atualizar agora');
-      var codigo = codigoGuardado();
-      if (codigo) {
-        verificarCodigo(codigo).then(function (r) {
-          if (r.ok && r.j && r.j.ok) {
-            tokenOliver = r.j.token;
-            ligarBotao(ORIGEM + '/atualizar/oliver?t=' + encodeURIComponent(tokenOliver));
-          } else {
-            caixa.innerHTML += entradaOliver();
-            ligarEntradaOliver();
-          }
-        }).catch(function () { ligarBotao(ORIGEM + '/baixar'); });
-      } else {
-        caixa.innerHTML += entradaOliver();
-        ligarEntradaOliver();
-      }
+      if (codigoGuardado()) ligarBotao(true);
+      else { caixa.innerHTML += entradaOliver(); ligarEntradaOliver(); }
       return;
     }
     caixa.innerHTML = htmlAtualizar(info.convidado, '⬆️ Atualizar agora') + entradaOliver();
-    ligarBotao(ORIGEM + '/baixar');
+    ligarBotao(false);
     ligarEntradaOliver();
   }
 
