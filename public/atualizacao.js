@@ -1,4 +1,13 @@
-/* Universo Incontrolável — atualização pelo sininho (Oliver, 01/01/2027) v8.
+/* Universo Incontrolável — atualização pelo sininho (Oliver, 01/01/2027) v10.
+   Novidade v10 (pedido de Oliver 19h59): logo no início do Manual,
+   antes dos planetas, a explicação de que tem que estudar para
+   abrir (nível, estudo, 5 perguntas sem ajuda, cadeadinho em
+   sequência), os níveis Ajudante/Físico/Astronauta e os prêmios
+   do fim de Plutão.
+   Novidade v9 (pedido de Oliver 19h53): botão "📖 Manual" na
+   primeira tela, para todos: os planetas na ordem da viagem e,
+   dentro de cada um, o que ele é, como é o jogo, como jogar e
+   as funcionalidades, claro/simples/direto.
    Correção v8 (fotos do Oliver 19h48): Marte ganhou o cartão
    "Voo de nave" igual aos outros planetas (decolagem, anéis,
    pouso entre os cânions e volta para as fases de Marte) e as
@@ -266,6 +275,18 @@
       else dialogo.appendChild(caixa);
     }
     preencher(caixa);
+    if (!dialogo.querySelector('#notaManualV10')) {
+      var nota = document.createElement('div');
+      nota.id = 'notaManualV10';
+      nota.style.cssText = 'margin:0 0 14px;padding:14px;border-radius:18px;' +
+        'background:rgba(56,189,248,.16);border:2px solid rgba(56,189,248,.5);' +
+        'font-weight:700;line-height:1.45';
+      nota.innerHTML = '<div style="font-size:17px;font-weight:900">📖 Manual com estudar, níveis e prêmios</div>' +
+        '<div style="margin-top:4px">Logo no início do Manual, antes dos planetas: ' +
+        'tem que estudar para abrir cada planeta, os níveis Ajudante, Físico e Astronauta ' +
+        'e os prêmios no fim de Plutão. Depois vêm os planetas, um por um.</div>';
+      caixa.parentNode.insertBefore(nota, caixa.nextSibling);
+    }
     arrumarPainel(dialogo);
   }
 
