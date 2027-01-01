@@ -1,0 +1,34 @@
+name: Publicar pacote do jogo
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  publicar:
+    if: github.event.release.tag_name == 'pacote-20270101e'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Baixar e conferir o pacote
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download pacote-20270101e --pattern 'universo-incontrolavel-web.zip' --dir /tmp/pacote
+          mkdir -p /tmp/extraido
+          unzip -q /tmp/pacote/universo-incontrolavel-web.zip -d /tmp/extraido
+          test -f /tmp/extraido/server.js
+          test -f /tmp/extraido/public/index.html
+          grep -qi 'v7' /tmp/extraido/public/atualizacao.js
+          find /tmp/extraido -maxdepth 2 -type f | sort | head -50
+      - name: Substituir o conteudo e commitar
+        run: |
+          rsync -a --delete --exclude '.git' --exclude '.github' /tmp/extraido/ ./
+          rm -rf .github
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Compartilhar/Teste do Oliver permanentes e sininho v7'
+          git push origin main
