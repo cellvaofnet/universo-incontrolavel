@@ -1,11 +1,23 @@
-/* Universo Incontrolável — atualização pelo sininho (Oliver, 01/01/2027) v13.
+/* Universo Incontrolável — atualização pelo sininho (Oliver, 01/01/2027) v15.
+   Novidade v15 (pedidos de Oliver 20h50-20h51): depois que fizer as
+   ações aparecem fogos no céu nos widgets Estudar/Jogar, atrás da
+   Luna/Sirius comemorando (dois quadros alternando). Frases dele:
+   "Vamos estudar o universo!" / "Vamos jogar no universo!" como
+   principais; rodízio alegre de quem ainda não fez hoje: "Ainda dá
+   tempo!" e "Não deixa para amanhã!", sem tristeza nem cobrança.
+   Precisa atualizar o aplicativo pelo sininho para os fogos aparecerem.
+   Novidade v14 (pedido de Oliver 20h48): nos widgets, nada de rosto
+   triste — a Luna está sempre animada chamando e a Sirius esperando
+   animada; quando a ação do dia é feita (estudou/jogou hoje), a Luna
+   fica ainda mais feliz comemorando, com coraçõezinhos/estrelinhas,
+   parabéns e frase curta que muda a cada dia. Dias seguidos com
+   foguinho nos dois widgets. Precisa atualizar o aplicativo pelo
+   sininho para a Luna feliz aparecer nos widgets.
    Novidade v13 (pedido de Oliver 20h44): widgets tipo Duolingo na
-   tela inicial do celular — Estudar (Luna querendo abrir o livro,
-   chama conforme o tempo sem estudar, Sirius tristinha se demorar;
+   tela inicial do celular — Estudar (Luna querendo abrir o livro;
    toque abre Estudos) e Jogar (Luna dando a volta no carro roxo
    dela, admirando; toque abre Jogar no planeta atual). Progresso
-   simples nos dois, do aparelho, sem internet nem conta. Precisa
-   atualizar o aplicativo pelo sininho para os widgets aparecerem.
+   simples nos dois, do aparelho, sem internet nem conta.
    Correção v12 (relato do Oliver 20h17: abriu o sino, baixou e o
    pontinho não sumiu): havia dois pontinhos sobrepostos — o do jogo,
    que apaga ao abrir, e o da atualização do aplicativo, que ficava
@@ -59,7 +71,7 @@
   var CHAVE_CODIGO = 'universo-oliver-codigo';
   // Pontinho do sininho (v12): identidade da novidade de conteúdo atual
   // e onde fica guardado, neste aparelho, o que já foi visto.
-  var NOVIDADE_CONTEUDO = 'v13-widgets-estudar-jogar';
+  var NOVIDADE_CONTEUDO = 'v15-widgets-fogos-no-ceu';
   var CHAVE_NOVIDADE_VISTA = 'universo-incontrolavel-novidade-vista';
   var CHAVE_APP_VISTO = 'universo-incontrolavel-app-atualizacao-vista';
   var CHAVE_VISTO_ANTIGO = 'universo-em-rede-updates-seen-v16'; // pontinho antigo do jogo
@@ -355,18 +367,21 @@
       else dialogo.appendChild(caixa);
     }
     preencher(caixa);
-    if (!dialogo.querySelector('#notaWidgetsV13')) {
+    if (!dialogo.querySelector('#notaWidgetsV15')) {
       var notaW = document.createElement('div');
-      notaW.id = 'notaWidgetsV13';
+      notaW.id = 'notaWidgetsV15';
       notaW.style.cssText = 'margin:0 0 14px;padding:14px;border-radius:18px;' +
         'background:rgba(167,139,250,.18);border:2px solid rgba(167,139,250,.55);' +
         'font-weight:700;line-height:1.45';
-      notaW.innerHTML = '<div style="font-size:17px;font-weight:900">📱 Widgets Estudar e Jogar</div>' +
-        '<div style="margin-top:4px">Atualiza o aplicativo aqui no sininho e coloca os ' +
-        'widgets na tela inicial: <b>segura o dedo</b> num espaço vazio da tela inicial, ' +
-        'toca em <b>Widgets</b>, procura <b>Universo Incontrolável</b> e <b>arrasta</b> o ' +
-        '<b>Estudar</b> e o <b>Jogar</b> para a tela. A Luna chama para estudar e mostra ' +
-        'seu planeta e nível.</div>';
+      notaW.innerHTML = '<div style="font-size:17px;font-weight:900">📱 Widgets com fogos no céu 🎆</div>' +
+        '<div style="margin-top:4px">Atualiza o aplicativo aqui no sininho: nos widgets ' +
+        '<b>Estudar</b> (“Vamos estudar o universo!”) e <b>Jogar</b> (“Vamos brincar!” ' +
+        'com o jogo do seu planeta, tipo “Vamos brincar na Terra: corrida!”), ' +
+        'a Luna chama animada — <b>ainda dá tempo, não deixa para amanhã!</b> E quando você ' +
+        'estuda ou joga no dia, <b>aparecem fogos no céu</b> atrás dela e da Sirius comemorando 🎆💖 ' +
+        'Para colocar na tela inicial: <b>segura o dedo</b> ' +
+        'num espaço vazio, toca em <b>Widgets</b>, procura <b>Universo Incontrolável</b> e ' +
+        '<b>arrasta</b> o Estudar e o Jogar para a tela.</div>';
       caixa.parentNode.insertBefore(notaW, caixa.nextSibling);
     }
     if (!dialogo.querySelector('#notaExerciciosV11')) {

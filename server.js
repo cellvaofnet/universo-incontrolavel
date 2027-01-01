@@ -19,11 +19,11 @@ const APK_OLIVER_ENC = path.join(__dirname, 'private', 'universo-oliver.apk.enc'
 const OLIVER_SALT = Buffer.from('9f37cb12da710fc0eb2241b154df8bf7', 'hex');
 const OLIVER_HASH = Buffer.from('accbb15a50f63372c870348d5b5c99c0f438de1e4f6538b50cd3e29b7a60f7e2', 'hex');
 const APP_VERSION = {
-  convidado: { versionCode: 7, versionName: '1.5', notas: [
-    'Widgets Estudar e Jogar na tela inicial: segura a tela inicial, Widgets, Universo Incontrolável, arrasta.',
-    'A Luna chama para estudar e mostra planeta, nível e dias seguidos.'] },
-  oliver: { versionCode: 8, versionName: '1.5-oliver', notas: [
-    'Widgets Estudar e Jogar na tela inicial, com Compartilhar e Teste como sempre.',
+  convidado: { versionCode: 11, versionName: '1.7', notas: [
+    'Widgets: “Vamos estudar o universo!” e “Vamos brincar!” no jogo do planeta — estudou ou jogou hoje, aparecem fogos no céu 🎆💖',
+    'Segura a tela inicial, Widgets, Universo Incontrolável, arrasta.'] },
+  oliver: { versionCode: 12, versionName: '1.7-oliver', notas: [
+    'Widgets com fogos no céu quando fez a ação do dia, com Compartilhar e Teste como sempre 🎆💖',
     'Segura a tela inicial, Widgets, Universo Incontrolável, arrasta.'] },
 };
 const tokensOliver = new Map(); // token -> validade (ms)

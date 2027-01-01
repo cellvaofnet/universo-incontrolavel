@@ -285,11 +285,18 @@
       '📱 Widgets na tela inicial do celular',
       'rgba(52,211,153,.16)', 'rgba(52,211,153,.55)', [
         'Dá para colocar a Luna na <b>tela inicial</b> do celular, com dois widgets:',
-        '📚 <b>Estudar</b> — a Luna querendo abrir o livro chama você para estudar. ' +
-        'Se demorar, a Sirius fica tristinha. Tocou, abre direto nos <b>Estudos</b>.',
-        '🎮 <b>Jogar</b> — a Luna dando a volta no <b>carro roxo</b> dela, admirando. ' +
-        'Tocou, abre o <b>Jogar</b> no seu planeta atual.',
-        'Nos dois aparece seu progresso: <b>planeta, nível e dias seguidos</b> estudando.',
+        '📚 <b>Estudar</b> — “<b>Vamos estudar o universo!</b>” A Luna querendo abrir ' +
+        'o livro chama você, sempre animada, e a Sirius esperando animada. ' +
+        'Ainda não estudou hoje? “<b>Ainda dá tempo!</b>” e “<b>Não deixa para amanhã!</b>” ' +
+        'Estudou hoje? <b>Aparecem fogos no céu</b> 🎆 e a Luna fica <b>ainda mais feliz</b> ' +
+        'comemorando 💖✨ Tocou, abre direto nos <b>Estudos</b>.',
+        '🎮 <b>Jogar</b> — “<b>Vamos brincar!</b>” falando o jogo do seu planeta: ' +
+        '“Vamos brincar na Terra: corrida!”, Marte velocidade, Vênus dinossauros, ' +
+        'Mercúrio tiro ao alvo, Sol plataforma. A Luna dando a volta no ' +
+        '<b>carro roxo</b> dela, admirando e chamando animada. Jogou hoje? ' +
+        '<b>Aparecem fogos no céu</b> 🎆 e ela fica <b>ainda mais feliz</b> comemorando ' +
+        '💖✨ Tocou, abre o <b>Jogar</b> no seu planeta atual.',
+        'Nos dois aparece seu progresso: <b>planeta, nível, dias seguidos</b> 🔥 e estrelas ⭐.',
         '<b>Como colocar:</b> segura o dedo num espaço vazio da tela inicial, toca em ' +
         '<b>Widgets</b>, procura <b>Universo Incontrolável</b> e <b>arrasta</b> o Estudar ' +
         'e o Jogar para onde quiser. Se não aparecer, atualiza o aplicativo pelo sininho 🔔.'

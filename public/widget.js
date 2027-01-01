@@ -1,4 +1,8 @@
-/* Universo Incontrolável — widgets Estudar/Jogar (Oliver, 01/01/2027) v13.
+/* Universo Incontrolável — widgets Estudar/Jogar (Oliver, 01/01/2027) v14.
+   v14 (Oliver 20h48): nada de rosto triste — Luna sempre animada
+   chamando; fez a ação hoje (estudou/jogou), Luna ainda mais feliz
+   comemorando no widget. Aqui também se guarda o dia em que jogou
+   (entrou num planeta/fase/voo) e a sequência de dias jogando.
    Manda o progresso guardado neste aparelho para os widgets da tela
    inicial (ponte AndroidWidgets do aplicativo) e abre Estudos/Jogar
    quando o toque vem do widget (?abrir=estudos|jogar). Sem internet
@@ -12,18 +16,43 @@
   function ler(chave) { try { return localStorage.getItem(chave) || ''; } catch (e) { return ''; } }
   function json(chave) { try { return JSON.parse(ler(chave) || '{}'); } catch (e) { return {}; } }
   var ultimo = '';
+  function hojeStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  }
+  function ontemStr() {
+    var d = new Date(); d.setDate(d.getDate() - 1);
+    return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  }
+  // Jogou hoje: guardado neste aparelho quando entra num planeta,
+  // numa fase ou no voo de nave. Sequência = dias seguidos jogando.
+  var CHAVE_JOGO = 'universo-widget-jogar';
+  function jogoStats() { return json(CHAVE_JOGO); }
+  function marcarJogou() {
+    var st = jogoStats(), hoje = hojeStr();
+    if (st.ultimoDia === hoje) return;
+    st.sequencia = (st.ultimoDia === ontemStr() ? (st.sequencia || 0) + 1 : 1);
+    st.ultimoDia = hoje;
+    try { localStorage.setItem(CHAVE_JOGO, JSON.stringify(st)); } catch (e) {}
+    enviar();
+  }
   function enviar() {
     if (!window.AndroidWidgets || !window.AndroidWidgets.save) return;
     var perfil = json('universo-em-rede-profile');
     var stats = json('universo-em-rede-stats');
+    var jogo = jogoStats();
     var dados = {
       planeta: PLANETAS[perfil.planet] || 'Sol',
       nivel: NIVEIS[ler('universo-em-rede-nivel-estudos')] || 'Ajudante',
       ultimoEstudo: stats.lastDay || '',
-      hoje: stats.todayAnswered || 0,
+      // todayAnswered só vale se for de hoje mesmo.
+      hoje: stats.todayDay === hojeStr() ? (stats.todayAnswered || 0) : 0,
       sequencia: stats.streak || 0,
       xp: stats.xp || 0,
-      respondidas: stats.answered || 0
+      respondidas: stats.answered || 0,
+      ultimoJogo: jogo.ultimoDia || '',
+      jogouHoje: jogo.ultimoDia === hojeStr() ? 1 : 0,
+      sequenciaJogo: jogo.sequencia || 0
     };
     var texto = JSON.stringify(dados);
     if (texto === ultimo) return;
@@ -79,7 +108,19 @@
     enviar();
     abrirPedido();
     setInterval(enviar, 4000);
-    document.addEventListener('click', function () { setTimeout(enviar, 600); }, true);
+    document.addEventListener('click', function (ev) {
+      // Entrou para jogar de verdade (planeta, fase ou voo de nave):
+      // marca o dia para a Luna ficar ainda mais feliz no widget.
+      var alvo = ev.target && ev.target.closest ? ev.target.closest('button') : null;
+      if (alvo) {
+        var rotulo = (alvo.getAttribute('aria-label') || '') + ' ' +
+          (alvo.textContent || '');
+        if (/Jogar:|Voo de nave|Fase \d|Missão \d|Corrida \d/.test(rotulo)) {
+          setTimeout(marcarJogou, 400);
+        }
+      }
+      setTimeout(enviar, 600);
+    }, true);
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden) enviar();
     });
