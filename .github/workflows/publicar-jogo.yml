@@ -1,0 +1,39 @@
+name: Publicar jogo
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar pacote, descompactar e commitar
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eux
+          gh release download pacote-web --pattern '*.zip' --dir /tmp/pacote
+          ls -lh /tmp/pacote
+          rm -rf /tmp/pkg && mkdir -p /tmp/pkg
+          unzip -q /tmp/pacote/*.zip -d /tmp/pkg
+          SRC=/tmp/pkg
+          if [ ! -f "$SRC/server.js" ]; then
+            FOUND=$(find /tmp/pkg -name server.js -print -quit)
+            test -n "$FOUND"
+            SRC=$(dirname "$FOUND")
+          fi
+          echo "Origem: $SRC"
+          ls -la "$SRC"
+          test -f "$SRC/server.js"
+          test -f "$SRC/public/index.html"
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a "$SRC"/. .
+          ls -la
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Publica Universo Incontrolavel web (server.js + public + APK 1.1)"
+          git push
+          gh release delete pacote-web --yes --cleanup-tag || true
