@@ -94,8 +94,77 @@
     }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); });
   }
 
+  var corpoTravado = null; // overflow anterior do body, p/ restaurar ao fechar
+
+  function arrumarPainel(dialogo) {
+    // Correção 01/01/2027 (relato do Oliver): o painel abria já no fim,
+    // travado, sem rolar nem fechar. Causa: a caixa das notas é mais
+    // alta que a tela e não tinha limite de altura nem rolagem própria,
+    // então o topo (título e X) ficava fora da tela. Agora: altura
+    // máxima da tela, rolagem de toque dentro do painel, abertura
+    // sempre no topo e cabeçalho (título + X) grudado no topo.
+    if (!dialogo || dialogo.dataset.painelV6) return;
+    dialogo.dataset.painelV6 = '1';
+
+    var fundo = dialogo.parentElement; // overlay escuro, tocar fora fecha
+    if (fundo) {
+      fundo.style.alignItems = 'center';
+      fundo.style.padding = '12px';
+      fundo.style.boxSizing = 'border-box';
+    }
+    dialogo.style.boxSizing = 'border-box';
+    dialogo.style.position = 'relative';
+    dialogo.style.maxHeight = '92vh';
+    dialogo.style.maxHeight = 'calc(100dvh - 24px)';
+    dialogo.style.overflowY = 'auto';
+    dialogo.style.overflowX = 'hidden';
+    dialogo.style.webkitOverflowScrolling = 'touch';
+    dialogo.style.overscrollBehavior = 'contain';
+    dialogo.style.touchAction = 'pan-y';
+    dialogo.style.scrollBehavior = 'auto';
+    // Nenhum filho pode bloquear o gesto de rolar com o dedo.
+    dialogo.querySelectorAll('*').forEach(function (el) {
+      el.style.touchAction = 'pan-y';
+    });
+
+    var titulo = document.getElementById('updates-title');
+    var cabecalho = titulo && titulo.parentElement;
+    if (cabecalho && cabecalho !== dialogo) {
+      cabecalho.style.position = 'sticky';
+      cabecalho.style.top = '0';
+      cabecalho.style.zIndex = '10';
+      cabecalho.style.background = 'var(--surface)';
+      cabecalho.style.margin = '-20px -20px 0';
+      cabecalho.style.padding = '16px 20px 10px';
+      cabecalho.style.borderRadius = '24px 24px 0 0';
+      cabecalho.style.boxShadow = '0 6px 12px rgba(0,0,0,.25)';
+      var fechar = cabecalho.querySelector('button');
+      if (fechar) {
+        fechar.style.minWidth = '44px';
+        fechar.style.minHeight = '44px';
+        fechar.style.flexShrink = '0';
+      }
+    }
+
+    if (corpoTravado === null) {
+      corpoTravado = document.body.style.overflow || '';
+      document.body.style.overflow = 'hidden';
+    }
+    // Abre SEMPRE no topo: título, X e botão Atualizar primeiro;
+    // as notas antigas ficam abaixo, rolando.
+    dialogo.scrollTop = 0;
+    requestAnimationFrame(function () { dialogo.scrollTop = 0; });
+    setTimeout(function () { dialogo.scrollTop = 0; }, 80);
+  }
+
+  function soltarCorpo() {
+    if (corpoTravado === null) return;
+    document.body.style.overflow = corpoTravado;
+    corpoTravado = null;
+  }
+
   function montarCaixa(dialogo) {
-    if (dialogo.querySelector('#appUpdateBox')) return;
+    if (dialogo.querySelector('#appUpdateBox')) { arrumarPainel(dialogo); return; }
     var caixa = document.createElement('div');
     caixa.id = 'appUpdateBox';
     caixa.style.cssText = 'margin:12px 0;padding:14px;border-radius:18px;' +
@@ -105,6 +174,7 @@
     if (titulo && titulo.parentNode) titulo.parentNode.insertBefore(caixa, titulo.nextSibling);
     else dialogo.appendChild(caixa);
     preencher(caixa);
+    arrumarPainel(dialogo);
   }
 
   function preencher(caixa) {
@@ -256,6 +326,8 @@
       if (titulo) {
         var dialogo = titulo.closest('[role="dialog"]') || titulo.parentElement;
         if (dialogo) montarCaixa(dialogo);
+      } else {
+        soltarCorpo(); // painel fechou: fundo volta a rolar normal
       }
       marcarSininho();
     }, 250);
