@@ -1,15 +1,12 @@
 name: Publicar pacote v12
-
 on:
   release:
     types: [published]
-
 permissions:
   contents: write
-
 jobs:
   publicar:
-    if: github.event.release.tag_name == 'pacote-20270101i'
+    if: github.event.release.tag_name == 'pacote-20270101j'
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
@@ -21,10 +18,17 @@ jobs:
       - name: Baixar e descompactar o pacote
         run: |
           mkdir -p /tmp/pacote /tmp/novo
-          gh release download pacote-20270101i --repo "$GITHUB_REPOSITORY" --pattern 'universo-incontrolavel-web.zip' --dir /tmp/pacote
-          unzip -q /tmp/pacote/universo-incontrolavel-web.zip -d /tmp/novo
-          if [ ! -f /tmp/novo/index.html ] && [ "$(find /tmp/novo -mindepth 1 -maxdepth 1 -type d | wc -l)" = "1" ]; then
-            mv /tmp/novo/*/* /tmp/novo/ 2>/dev/null || true
+          gh release download pacote-20270101j --repo "$GITHUB_REPOSITORY" --pattern 'universo-incontrolavel-web.zip' --dir /tmp/pacote
+          ls -la /tmp/pacote
+          unzip -q /tmp/pacote/universo-incontrolavel-web.zip -d /tmp/novo || true
+          find /tmp/novo -maxdepth 3 -print | head -100
+          if [ ! -f /tmp/novo/index.html ]; then
+            RAIZ=$(dirname "$(find /tmp/novo -name index.html -print | head -1)")
+            echo "Raiz encontrada: $RAIZ"
+            mkdir -p /tmp/raiz
+            cp -a "$RAIZ"/. /tmp/raiz/
+            rm -rf /tmp/novo
+            mv /tmp/raiz /tmp/novo
           fi
           test -f /tmp/novo/index.html
           ls -la /tmp/novo | head -50
@@ -42,6 +46,5 @@ jobs:
           git commit -m 'Pontinho do sininho apaga ao abrir (v12)'
           git push origin main
       - name: Apagar a release temporaria
-        if: always()
         run: |
-          gh release delete pacote-20270101i --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes || true
+          gh release delete pacote-20270101j --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes || true
