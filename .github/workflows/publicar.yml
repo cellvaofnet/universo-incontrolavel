@@ -1,0 +1,48 @@
+name: Publicar pacote
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  publicar:
+    if: github.event.release.tag_name == 'pacote-v15-20270101'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Baixar pacote da release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release download pacote-v15-20270101 --pattern '*.zip' --dir /tmp/pacote
+      - name: Substituir conteudo do repositorio
+        run: |
+          mkdir -p /tmp/extraido
+          unzip -q /tmp/pacote/*.zip -d /tmp/extraido
+          # Se o zip tiver uma unica pasta raiz, entra nela
+          shopt -s dotglob nullglob
+          itens=(/tmp/extraido/*)
+          raiz=/tmp/extraido
+          if [ ${#itens[@]} -eq 1 ] && [ -d "${itens[0]}" ]; then raiz="${itens[0]}"; fi
+          echo "Raiz do pacote: $raiz"
+          ls -la "$raiz"
+          test -f "$raiz/package.json"
+          test -f "$raiz/public/index.html"
+          # Apaga tudo do repo, exceto .git
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a "$raiz"/. .
+          rm -rf .github
+          ls -la
+      - name: Commit e push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Widgets com fogos no ceu e frases (v15)"
+          git push origin main
+      - name: Apagar release e tag temporarias
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release delete pacote-v15-20270101 --yes --cleanup-tag
