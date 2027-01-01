@@ -1,4 +1,16 @@
-/* Universo Incontrolável — atualização pelo sininho (Oliver, 01/01/2027) v11.
+/* Universo Incontrolável — atualização pelo sininho (Oliver, 01/01/2027) v12.
+   Correção v12 (relato do Oliver 20h17: abriu o sino, baixou e o
+   pontinho não sumiu): havia dois pontinhos sobrepostos — o do jogo,
+   que apaga ao abrir, e o da atualização do aplicativo, que ficava
+   aceso até instalar. Agora é um pontinho só, gerenciado aqui:
+   acende só com novidade ainda não vista (conteúdo novo ou versão
+   nova do aplicativo), apaga na hora ao abrir o painel e fica
+   guardado no aparelho; a mesma novidade não acende de novo, só
+   novidade nova. Baixar a atualização continua opcional.
+   ATENÇÃO nas próximas versões: ao publicar novidade nova de
+   conteúdo, trocar NOVIDADE_CONTEUDO abaixo por um nome novo —
+   é isso que faz o pontinho acender de novo. Versão nova do
+   aplicativo (versionCode maior no servidor) acende sozinha.
    Novidade v11 (pedido de Oliver 20h01): exercícios todos com
    5 opções (A-E); Físico (médio) e Astronauta (difícil) com
    perguntas reescritas mais exigentes, ligadas ao estudo.
@@ -38,6 +50,13 @@
   var ORIGEM = 'https://universo-incontrolavel.onrender.com';
   var CHAVE_DONO = 'universo-incontrolavel-dono';
   var CHAVE_CODIGO = 'universo-oliver-codigo';
+  // Pontinho do sininho (v12): identidade da novidade de conteúdo atual
+  // e onde fica guardado, neste aparelho, o que já foi visto.
+  var NOVIDADE_CONTEUDO = 'v11-exercicios-5-opcoes';
+  var CHAVE_NOVIDADE_VISTA = 'universo-incontrolavel-novidade-vista';
+  var CHAVE_APP_VISTO = 'universo-incontrolavel-app-atualizacao-vista';
+  var CHAVE_VISTO_ANTIGO = 'universo-em-rede-updates-seen-v16'; // pontinho antigo do jogo
+  var painelAberto = false; // abriu o painel nesta visita (p/ marcar o app quando a info chegar)
   var info = null;          // resposta de /api/app-version
   var tokenOliver = null;   // token curto p/ baixar a versão do Oliver
 
@@ -144,16 +163,67 @@
     return !!alvo && versaoInstalada() < alvo.versionCode;
   }
 
+  // ---------- pontinho do sininho: só novidade não vista (v12) ----------
+  function identidadeApp() {
+    // Os dois sabores juntos: liberar a versão do Oliver não reacende
+    // o pontinho pela mesma novidade; versionCode novo, sim.
+    if (!info) return '';
+    return 'app:' + (info.convidado && info.convidado.versionCode) +
+      '/' + (info.oliver && info.oliver.versionCode);
+  }
+  function novidadeNaoVista() {
+    if (lerLocal(CHAVE_NOVIDADE_VISTA) !== NOVIDADE_CONTEUDO) return true;
+    return temAtualizacao() && lerLocal(CHAVE_APP_VISTO) !== identidadeApp();
+  }
+  function apagarPontinho() {
+    document.querySelectorAll('.app-update-dot').forEach(function (d) { d.remove(); });
+  }
+  function marcarNovidadeVista() {
+    // Abrir o painel = viu a novidade: guarda no aparelho e apaga o
+    // pontinho na hora. Não obriga baixar nada do aplicativo.
+    painelAberto = true;
+    try { localStorage.setItem(CHAVE_NOVIDADE_VISTA, NOVIDADE_CONTEUDO); } catch (e) {}
+    if (info) {
+      try { localStorage.setItem(CHAVE_APP_VISTO, identidadeApp()); } catch (e) {}
+    }
+    apagarPontinho();
+    marcarSininho(); // também esconde o pontinho antigo do jogo, se estiver na tela
+  }
+  function migrarPontinhoAntigo() {
+    // Quem já tinha aberto o painel no sistema antigo (pontinho do
+    // jogo apagado, como o Oliver às 20h14) não vê o pontinho de novo
+    // pela mesma novidade ao estrear a v12.
+    if (lerLocal(CHAVE_VISTO_ANTIGO) === '1' && !lerLocal(CHAVE_NOVIDADE_VISTA)) {
+      painelAberto = true; // marca também o aplicativo quando a info chegar
+      try { localStorage.setItem(CHAVE_NOVIDADE_VISTA, NOVIDADE_CONTEUDO); } catch (e) {}
+    }
+  }
+
   function buscarInfo() {
     return fetch('/api/app-version', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
-      .then(function (j) { info = j; marcarSininho(); return j; })
+      .then(function (j) {
+        info = j;
+        // Painel já aberto (ou aberto no sistema antigo) antes de a
+        // info chegar: a atualização do aplicativo também já foi vista.
+        if (painelAberto) marcarNovidadeVista(); else marcarSininho();
+        return j;
+      })
       .catch(function () { return null; });
   }
 
   function marcarSininho() {
-    if (!temAtualizacao() || document.querySelector('.app-update-dot')) return;
     var botoes = document.querySelectorAll('button[aria-label^="Atualiza"]');
+    botoes.forEach(function (b) {
+      // Esconde o pontinho antigo do jogo (span vazio vermelho do
+      // React): quem manda no pontinho agora é este script (v12).
+      b.querySelectorAll('span').forEach(function (sp) {
+        if (!sp.classList.contains('app-update-dot') && !sp.textContent.trim()) {
+          sp.style.display = 'none';
+        }
+      });
+    });
+    if (!novidadeNaoVista()) { apagarPontinho(); return; }
     botoes.forEach(function (b) {
       if (b.querySelector('.app-update-dot')) return;
       if (getComputedStyle(b).position === 'static') b.style.position = 'relative';
@@ -469,6 +539,7 @@
       pendente = false;
       var titulo = document.getElementById('updates-title');
       if (titulo) {
+        marcarNovidadeVista(); // abriu o painel: pontinho apaga na hora (v12)
         var dialogo = titulo.closest('[role="dialog"]') || titulo.parentElement;
         if (dialogo) montarCaixa(dialogo);
       } else {
@@ -478,6 +549,13 @@
     }, 250);
   });
   function iniciar() {
+    migrarPontinhoAntigo();
+    // Tocar no sininho já apaga o pontinho, sem esperar o painel montar.
+    document.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest &&
+        ev.target.closest('button[aria-label^="Atualiza"]');
+      if (b) marcarNovidadeVista();
+    }, true);
     restaurarMarcaSincrona();
     restaurarMarcaIDB();
     observador.observe(document.body, { childList: true, subtree: true });
