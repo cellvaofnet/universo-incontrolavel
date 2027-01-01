@@ -28,11 +28,21 @@
     return ehApp() ? 3 : 0; // aplicativo antigo, sem ponte de versão
   }
   function sabor() {
+    // A marca/código guardados neste aparelho vencem o sabor do APK:
+    // Oliver pode ter atualizado pelo /baixar (APK convidado) e continua
+    // sendo a versão dele, com Compartilhar e Teste. Convidado, sem
+    // marca nem código, nunca vê Compartilhar nem Teste.
     try {
-      if (window.AndroidApp && window.AndroidApp.flavor) return String(window.AndroidApp.flavor());
+      if (localStorage.getItem(CHAVE_DONO) === '1' || localStorage.getItem(CHAVE_CODIGO)) {
+        localStorage.setItem(CHAVE_DONO, '1');
+        return 'oliver';
+      }
     } catch (e) {}
-    try { return localStorage.getItem(CHAVE_DONO) === '1' ? 'oliver' : 'convidado'; }
-    catch (e) { return 'convidado'; }
+    try {
+      if (window.AndroidApp && window.AndroidApp.flavor &&
+          String(window.AndroidApp.flavor()) === 'oliver') return 'oliver';
+    } catch (e) {}
+    return 'convidado';
   }
   function codigoGuardado() {
     try { return localStorage.getItem(CHAVE_CODIGO) || ''; } catch (e) { return ''; }
@@ -267,6 +277,7 @@
     }, 250);
   });
   function iniciar() {
+    sabor(); // restaura a marca do Oliver se o código ficou guardado
     observador.observe(document.body, { childList: true, subtree: true });
     buscarInfo();
   }
