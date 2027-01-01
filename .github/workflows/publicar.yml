@@ -1,0 +1,47 @@
+name: Publicar pacote v12
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    if: github.event.release.tag_name == 'pacote-20270101i'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Baixar e descompactar o pacote
+        run: |
+          mkdir -p /tmp/pacote /tmp/novo
+          gh release download pacote-20270101i --repo "$GITHUB_REPOSITORY" --pattern 'universo-incontrolavel-web.zip' --dir /tmp/pacote
+          unzip -q /tmp/pacote/universo-incontrolavel-web.zip -d /tmp/novo
+          if [ ! -f /tmp/novo/index.html ] && [ "$(find /tmp/novo -mindepth 1 -maxdepth 1 -type d | wc -l)" = "1" ]; then
+            mv /tmp/novo/*/* /tmp/novo/ 2>/dev/null || true
+          fi
+          test -f /tmp/novo/index.html
+          ls -la /tmp/novo | head -50
+      - name: Substituir o conteudo do repositorio
+        run: |
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a /tmp/novo/. .
+          rm -rf .github
+          ls -la | head -50
+      - name: Commit e push
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Pontinho do sininho apaga ao abrir (v12)'
+          git push origin main
+      - name: Apagar a release temporaria
+        if: always()
+        run: |
+          gh release delete pacote-20270101i --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes || true
