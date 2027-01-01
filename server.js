@@ -11,6 +11,42 @@ const crypto = require('crypto');
 const PORT = process.env.PORT || 3000;
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const APK_FILE = path.join(PUBLIC_DIR, 'downloads', 'universo-incontrolavel.apk');
+// APK da versão do Oliver fica CIFRADO fora de public/ (private/): o
+// repositório é público, então o arquivo só abre com o código dele,
+// validado aqui no servidor. Token de download: curto, uso único.
+const APK_OLIVER_ENC = path.join(__dirname, 'private', 'universo-oliver.apk.enc');
+const OLIVER_SALT = Buffer.from('9f37cb12da710fc0eb2241b154df8bf7', 'hex');
+const OLIVER_HASH = Buffer.from('accbb15a50f63372c870348d5b5c99c0f438de1e4f6538b50cd3e29b7a60f7e2', 'hex');
+const APP_VERSION = {
+  convidado: { versionCode: 5, versionName: '1.4', notas: [
+    'Atualização pelo sininho: quando sair versão nova do aplicativo, o sininho avisa e atualiza por ali.',
+    'O jogo continua abrindo sempre atualizado, direto do servidor.'] },
+  oliver: { versionCode: 6, versionName: '1.4-oliver', notas: [
+    'Botão Compartilhar do ladinho do sininho, mandando o link de baixar.',
+    'Atualização pelo sininho, sem precisar de arquivo anexo.'] },
+};
+const tokensOliver = new Map(); // token -> validade (ms)
+let apkOliverClaro = null;      // APK decifrado em memória após código certo
+const tentativas = new Map();   // ip -> [instantes]
+function normalizarCodigo(c) {
+  return String(c || '').trim().toLowerCase().replace(/\s+/g, '-');
+}
+function codigoConfere(codigo) {
+  const h = crypto.scryptSync(normalizarCodigo(codigo), OLIVER_SALT, 32);
+  return crypto.timingSafeEqual(h, OLIVER_HASH);
+}
+function decifrarApkOliver(codigo) {
+  if (apkOliverClaro) return apkOliverClaro;
+  const bruto = fs.readFileSync(APK_OLIVER_ENC);
+  // formato: 'UIO1' + salt(16) + iv(12) + tag(16) + texto cifrado
+  if (bruto.subarray(0, 4).toString() !== 'UIO1') throw new Error('formato');
+  const salt = bruto.subarray(4, 20), iv = bruto.subarray(20, 32), tag = bruto.subarray(32, 48);
+  const chave = crypto.scryptSync(normalizarCodigo(codigo), salt, 32);
+  const dec = crypto.createDecipheriv('aes-256-gcm', chave, iv);
+  dec.setAuthTag(tag);
+  apkOliverClaro = Buffer.concat([dec.update(bruto.subarray(48)), dec.final()]);
+  return apkOliverClaro;
+}
 const MAX_BODY = 4 * 1024 * 1024;
 const ROOM_TTL_MS = 6 * 60 * 60 * 1000; // sala some 6h depois de criada
 
@@ -60,6 +96,24 @@ function readBody(req) {
 
 async function api(req, res, url) {
   if (url.pathname === '/api/health') return sendJson(res, 200, { ok: true, app: 'universo-incontrolavel' });
+  if (url.pathname === '/api/app-version')
+    return sendJson(res, 200, { ok: true, convidado: APP_VERSION.convidado, oliver: APP_VERSION.oliver });
+  if (url.pathname === '/api/oliver/verificar' && req.method === 'POST') {
+    const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+    const agora = Date.now();
+    const lista = (tentativas.get(ip) || []).filter(t => agora - t < 15 * 60 * 1000);
+    if (lista.length >= 8) return sendJson(res, 429, { ok: false, erro: 'Muitas tentativas. Espera 15 minutos e tenta de novo.' });
+    const b = await readBody(req);
+    if (!b.codigo || !codigoConfere(b.codigo)) {
+      lista.push(agora); tentativas.set(ip, lista);
+      return sendJson(res, 401, { ok: false, erro: 'Código não confere. Confere e tenta de novo.' });
+    }
+    try { decifrarApkOliver(b.codigo); }
+    catch { return sendJson(res, 500, { ok: false, erro: 'Não consegui preparar a atualização. Tenta de novo daqui a pouco.' }); }
+    const token = crypto.randomBytes(24).toString('hex');
+    tokensOliver.set(token, agora + 30 * 60 * 1000);
+    return sendJson(res, 200, { ok: true, token, versionName: APP_VERSION.oliver.versionName });
+  }
   const m = url.pathname.match(/^\/api\/rooms(?:\/([A-Za-z0-9]+))?(?:\/(join|leave|state|player))?$/);
   if (!m) return sendJson(res, 404, { error: 'não encontrado' });
   cleanRooms();
@@ -112,6 +166,19 @@ const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
     if (url.pathname.startsWith('/api/')) return await api(req, res, url);
+    if (url.pathname === '/atualizar/oliver') {
+      const token = url.searchParams.get('t') || '';
+      const validade = tokensOliver.get(token);
+      if (!validade || validade < Date.now() || !apkOliverClaro) {
+        res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+        return res.end('Link de atualização vencido. Abre o sininho no jogo e pede de novo.');
+      }
+      tokensOliver.delete(token); // uso único
+      res.writeHead(200, { 'Content-Type': MIME['.apk'],
+        'Content-Disposition': 'attachment; filename="universo-incontrolavel.apk"',
+        'Content-Length': apkOliverClaro.length, 'Cache-Control': 'no-store' });
+      return res.end(apkOliverClaro);
+    }
     if (url.pathname === '/baixar') {
       if (!fs.existsSync(APK_FILE)) { res.writeHead(404); return res.end('APK ainda não publicado'); }
       res.writeHead(200, { 'Content-Type': MIME['.apk'],
@@ -132,7 +199,8 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(404); return res.end('não encontrado');
     }
     res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream',
-      'Cache-Control': path.extname(file) === '.html' ? 'no-cache' : 'public, max-age=86400' });
+      'Cache-Control': (path.extname(file) === '.html' || rel === '/atualizacao.js')
+        ? 'no-cache' : 'public, max-age=86400' });
     fs.createReadStream(file).pipe(res);
   } catch (e) { res.writeHead(500); res.end('erro'); }
 });
