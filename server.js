@@ -19,12 +19,12 @@ const APK_OLIVER_ENC = path.join(__dirname, 'private', 'universo-oliver.apk.enc'
 const OLIVER_SALT = Buffer.from('9f37cb12da710fc0eb2241b154df8bf7', 'hex');
 const OLIVER_HASH = Buffer.from('accbb15a50f63372c870348d5b5c99c0f438de1e4f6538b50cd3e29b7a60f7e2', 'hex');
 const APP_VERSION = {
-  convidado: { versionCode: 5, versionName: '1.4', notas: [
-    'Atualização pelo sininho: quando sair versão nova do aplicativo, o sininho avisa e atualiza por ali.',
-    'O jogo continua abrindo sempre atualizado, direto do servidor.'] },
-  oliver: { versionCode: 6, versionName: '1.4-oliver', notas: [
-    'Botão Compartilhar do ladinho do sininho, mandando o link de baixar.',
-    'Atualização pelo sininho, sem precisar de arquivo anexo.'] },
+  convidado: { versionCode: 7, versionName: '1.5', notas: [
+    'Widgets Estudar e Jogar na tela inicial: segura a tela inicial, Widgets, Universo Incontrolável, arrasta.',
+    'A Luna chama para estudar e mostra planeta, nível e dias seguidos.'] },
+  oliver: { versionCode: 8, versionName: '1.5-oliver', notas: [
+    'Widgets Estudar e Jogar na tela inicial, com Compartilhar e Teste como sempre.',
+    'Segura a tela inicial, Widgets, Universo Incontrolável, arrasta.'] },
 };
 const tokensOliver = new Map(); // token -> validade (ms)
 let apkOliverClaro = null;      // APK decifrado em memória após código certo

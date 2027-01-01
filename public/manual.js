@@ -281,6 +281,19 @@
         'A prévia da premiação só aparece no <b>modo Teste do Oliver</b>.'
       ]));
 
+    corpo.appendChild(caixaInicio(
+      '📱 Widgets na tela inicial do celular',
+      'rgba(52,211,153,.16)', 'rgba(52,211,153,.55)', [
+        'Dá para colocar a Luna na <b>tela inicial</b> do celular, com dois widgets:',
+        '📚 <b>Estudar</b> — a Luna querendo abrir o livro chama você para estudar. ' +
+        'Se demorar, a Sirius fica tristinha. Tocou, abre direto nos <b>Estudos</b>.',
+        '🎮 <b>Jogar</b> — a Luna dando a volta no <b>carro roxo</b> dela, admirando. ' +
+        'Tocou, abre o <b>Jogar</b> no seu planeta atual.',
+        'Nos dois aparece seu progresso: <b>planeta, nível e dias seguidos</b> estudando.',
+        '<b>Como colocar:</b> segura o dedo num espaço vazio da tela inicial, toca em ' +
+        '<b>Widgets</b>, procura <b>Universo Incontrolável</b> e <b>arrasta</b> o Estudar ' +
+        'e o Jogar para onde quiser. Se não aparecer, atualiza o aplicativo pelo sininho 🔔.'
+      ]));
     var intro = el('p',
       'margin:0 auto 14px;max-width:720px;font-size:17px;font-weight:700;line-height:1.5',
       'Agora toque num planeta para saber o que ele é, como é o jogo dele e como jogar. ' +
