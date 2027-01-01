@@ -1,11 +1,21 @@
-/* Universo Incontrolável — atualização pelo sininho (Oliver, 01/01/2027).
+/* Universo Incontrolável — atualização pelo sininho (Oliver, 01/01/2027) v7.
    O conteúdo do jogo já vem do servidor: ao abrir, já está atualizado.
-   Este script só cuida do APLICATIVO: quando sai versão nova do APK,
-   o sininho ganha pontinho e, tocando nele, aparece o que mudou e o
-   botão Atualizar, que baixa o APK certo direto do servidor.
-   Convidado baixa /baixar. O aparelho do Oliver (código dele, validado
-   no servidor) baixa a versão dele, com Compartilhar e Teste.
-   Sem atualização: "Você já está com a versão mais nova". */
+   Este script cuida do APLICATIVO e da marca do Oliver neste aparelho.
+   Correção v7 (foto do Oliver 19h17, sem Compartilhar/Teste): ele instalou
+   pelo /baixar de convidado e a liberação do código nunca tinha ficado
+   guardada dentro do aplicativo instalado; o botão "Sou o Oliver" era um
+   textinho discreto e, mesmo liberando, a tela não recarregava. Agora:
+   - este script roda ANTES do jogo e restaura a marca a tempo de os
+     botões Compartilhar/Teste nascerem na primeira tela;
+   - quem liberou uma vez mantém a marca para sempre neste aparelho,
+     mesmo atualizando pelo /baixar de convidado: a marca fica guardada
+     em três lugares (localStorage, cookie de 10 anos e IndexedDB) e um
+     restaura o outro; nada aqui apaga a marca, nem código errado;
+   - no sininho, botão grande Atualizar/Verificar sempre no início e
+     botão claro "Sou o Oliver" sempre visível para (re)liberar;
+   - liberou com o código certo, a tela recarrega sozinha e os botões
+     aparecem na hora, sem fechar/abrir o aplicativo.
+   Convidado sem código nunca vê Compartilhar nem Teste. */
 (function () {
   'use strict';
   var ORIGEM = 'https://universo-incontrolavel.onrender.com';
@@ -13,6 +23,80 @@
   var CHAVE_CODIGO = 'universo-oliver-codigo';
   var info = null;          // resposta de /api/app-version
   var tokenOliver = null;   // token curto p/ baixar a versão do Oliver
+
+  // ---------- marca do Oliver: persistente, nunca apagada ----------
+  function lerLocal(chave) {
+    try { return localStorage.getItem(chave) || ''; } catch (e) { return ''; }
+  }
+  function cookieDono() {
+    try { return /(?:^|;\s*)universo-incontrolavel-dono=1(?:;|$)/.test(document.cookie); }
+    catch (e) { return false; }
+  }
+  function gravarMarca(codigo) {
+    // Grava em todos os lugares síncronos + IndexedDB. Só grava, nunca apaga.
+    try { localStorage.setItem(CHAVE_DONO, '1'); } catch (e) {}
+    if (codigo) { try { localStorage.setItem(CHAVE_CODIGO, codigo); } catch (e) {} }
+    try {
+      document.cookie = 'universo-incontrolavel-dono=1; Max-Age=315360000; Path=/; SameSite=Lax';
+    } catch (e) {}
+    gravarMarcaIDB(codigo || lerLocal(CHAVE_CODIGO));
+  }
+  function gravarMarcaIDB(codigo) {
+    try {
+      if (!window.indexedDB) return;
+      var abrir = indexedDB.open('universo-incontrolavel', 1);
+      abrir.onupgradeneeded = function () { abrir.result.createObjectStore('marca'); };
+      abrir.onsuccess = function () {
+        try {
+          var tx = abrir.result.transaction('marca', 'readwrite');
+          tx.objectStore('marca').put({ dono: '1', codigo: codigo || '' }, 'oliver');
+        } catch (e) {}
+      };
+    } catch (e) {}
+  }
+  function restaurarMarcaIDB() {
+    // Se o localStorage/cookie sumiram mas o IndexedDB ficou, restaura a
+    // marca e recarrega uma vez para Compartilhar/Teste aparecerem.
+    try {
+      if (!window.indexedDB || sabor() === 'oliver') return;
+      var abrir = indexedDB.open('universo-incontrolavel', 1);
+      abrir.onupgradeneeded = function () { abrir.result.createObjectStore('marca'); };
+      abrir.onsuccess = function () {
+        try {
+          var req = abrir.result.transaction('marca', 'readonly')
+            .objectStore('marca').get('oliver');
+          req.onsuccess = function () {
+            var v = req.result;
+            if (v && v.dono === '1') {
+              gravarMarca(v.codigo || '');
+              try {
+                if (!sessionStorage.getItem('universo-marca-restaurada')) {
+                  sessionStorage.setItem('universo-marca-restaurada', '1');
+                  window.location.reload();
+                }
+              } catch (e) { window.location.reload(); }
+            }
+          };
+        } catch (e) {}
+      };
+    } catch (e) {}
+  }
+  function restaurarMarcaSincrona() {
+    // Roda antes do jogo (script no <head>): qualquer sinal de que este
+    // aparelho já foi liberado regrava a marca inteira a tempo.
+    var sinal = false;
+    try {
+      var q = new URLSearchParams(window.location.search);
+      if (q.get('oliver') === '1') sinal = true;
+    } catch (e) {}
+    if (lerLocal(CHAVE_DONO) === '1' || lerLocal(CHAVE_CODIGO) || cookieDono()) sinal = true;
+    try {
+      if (window.AndroidApp && window.AndroidApp.flavor &&
+          String(window.AndroidApp.flavor()) === 'oliver') sinal = true;
+    } catch (e) {}
+    if (sinal) gravarMarca(lerLocal(CHAVE_CODIGO));
+    return sinal;
+  }
 
   function ehApp() {
     return !!(window.AndroidApp || /UniversoIncontrolavelApp/.test(navigator.userAgent));
@@ -28,21 +112,11 @@
     return ehApp() ? 3 : 0; // aplicativo antigo, sem ponte de versão
   }
   function sabor() {
-    // A marca/código guardados neste aparelho vencem o sabor do APK:
-    // Oliver pode ter atualizado pelo /baixar (APK convidado) e continua
-    // sendo a versão dele, com Compartilhar e Teste. Convidado, sem
-    // marca nem código, nunca vê Compartilhar nem Teste.
-    try {
-      if (localStorage.getItem(CHAVE_DONO) === '1' || localStorage.getItem(CHAVE_CODIGO)) {
-        localStorage.setItem(CHAVE_DONO, '1');
-        return 'oliver';
-      }
-    } catch (e) {}
-    try {
-      if (window.AndroidApp && window.AndroidApp.flavor &&
-          String(window.AndroidApp.flavor()) === 'oliver') return 'oliver';
-    } catch (e) {}
-    return 'convidado';
+    // A marca guardada neste aparelho vence o sabor do APK: Oliver pode
+    // atualizar pelo /baixar (APK convidado) e continua sendo a versão
+    // dele, com Compartilhar e Teste, para sempre. Convidado, sem marca
+    // nem código, nunca vê Compartilhar nem Teste.
+    return restaurarMarcaSincrona() ? 'oliver' : 'convidado';
   }
   function codigoGuardado() {
     try { return localStorage.getItem(CHAVE_CODIGO) || ''; } catch (e) { return ''; }
@@ -103,8 +177,8 @@
     // então o topo (título e X) ficava fora da tela. Agora: altura
     // máxima da tela, rolagem de toque dentro do painel, abertura
     // sempre no topo e cabeçalho (título + X) grudado no topo.
-    if (!dialogo || dialogo.dataset.painelV6) return;
-    dialogo.dataset.painelV6 = '1';
+    if (!dialogo || dialogo.dataset.painelV7) return;
+    dialogo.dataset.painelV7 = '1';
 
     var fundo = dialogo.parentElement; // overlay escuro, tocar fora fecha
     if (fundo) {
@@ -122,6 +196,10 @@
     dialogo.style.overscrollBehavior = 'contain';
     dialogo.style.touchAction = 'pan-y';
     dialogo.style.scrollBehavior = 'auto';
+    // Primeira linha sem corte sob o cabeçalho grudado (v7): respiro no
+    // topo da rolagem e espaço depois do cabeçalho.
+    dialogo.style.scrollPaddingTop = '84px';
+    dialogo.style.paddingBottom = '24px';
     // Nenhum filho pode bloquear o gesto de rolar com o dedo.
     dialogo.querySelectorAll('*').forEach(function (el) {
       el.style.touchAction = 'pan-y';
@@ -134,8 +212,8 @@
       cabecalho.style.top = '0';
       cabecalho.style.zIndex = '10';
       cabecalho.style.background = 'var(--surface)';
-      cabecalho.style.margin = '-20px -20px 0';
-      cabecalho.style.padding = '16px 20px 10px';
+      cabecalho.style.margin = '-20px -20px 12px';
+      cabecalho.style.padding = '20px 20px 12px';
       cabecalho.style.borderRadius = '24px 24px 0 0';
       cabecalho.style.boxShadow = '0 6px 12px rgba(0,0,0,.25)';
       var fechar = cabecalho.querySelector('button');
@@ -155,6 +233,7 @@
     dialogo.scrollTop = 0;
     requestAnimationFrame(function () { dialogo.scrollTop = 0; });
     setTimeout(function () { dialogo.scrollTop = 0; }, 80);
+    setTimeout(function () { dialogo.scrollTop = 0; }, 300);
   }
 
   function soltarCorpo() {
@@ -167,12 +246,20 @@
     if (dialogo.querySelector('#appUpdateBox')) { arrumarPainel(dialogo); return; }
     var caixa = document.createElement('div');
     caixa.id = 'appUpdateBox';
-    caixa.style.cssText = 'margin:12px 0;padding:14px;border-radius:18px;' +
+    caixa.style.cssText = 'margin:0 0 14px;padding:14px;border-radius:18px;' +
       'background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);' +
       'font-weight:700;line-height:1.45';
-    var titulo = dialogo.querySelector('p');
-    if (titulo && titulo.parentNode) titulo.parentNode.insertBefore(caixa, titulo.nextSibling);
-    else dialogo.appendChild(caixa);
+    // Caixa logo depois do cabeçalho, antes de qualquer nota: o botão
+    // grande Atualizar/Verificar é a primeira coisa do painel (v7).
+    var titulo = document.getElementById('updates-title');
+    var cabecalho = titulo && titulo.parentElement;
+    if (cabecalho && cabecalho.parentNode === dialogo) {
+      dialogo.insertBefore(caixa, cabecalho.nextSibling);
+    } else {
+      var p = dialogo.querySelector('p');
+      if (p && p.parentNode) p.parentNode.insertBefore(caixa, p);
+      else dialogo.appendChild(caixa);
+    }
     preencher(caixa);
     arrumarPainel(dialogo);
   }
@@ -223,17 +310,41 @@
           'Se não abrir nada, toca no link direto aqui em cima.';
       });
     }
+    function htmlVerificar() {
+      // Botão grande sempre no início, mesmo já estando na versão mais
+      // nova (v7): verificar recarrega o jogo já na versão publicada.
+      return '<button type="button" id="appCheckBtn" ' +
+        'style="display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;' +
+        'margin-top:10px;box-sizing:border-box;border:0;border-radius:999px;' +
+        'background:linear-gradient(180deg,#ffd94d,#f5a623);' +
+        'color:#241a00;font-size:19px;font-weight:900;cursor:pointer">' +
+        '🔄 Verificar atualização agora</button>' +
+        '<div style="margin-top:8px;font-size:14px">Link direto de baixar o aplicativo:<br>' +
+        '<a href="' + ORIGEM + '/baixar" style="color:#ffd94d;word-break:break-all;font-size:15px">' +
+        ORIGEM + '/baixar</a></div>';
+    }
+    function ligarVerificar() {
+      var btn = caixa.querySelector('#appCheckBtn');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        btn.textContent = '🔄 Abrindo a versão mais nova…';
+        window.location.reload();
+      });
+    }
     function entradaOliver() {
-      // Caminho discreto, só para o Oliver virar versão dele uma vez.
-      try {
-        if (window.AndroidApp && window.AndroidApp.flavor &&
-            String(window.AndroidApp.flavor()) === 'oliver') return '';
-      } catch (e) {}
-      if (sabor() === 'oliver' && codigoGuardado()) return '';
-      return '<div style="margin-top:12px;text-align:right">' +
-        '<button type="button" id="souOliverBtn" style="background:none;border:0;color:inherit;' +
-        'opacity:.55;font-size:12px;font-weight:700;cursor:pointer;text-decoration:underline">' +
-        'Sou o Oliver</button></div>' +
+      // Botão claro e SEMPRE visível (v7), mesmo já liberado: serve para
+      // reliberar se a marca sumir. Código errado nunca apaga a marca.
+      var jaLiberado = sabor() === 'oliver';
+      return (jaLiberado
+        ? '<div style="margin-top:12px;font-size:15px">✅ Sua versão já está liberada ' +
+          'neste aparelho: <b>Compartilhar</b> ao lado do sininho e <b>Teste</b> embaixo.</div>'
+        : '') +
+        '<button type="button" id="souOliverBtn" ' +
+        'style="display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;' +
+        'margin-top:12px;box-sizing:border-box;border-radius:999px;' +
+        'border:3px solid #a78bfa;background:rgba(109,40,217,.35);color:#fff;' +
+        'font-size:18px;font-weight:900;cursor:pointer">💜 Sou o Oliver' +
+        (jaLiberado ? ' — reliberar' : '') + '</button>' +
         '<div id="souOliverBox" style="display:none;margin-top:8px">' +
         '<label style="display:block;font-size:14px;margin-bottom:6px">Código do Oliver:</label>' +
         '<input id="souOliverCodigo" type="password" autocomplete="off" ' +
@@ -266,17 +377,15 @@
             return;
           }
           tokenOliver = r.j.token;
-          try {
-            localStorage.setItem(CHAVE_DONO, '1');
-            localStorage.setItem(CHAVE_CODIGO, codigo);
-          } catch (e) {}
+          gravarMarca(codigo); // marca para sempre neste aparelho
           caixa.innerHTML =
             '<div style="font-size:18px;font-weight:900">💜 Pronto, Oliver!</div>' +
-            '<div style="margin-top:4px">Sua versão foi liberada neste celular: o botão ' +
-            '<b>Compartilhar</b> e o <b>Teste</b> aparecem quando você fechar e abrir o ' +
-            'aplicativo de novo. Para deixar tudo certo de vez, atualiza o aplicativo agora:</div>' +
-            htmlAtualizar(info.oliver, '⬆️ Atualizar para a minha versão', true);
-          ligarBotao(true);
+            '<div style="margin-top:4px">Sua versão foi liberada neste celular e fica ' +
+            'liberada para sempre, mesmo atualizando pelo link de baixar. ' +
+            'Abrindo de novo já com <b>Compartilhar</b> ao lado do sininho e ' +
+            '<b>Teste</b> embaixo…</div>';
+          // Recarrega sozinho: os botões nascem na primeira tela (v7).
+          setTimeout(function () { window.location.reload(); }, 900);
         }).catch(function () {
           msg.textContent = 'Não consegui falar com o servidor. Tenta de novo daqui a pouco.';
         });
@@ -286,12 +395,16 @@
     if (!ehApp()) {
       caixa.innerHTML = '<div style="font-size:17px;font-weight:900">✅ Você já está com a versão mais nova</div>' +
         '<div style="margin-top:4px">O jogo abre sempre atualizado, direto do servidor.</div>' +
-        entradaOliver();
+        htmlVerificar() + entradaOliver();
+      ligarVerificar();
       ligarEntradaOliver();
       return;
     }
     if (!info) {
-      caixa.innerHTML = '<div>🔄 Conferindo se tem atualização do aplicativo…</div>';
+      caixa.innerHTML = '<div>🔄 Conferindo se tem atualização do aplicativo…</div>' +
+        htmlVerificar() + entradaOliver();
+      ligarVerificar();
+      ligarEntradaOliver();
       buscarInfo().then(function () { preencher(caixa); });
       return;
     }
@@ -299,15 +412,18 @@
       caixa.innerHTML = '<div style="font-size:17px;font-weight:900">✅ Você já está com a versão mais nova</div>' +
         '<div style="margin-top:4px">Aplicativo na versão ' +
         (sabor() === 'oliver' ? info.oliver.versionName : info.convidado.versionName) +
-        ' e o jogo sempre atualizado do servidor.</div>' + entradaOliver();
+        ' e o jogo sempre atualizado do servidor.</div>' +
+        htmlVerificar() + entradaOliver();
+      ligarVerificar();
       ligarEntradaOliver();
       return;
     }
     if (sabor() === 'oliver') {
       // Já é o aparelho do Oliver: o botão pede token novo a cada toque.
-      caixa.innerHTML = htmlAtualizar(info.oliver, '⬆️ Atualizar agora');
-      if (codigoGuardado()) ligarBotao(true);
-      else { caixa.innerHTML += entradaOliver(); ligarEntradaOliver(); }
+      // "Sou o Oliver" continua visível para reliberar (v7).
+      caixa.innerHTML = htmlAtualizar(info.oliver, '⬆️ Atualizar agora') + entradaOliver();
+      ligarBotao(true);
+      ligarEntradaOliver();
       return;
     }
     caixa.innerHTML = htmlAtualizar(info.convidado, '⬆️ Atualizar agora') + entradaOliver();
@@ -333,10 +449,14 @@
     }, 250);
   });
   function iniciar() {
-    sabor(); // restaura a marca do Oliver se o código ficou guardado
+    restaurarMarcaSincrona();
+    restaurarMarcaIDB();
     observador.observe(document.body, { childList: true, subtree: true });
     buscarInfo();
   }
+  // Marca restaurada JÁ, antes do jogo montar a primeira tela (v7):
+  // este script fica no <head>, antes do arquivo do jogo.
+  restaurarMarcaSincrona();
   if (document.body) iniciar();
   else document.addEventListener('DOMContentLoaded', iniciar);
 })();
