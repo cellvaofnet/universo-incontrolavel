@@ -76,22 +76,14 @@
   }
 
   function urlNavegador(url) {
-    // Aplicativo antigo (WebView sem ponte de download): ele só deixa sair
-    // para o navegador do celular quando o endereço NÃO começa com o
-    // https do jogo; esquema de outro navegador não abre no Android e o botão ficava
-    // travado em "Baixando…". Com http:// ele abre o navegador, o servidor
-    // redireciona para https e o navegador baixa o APK com aviso.
-    return url.replace(/^https:\/\//, 'http://');
-  }
-  function baixar(url) {
-    // Aplicativo novo: ponte nativa baixa e avisa na barra do celular.
-    try {
-      if (window.AndroidApp && window.AndroidApp.baixar) { window.AndroidApp.baixar(url); return true; }
-    } catch (e) {}
-    try {
-      window.location.href = urlNavegador(url);
-      return true;
-    } catch (e) { return false; }
+    // Dentro do aplicativo (WebView sem download), baixar direto não
+    // acontece: o WebView ignora arquivo anexo. O que funciona no
+    // aparelho do Oliver é o link abrir FORA, no navegador do celular,
+    // igual ao link /baixar tocado no chat. intent:// força abrir no
+    // navegador; o link de reserva embaixo é o endereço comum.
+    return 'intent://' + url.replace(/^https:\/\//, '') +
+      '#Intent;scheme=https;action=android.intent.action.VIEW;' +
+      'category=android.intent.category.BROWSABLE;end';
   }
 
   function verificarCodigo(codigo) {
@@ -125,48 +117,40 @@
         '<div style="margin-top:4px">Versão nova: ' + alvo.versionName + '. O jogo já abre ' +
         'atualizado do servidor; isto aqui atualiza o aplicativo instalado.</div>') +
         (notas ? '<ul style="margin:8px 0 8px 18px;padding:0">' + notas + '</ul>' : '') +
-        '<button type="button" id="appUpdateBtn" style="display:block;width:100%;min-height:52px;' +
-        'border:0;border-radius:999px;background:linear-gradient(180deg,#ffd94d,#f5a623);' +
-        'color:#241a00;font-size:18px;font-weight:900;cursor:pointer">' + rotuloBotao + '</button>' +
+        '<a id="appUpdateBtn" href="' + urlNavegador(ORIGEM + '/baixar') + '" ' +
+        'style="display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;' +
+        'box-sizing:border-box;text-decoration:none;border-radius:999px;' +
+        'background:linear-gradient(180deg,#ffd94d,#f5a623);' +
+        'color:#241a00;font-size:19px;font-weight:900;cursor:pointer">' + rotuloBotao + '</a>' +
+        '<div style="margin-top:8px;font-size:14px">Se tocar e não baixar, toca neste link direto:<br>' +
+        '<a href="' + ORIGEM + '/baixar" style="color:#ffd94d;word-break:break-all;font-size:15px">' +
+        ORIGEM + '/baixar</a></div>' +
         '<div id="appUpdateMsg" role="status" style="margin-top:8px;font-size:14px"></div>';
     }
     function ligarBotao(oliver) {
       var btn = caixa.querySelector('#appUpdateBtn');
       var msg = caixa.querySelector('#appUpdateMsg');
       if (!btn) return;
-      var rotulo = btn.textContent;
+      // Link grande tocável de verdade: abre no navegador do celular e
+      // baixa, igual ao /baixar do chat. Nunca trava nem bloqueia o toque.
+      if (oliver && codigoGuardado()) {
+        verificarCodigo(codigoGuardado()).then(function (r) {
+          if (r.ok && r.j && r.j.ok) {
+            tokenOliver = r.j.token;
+            btn.href = urlNavegador(ORIGEM + '/atualizar/oliver?t=' +
+              encodeURIComponent(tokenOliver));
+          }
+        }).catch(function () { /* fica o /baixar, que também instala */ });
+      }
       btn.addEventListener('click', function () {
-        btn.disabled = true;
-        btn.textContent = '🔄 Preparando o download…';
-        if (msg) msg.textContent = '';
-        // Token novo a cada toque (código guardado): nenhuma tentativa
-        // queima o link, e tocar de novo sempre gera um link válido.
-        var promessa = oliver
-          ? verificarCodigo(codigoGuardado()).then(function (r) {
-              if (!r.ok || !r.j || !r.j.ok) throw new Error('codigo');
-              tokenOliver = r.j.token;
-              return ORIGEM + '/atualizar/oliver?t=' + encodeURIComponent(tokenOliver);
-            })
-          : Promise.resolve(ORIGEM + '/baixar');
-        promessa.then(function (url) {
-          btn.textContent = '⬇️ Abrindo o download…';
-          if (!baixar(url)) throw new Error('abrir');
-          if (msg) msg.innerHTML = 'O navegador do celular vai abrir e baixar. ' +
-            'Quando terminar, toca no aviso de download e em <b>Instalar</b>. ' +
-            'Se não abrir nada, toca neste link:<br>' +
-            '<a href="' + urlNavegador(url) + '" style="color:#ffd94d;word-break:break-all;' +
-            'font-size:13px">Baixar a atualização</a>';
-          // Nunca fica travado: volta a ser botão de tentar de novo.
-          setTimeout(function () {
-            btn.disabled = false;
-            btn.textContent = '⬆️ Não baixou? Toca para tentar de novo';
-          }, 4000);
-        }).catch(function () {
-          btn.disabled = false;
-          btn.textContent = rotulo;
-          if (msg) msg.textContent = 'Não consegui preparar o download agora. ' +
-            'Confere a internet e toca no botão de novo.';
-        });
+        try {
+          if (window.AndroidApp && window.AndroidApp.baixar) {
+            window.AndroidApp.baixar(ORIGEM + '/baixar');
+          }
+        } catch (e) {}
+        if (msg) msg.innerHTML = 'Abrindo o navegador do celular para baixar. ' +
+          'Quando terminar, toca no aviso de download e em <b>Instalar</b>. ' +
+          'Se não abrir nada, toca no link direto aqui em cima.';
       });
     }
     function entradaOliver() {

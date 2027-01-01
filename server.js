@@ -213,14 +213,14 @@ const server = http.createServer(async (req, res) => {
       // rota do jogo (convite/sala) cai na página principal
       const index = path.join(PUBLIC_DIR, 'index.html');
       if (fs.existsSync(index)) {
-        res.writeHead(200, { 'Content-Type': MIME['.html'], 'Cache-Control': 'no-cache' });
+        res.writeHead(200, { 'Content-Type': MIME['.html'], 'Cache-Control': 'no-store, no-cache, must-revalidate' });
         return fs.createReadStream(index).pipe(res);
       }
       res.writeHead(404); return res.end('não encontrado');
     }
     res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream',
-      'Cache-Control': (path.extname(file) === '.html' || rel === '/atualizacao.js')
-        ? 'no-cache' : 'public, max-age=86400' });
+      'Cache-Control': ['.html', '.js', '.css', '.webmanifest'].includes(path.extname(file))
+        ? 'no-store, no-cache, must-revalidate' : 'public, max-age=86400' });
     fs.createReadStream(file).pipe(res);
   } catch (e) { res.writeHead(500); res.end('erro'); }
 });
