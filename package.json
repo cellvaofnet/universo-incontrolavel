@@ -1,0 +1,1 @@
+{"description":"Jogo Universo Incontrolável — Estudos, Jogar e salas em rede, sem faixa do Muse","engines":{"node":">=20"},"main":"server.js","name":"universo-incontrolavel","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}
