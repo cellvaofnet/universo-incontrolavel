@@ -1,0 +1,29 @@
+name: Publicar pacote
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  publicar:
+    if: github.event.release.tag_name == 'pacote-v24-20270101'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Baixar e aplicar pacote
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download pacote-v24-20270101 --pattern '*.zip' --dir /tmp/pacote
+          unzip -q /tmp/pacote/*.zip -d /tmp/extraido
+          test -f /tmp/extraido/package.json
+          test -f /tmp/extraido/public/index.html
+          rsync -a --delete --exclude '.git/' --exclude '.github/' /tmp/extraido/ ./
+          rm -rf .github
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Luna no carro e botao Sair (v24)'
+          git push origin main
