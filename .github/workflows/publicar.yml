@@ -6,7 +6,7 @@ permissions:
   contents: write
 jobs:
   publicar:
-    if: github.event.release.tag_name == 'pacote-v20-20270101'
+    if: github.event.release.tag_name == 'pacote-v21-20270101'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -16,7 +16,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download pacote-v20-20270101 --pattern '*.zip' --dir /tmp/pacote
+          gh release download pacote-v21-20270101 --pattern '*.zip' --dir /tmp/pacote
           ls -la /tmp/pacote
           mkdir -p /tmp/extraido
           unzip -q /tmp/pacote/*.zip -d /tmp/extraido
@@ -38,5 +38,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git status --short | head -50
-          git commit -m "Widget dois em um Estudar e Jogar (v20)"
+          git commit -m "Widget dois em um Estudar e Jogar (v21)"
           git push origin main
