@@ -10,7 +10,7 @@ const crypto = require('crypto');
 
 const PORT = process.env.PORT || 3000;
 const PUBLIC_DIR = path.join(__dirname, 'public');
-const APK_FILE = path.join(PUBLIC_DIR, 'downloads', 'universo-incontrolavel.apk');
+const APK_FILE = path.join(PUBLIC_DIR, 'downloads', 'universo-incontrolavel-v31.apk');
 // APK da versão do Oliver fica CIFRADO fora de public/ (private/): o
 // repositório é público, então o arquivo só abre com o código dele,
 // validado aqui no servidor. Token de download: curto (30 min), reutilizável
@@ -19,14 +19,23 @@ const APK_OLIVER_ENC = path.join(__dirname, 'private', 'universo-oliver.apk.enc'
 const OLIVER_SALT = Buffer.from('9f37cb12da710fc0eb2241b154df8bf7', 'hex');
 const OLIVER_HASH = Buffer.from('accbb15a50f63372c870348d5b5c99c0f438de1e4f6538b50cd3e29b7a60f7e2', 'hex');
 const APP_VERSION = {
-  convidado: { versionCode: 39, versionName: '3.0', notas: [
+  convidado: { versionCode: 41, versionName: '3.1', notas: [
+    'Widget grande 4x3 consertado: Estudar de um lado e Jogar do outro, sem ficar preto; lista de widgets mostrando as imagens certas da Luna estudando e no carrinho 📚🚗',
+    'Widget Estudar com a mesma Luna do carro: rostinho fino e jovem, presilha de pêssego, na mesinha com livro aberto e lápis, Sirius do lado; no dois em um, Estudar de um lado e Jogar no carrinho do outro 📚🍑',
+    'Luna da foto que você mandou, rostinho fino e jovem de desenho com a presilha de pêssego original, no carrinho lilás claro: painel de luxo na diagonal, dois bancos, janela do outro lado com paisagem, cotovelo na porta e Sirius em pé no banco do passageiro com as patinhas no painel 🚗🍑',
+    'Luna com rostinho de menina, bem mais jovem, no carrinho inventado lilás claro: painel de luxo na diagonal, dois bancos, janela do outro lado com paisagem, cotovelo na porta e Sirius em pé no banco do passageiro com as patinhas no painel 🚗✨',
+    'Imagem do Jogar melhorada: câmera avançando na diagonal, painel de luxo inteiro, os dois bancos e a janela do outro lado com a paisagem; Luna de cotovelo na porta e Sirius em pé no banco do passageiro, patinhas no painel, no carrinho inventado lilás claro 🚗✨',
     'Botão vermelho Sair em cima, do lado esquerdo da primeira tela: tocou, o aplicativo fecha 🔴',
-    'Luna dentro do carro roxo no widget Jogar e no dois em um, olhando para você, com a Sirius ao lado 🚗💜',
+    'Luna no carro de lado, bem de perto: braço para fora da janela com o cotovelo na porta, Sirius do lado do passageiro em pé no banco com as patas no painel de luxo, os dois olhando para você, no widget Jogar e no dois em um 🚗💜',
     'Amarela a partir de 8 horas sem mexer, com frases convidando; vermelha a partir de 12 horas, várias frases chamando; fez hoje, fogos no céu 🎆',
     'Depois de baixar, toca no aviso e em Instalar até aparecer Concluído.'] },
   oliver: { versionCode: 26, versionName: '2.4-oliver', notas: [
+    'Widget Estudar com a mesma Luna do carro: rostinho fino e jovem, presilha de pêssego, na mesinha com livro aberto e lápis, Sirius do lado; no dois em um, Estudar de um lado e Jogar no carrinho do outro 📚🍑',
+    'Luna da foto que você mandou, rostinho fino e jovem de desenho com a presilha de pêssego original, no carrinho lilás claro: painel de luxo na diagonal, dois bancos, janela do outro lado com paisagem, cotovelo na porta e Sirius em pé no banco do passageiro com as patinhas no painel 🚗🍑',
+    'Luna com rostinho de menina, bem mais jovem, no carrinho inventado lilás claro: painel de luxo na diagonal, dois bancos, janela do outro lado com paisagem, cotovelo na porta e Sirius em pé no banco do passageiro com as patinhas no painel 🚗✨',
+    'Imagem do Jogar melhorada: câmera avançando na diagonal, painel de luxo inteiro, os dois bancos e a janela do outro lado com a paisagem; Luna de cotovelo na porta e Sirius em pé no banco do passageiro, patinhas no painel, no carrinho inventado lilás claro 🚗✨',
     'Botão vermelho Sair em cima, do lado esquerdo da primeira tela: tocou, o aplicativo fecha 🔴',
-    'Luna dentro do carro roxo no widget Jogar e no dois em um, olhando para você, com a Sirius ao lado 🚗💜',
+    'Luna no carro de lado, bem de perto: braço para fora da janela com o cotovelo na porta, Sirius do lado do passageiro em pé no banco com as patas no painel de luxo, os dois olhando para você, no widget Jogar e no dois em um 🚗💜',
     'Amarela a partir de 8 horas sem mexer, com frases convidando; vermelha a partir de 12 horas, várias frases chamando; fez hoje, fogos no céu; Compartilhar e Teste como sempre 🎆',
     'Depois de baixar, toca no aviso e em Instalar até aparecer Concluído.'] },
 };
@@ -189,7 +198,7 @@ const server = http.createServer(async (req, res) => {
       // Download retomável (Range) e HEAD, para o navegador do celular
       // não travar nem recomeçar do zero se a conexão cair.
       const cabecalhos = { 'Content-Type': MIME['.apk'],
-        'Content-Disposition': 'attachment; filename="universo-incontrolavel-v30.apk"',
+        'Content-Disposition': 'attachment; filename="universo-incontrolavel-v31.apk"',
         'Accept-Ranges': 'bytes', 'Cache-Control': 'no-store',
         'X-Content-Type-Options': 'nosniff' };
       let inicio = 0, fim = tamanho - 1, status = 200;
