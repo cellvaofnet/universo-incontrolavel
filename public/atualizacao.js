@@ -1,4 +1,9 @@
-/* Universo Incontrolável — atualização pelo sininho (Oliver, 01/01/2027) v15.
+/* Universo Incontrolável — atualização pelo sininho (Oliver, 01/01/2027) v16.
+   Novidade v16 (joinha de Oliver 20h55): ícone novo do aplicativo
+   em 3D — Luna Violeta de rosto grande abraçada com a Sirius
+   Pinscher laranja de coleira roxa, roupa original e presilha de
+   pêssego. Precisa atualizar o aplicativo pelo sininho para o
+   ícone novo aparecer na tela inicial do celular.
    Novidade v15 (pedidos de Oliver 20h50-20h51): depois que fizer as
    ações aparecem fogos no céu nos widgets Estudar/Jogar, atrás da
    Luna/Sirius comemorando (dois quadros alternando). Frases dele:
@@ -71,7 +76,7 @@
   var CHAVE_CODIGO = 'universo-oliver-codigo';
   // Pontinho do sininho (v12): identidade da novidade de conteúdo atual
   // e onde fica guardado, neste aparelho, o que já foi visto.
-  var NOVIDADE_CONTEUDO = 'v15-widgets-fogos-no-ceu';
+  var NOVIDADE_CONTEUDO = 'v16-icone-3d-novo';
   var CHAVE_NOVIDADE_VISTA = 'universo-incontrolavel-novidade-vista';
   var CHAVE_APP_VISTO = 'universo-incontrolavel-app-atualizacao-vista';
   var CHAVE_VISTO_ANTIGO = 'universo-em-rede-updates-seen-v16'; // pontinho antigo do jogo
@@ -395,6 +400,20 @@
         'Ajudante continua fácil; Físico (médio) e Astronauta (difícil) ficaram ' +
         'mais exigentes, para pensar de verdade com o estudo.</div>';
       caixa.parentNode.insertBefore(nota, caixa.nextSibling);
+    }
+    if (!dialogo.querySelector('#notaIconeV16')) {
+      var notaI = document.createElement('div');
+      notaI.id = 'notaIconeV16';
+      notaI.style.cssText = 'margin:0 0 14px;padding:14px;border-radius:18px;' +
+        'background:rgba(192,132,252,.18);border:2px solid rgba(192,132,252,.55);' +
+        'font-weight:700;line-height:1.45';
+      notaI.innerHTML = '<div style="font-size:17px;font-weight:900">💜 Ícone novo em 3D</div>' +
+        '<div style="margin-top:4px">O aplicativo ganhou <b>ícone novo</b>: a <b>Luna Violeta</b> ' +
+        'de rosto grande abraçada com a <b>Sirius Pinscher</b> de coleira roxa, ' +
+        'com a roupa original e a presilha de pêssego. ' +
+        '<b>Atualiza o aplicativo aqui no sininho</b> e o ícone novo aparece ' +
+        'na tela inicial do celular.</div>';
+      caixa.parentNode.insertBefore(notaI, caixa.nextSibling);
     }
     arrumarPainel(dialogo);
   }
