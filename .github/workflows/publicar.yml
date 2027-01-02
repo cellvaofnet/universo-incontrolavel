@@ -1,0 +1,48 @@
+name: Publicar pacote
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  publicar:
+    if: github.event.release.tag_name == 'pacote-v22-20270101'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Baixar e extrair o pacote
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download pacote-v22-20270101 --pattern '*.zip' --dir /tmp/pacote
+          ls -lh /tmp/pacote
+          mkdir -p /tmp/extraido
+          unzip -q /tmp/pacote/*.zip -d /tmp/extraido
+          echo '--- raiz do zip ---'
+          ls -la /tmp/extraido
+          if [ ! -f /tmp/extraido/package.json ]; then
+            inner=$(find /tmp/extraido -maxdepth 2 -name package.json | head -n 1)
+            if [ -n "$inner" ]; then
+              src=$(dirname "$inner")
+              echo "Usando pasta interna: $src"
+              mkdir -p /tmp/raiz
+              cp -a "$src"/. /tmp/raiz/
+              rm -rf /tmp/extraido
+              mv /tmp/raiz /tmp/extraido
+            fi
+          fi
+          test -f /tmp/extraido/package.json
+          test -f /tmp/extraido/public/index.html
+          ls -la /tmp/extraido
+      - name: Substituir o conteudo do repositorio
+        run: |
+          git rm -r --quiet --ignore-unmatch .
+          cp -a /tmp/extraido/. .
+          rm -rf .github/workflows/publicar.yml
+          git add -A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Cadeadinhos em sequencia, Jogar sem nivel (v22)'
+          git push origin main
