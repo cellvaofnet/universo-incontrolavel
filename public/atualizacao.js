@@ -108,7 +108,7 @@
   var CHAVE_CODIGO = 'universo-oliver-codigo';
   // Pontinho do sininho (v12): identidade da novidade de conteúdo atual
   // e onde fica guardado, neste aparelho, o que já foi visto.
-  var NOVIDADE_CONTEUDO = 'v24-botao-sair-vermelho';
+  var NOVIDADE_CONTEUDO = 'v30-luna-estudar-rosto-fino-presilha-pessego';
   var CHAVE_NOVIDADE_VISTA = 'universo-incontrolavel-novidade-vista';
   var CHAVE_APP_VISTO = 'universo-incontrolavel-app-atualizacao-vista';
   var CHAVE_VISTO_ANTIGO = 'universo-em-rede-updates-seen-v16'; // pontinho antigo do jogo
@@ -567,6 +567,22 @@
         'Estudou ou jogou hoje: borda verde, <b>Luna mais feliz com fogos no céu</b> 🎆💖 ' +
         '<b>Atualiza o aplicativo aqui no sininho</b> e instala até <b>Concluído</b>.</div>';
       caixa.parentNode.insertBefore(nota21, caixa.nextSibling);
+    }
+    if (!dialogo.querySelector('#notaV26')) {
+      var nota26 = document.createElement('div');
+      nota26.id = 'notaV26';
+      nota26.style.cssText = 'margin:0 0 14px;padding:14px;border-radius:18px;' +
+        'background:rgba(196,181,253,.18);border:2px solid rgba(196,181,253,.55);' +
+        'font-weight:700;line-height:1.45';
+      nota26.innerHTML = '<div style="font-size:17px;font-weight:900">🚗 Luna no carro de lado, bem de perto</div>' +
+        '<div style="margin-top:4px">Como na sua foto: no widget <b>Jogar</b> e na metade Jogar do ' +
+        '<b>dois em um</b>, <b>vista lateral do carro, bem de perto</b> — Luna no banco do motorista com o ' +
+        '<b>braço para fora da janela, cotovelo apoiado na porta</b>, carro <b>roxo claro</b>, ' +
+        '<b>painel de luxo cheio de botões e visores</b> e a Sirius do <b>lado do passageiro, em pé no banco, ' +
+        'com as patas em cima do painel</b>, os dois <b>olhando para o jogador</b> 💜 ' +
+        'Depois de jogar, continuam os <b>fogos no céu</b> 🎆 ' +
+        '<b>Atualiza o aplicativo aqui no sininho</b> e instala até <b>Concluído</b>.</div>';
+      caixa.parentNode.insertBefore(nota26, caixa.nextSibling);
     }
     arrumarPainel(dialogo);
   }
