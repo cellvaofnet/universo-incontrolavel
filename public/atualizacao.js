@@ -108,7 +108,7 @@
   var CHAVE_CODIGO = 'universo-oliver-codigo';
   // Pontinho do sininho (v12): identidade da novidade de conteúdo atual
   // e onde fica guardado, neste aparelho, o que já foi visto.
-  var NOVIDADE_CONTEUDO = 'v22-cadeadinhos-sem-nivel-jogar';
+  var NOVIDADE_CONTEUDO = 'v24-botao-sair-vermelho';
   var CHAVE_NOVIDADE_VISTA = 'universo-incontrolavel-novidade-vista';
   var CHAVE_APP_VISTO = 'universo-incontrolavel-app-atualizacao-vista';
   var CHAVE_VISTO_ANTIGO = 'universo-em-rede-updates-seen-v16'; // pontinho antigo do jogo
@@ -505,6 +505,34 @@
         'uma vez, depois segura um espaço vazio da tela inicial, toca em <b>Widgets</b> e ' +
         '<b>arrasta</b> o dois em um para a tela.</div>';
       caixa.parentNode.insertBefore(nota20, caixa.nextSibling);
+    }
+    if (!dialogo.querySelector('#notaV24')) {
+      var nota24 = document.createElement('div');
+      nota24.id = 'notaV24';
+      nota24.style.cssText = 'margin:0 0 14px;padding:14px;border-radius:18px;' +
+        'background:rgba(239,68,68,.16);border:2px solid rgba(239,68,68,.55);' +
+        'font-weight:700;line-height:1.45';
+      nota24.innerHTML = '<div style="font-size:17px;font-weight:900">🔴 Botão Sair na primeira tela</div>' +
+        '<div style="margin-top:4px">Como você pediu: na <b>primeira tela</b> agora tem um ' +
+        'botão <b>vermelho Sair</b> em cima, do <b>lado esquerdo</b> — o sininho e a foto ' +
+        'continuam do lado direito. Tocou em <b>Sair</b>, o aplicativo <b>fecha</b>. ' +
+        '<b>Atualiza o aplicativo aqui no sininho</b> e instala até <b>Concluído</b> ' +
+        'para o botão fechar de verdade no celular.</div>';
+      caixa.parentNode.insertBefore(nota24, caixa.nextSibling);
+    }
+    if (!dialogo.querySelector('#notaV23')) {
+      var nota23 = document.createElement('div');
+      nota23.id = 'notaV23';
+      nota23.style.cssText = 'margin:0 0 14px;padding:14px;border-radius:18px;' +
+        'background:rgba(167,139,250,.18);border:2px solid rgba(167,139,250,.55);' +
+        'font-weight:700;line-height:1.45';
+      nota23.innerHTML = '<div style="font-size:17px;font-weight:900">🚗 Luna dentro do carro roxo</div>' +
+        '<div style="margin-top:4px">Como você pediu: no widget <b>Jogar</b> e na metade Jogar do ' +
+        '<b>dois em um</b>, a Luna agora está <b>dentro do carro roxo</b>, aparecendo pela janela ' +
+        'com o <b>painel</b> e <b>olhando para o jogador</b>, com a Sirius ao lado 💜 ' +
+        'Depois de jogar, continuam os <b>fogos no céu</b> 🎆 ' +
+        '<b>Atualiza o aplicativo aqui no sininho</b> e instala até <b>Concluído</b>.</div>';
+      caixa.parentNode.insertBefore(nota23, caixa.nextSibling);
     }
     if (!dialogo.querySelector('#notaV22')) {
       var nota22 = document.createElement('div');
