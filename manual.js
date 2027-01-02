@@ -361,6 +361,15 @@
         '<b>Aparecem fogos no céu</b> 🎆 e ela fica <b>ainda mais feliz</b> comemorando ' +
         '💖✨ Tocou, abre o <b>Jogar</b> no seu planeta atual.',
         'Nos dois aparece seu progresso: <b>planeta, nível, dias seguidos</b> 🔥 e estrelas ⭐.',
+        'Também tem o widget grande <b>dois em um</b>: metade <b>Estudar</b> e metade ' +
+        '<b>Jogar</b> no mesmo widget — toca na metade que você quer.',
+        '<b>As cores da borda:</b> 🟢 <b>verde</b> é o normal — a Luna só na imagem, ' +
+        'sem frases, porque você mexeu faz pouco tempo (ou já fez hoje, com fogos 🎆). ' +
+        '🟡 <b>Amarela</b> depois de <b>8 horas</b> sem estudar ou jogar: aí aparecem as ' +
+        'frases convidando — “<b>Vamos estudar o universo!</b>”, “<b>Ainda dá tempo!</b>”, ' +
+        '“<b>Não deixa para amanhã!</b>”, “<b>Vamos brincar!</b>”. ' +
+        '🔴 <b>Vermelha</b> depois de <b>12 horas</b> sem mexer: a Luna manda ' +
+        '<b>várias frases alternando</b>, chamando você — sempre alegre, nunca triste 💜',
         '<b>Como colocar:</b> segura o dedo num espaço vazio da tela inicial, toca em ' +
         '<b>Widgets</b>, procura <b>Universo Incontrolável</b> e <b>arrasta</b> o Estudar ' +
         'e o Jogar para onde quiser. Se não aparecer, atualiza o aplicativo pelo sininho 🔔.'

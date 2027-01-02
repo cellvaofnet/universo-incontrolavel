@@ -3,6 +3,9 @@
    chamando; fez a ação hoje (estudou/jogou), Luna ainda mais feliz
    comemorando no widget. Aqui também se guarda o dia em que jogou
    (entrou num planeta/fase/voo) e a sequência de dias jogando.
+   v21 (Oliver 21h30): guarda o instante em que estudou/jogou pela
+   última vez; antes de 8 horas sem mexer o widget mostra só as
+   imagens, e a partir de 8 horas aparecem as frases convidando.
    Manda o progresso guardado neste aparelho para os widgets da tela
    inicial (ponte AndroidWidgets do aplicativo) e abre Estudos/Jogar
    quando o toque vem do widget (?abrir=estudos|jogar). Sem internet
@@ -30,11 +33,34 @@
   function jogoStats() { return json(CHAVE_JOGO); }
   function marcarJogou() {
     var st = jogoStats(), hoje = hojeStr();
-    if (st.ultimoDia === hoje) return;
+    st.ultimoMomento = Date.now();
+    if (st.ultimoDia === hoje) {
+      try { localStorage.setItem(CHAVE_JOGO, JSON.stringify(st)); } catch (e) {}
+      enviar();
+      return;
+    }
     st.sequencia = (st.ultimoDia === ontemStr() ? (st.sequencia || 0) + 1 : 1);
     st.ultimoDia = hoje;
     try { localStorage.setItem(CHAVE_JOGO, JSON.stringify(st)); } catch (e) {}
     enviar();
+  }
+  // Último instante estudando: quando o total de respostas aumenta.
+  var CHAVE_ESTUDO = 'universo-widget-estudar';
+  function momentoEstudo(stats) {
+    var st = json(CHAVE_ESTUDO);
+    var respondidas = stats.answered || 0;
+    if (st.respondidas === undefined) {
+      st.respondidas = respondidas;
+      // Já estudou antes desta versão: sem hora certa, fica 0 e o
+      // widget usa a data; da próxima resposta em diante, hora exata.
+      st.ultimoMomento = st.ultimoMomento || 0;
+      try { localStorage.setItem(CHAVE_ESTUDO, JSON.stringify(st)); } catch (e) {}
+    } else if (respondidas > st.respondidas) {
+      st.respondidas = respondidas;
+      st.ultimoMomento = Date.now();
+      try { localStorage.setItem(CHAVE_ESTUDO, JSON.stringify(st)); } catch (e) {}
+    }
+    return st.ultimoMomento || 0;
   }
   function enviar() {
     if (!window.AndroidWidgets || !window.AndroidWidgets.save) return;
@@ -52,7 +78,9 @@
       respondidas: stats.answered || 0,
       ultimoJogo: jogo.ultimoDia || '',
       jogouHoje: jogo.ultimoDia === hojeStr() ? 1 : 0,
-      sequenciaJogo: jogo.sequencia || 0
+      sequenciaJogo: jogo.sequencia || 0,
+      ultimoEstudoMomento: momentoEstudo(stats),
+      ultimoJogoMomento: jogo.ultimoMomento || 0
     };
     var texto = JSON.stringify(dados);
     if (texto === ultimo) return;

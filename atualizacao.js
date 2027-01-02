@@ -1,4 +1,16 @@
-/* Universo Incontrolável — atualização pelo sininho (Oliver, 01/01/2027) v18.
+/* Universo Incontrolável — atualização pelo sininho (Oliver, 01/01/2027) v21.
+   Novidade v20 (pedido de Oliver 21h28): widget dois em um grande,
+   além dos dois separados — "Universo Incontrolável — Estudar e
+   Jogar": metade Estudar abre os Estudos, metade Jogar abre o
+   Jogar no planeta atual, Luna alegre nas duas, frases dele e
+   fogos no céu depois de estudar/jogar. Precisa atualizar o
+   aplicativo pelo sininho para o widget novo aparecer na lista.
+   Correção v19 (relato Oliver 21h20: ícone não mudou e widget não
+   apareceu na lista): widgets exportados e com nome Universo na
+   frente, download único pelo endereço certo (antes baixava duas
+   vezes, uma pelo /baixar de convidado), arquivo com nome v19 para
+   não confundir com APK antigo nos Downloads, e versão instalada
+   mostrada no painel para conferir.
    Novidade v18 (pedido de Oliver 21h04): ícone do aplicativo um
    pouquinho maior — Luna e Sirius maiores na tela inicial, sem
    cortar ninguém (presilha de pêssego e coleira roxa inteiras).
@@ -88,7 +100,7 @@
   var CHAVE_CODIGO = 'universo-oliver-codigo';
   // Pontinho do sininho (v12): identidade da novidade de conteúdo atual
   // e onde fica guardado, neste aparelho, o que já foi visto.
-  var NOVIDADE_CONTEUDO = 'v18-icone-maior';
+  var NOVIDADE_CONTEUDO = 'v21-widget-frases-8-horas';
   var CHAVE_NOVIDADE_VISTA = 'universo-incontrolavel-novidade-vista';
   var CHAVE_APP_VISTO = 'universo-incontrolavel-app-atualizacao-vista';
   var CHAVE_VISTO_ANTIGO = 'universo-em-rede-updates-seen-v16'; // pontinho antigo do jogo
@@ -454,6 +466,56 @@
         'maior aparece na tela inicial do celular.</div>';
       caixa.parentNode.insertBefore(notaI18, caixa.nextSibling);
     }
+    if (!dialogo.querySelector('#notaV19')) {
+      var nota19 = document.createElement('div');
+      nota19.id = 'notaV19';
+      nota19.style.cssText = 'margin:0 0 14px;padding:14px;border-radius:18px;' +
+        'background:rgba(52,211,153,.16);border:2px solid rgba(52,211,153,.55);' +
+        'font-weight:700;line-height:1.45';
+      nota19.innerHTML = '<div style="font-size:17px;font-weight:900">📱 Widgets e ícone novo — atualização corrigida</div>' +
+        '<div style="margin-top:4px">Toca em <b>Atualizar agora</b>, espera baixar, toca no ' +
+        '<b>aviso de download</b> e em <b>Instalar</b> até aparecer <b>Concluído</b>. ' +
+        'Depois abre o jogo uma vez. Aí segura um espaço vazio da tela inicial, toca em ' +
+        '<b>Widgets</b> e procura <b>Universo Incontrolável — Estudar</b> e ' +
+        '<b>Universo Incontrolável — Jogar</b>.</div>';
+      caixa.parentNode.insertBefore(nota19, caixa.nextSibling);
+    }
+    if (!dialogo.querySelector('#notaV20')) {
+      var nota20 = document.createElement('div');
+      nota20.id = 'notaV20';
+      nota20.style.cssText = 'margin:0 0 14px;padding:14px;border-radius:18px;' +
+        'background:rgba(167,139,250,.18);border:2px solid rgba(167,139,250,.55);' +
+        'font-weight:700;line-height:1.45';
+      nota20.innerHTML = '<div style="font-size:17px;font-weight:900">📱 Widget dois em um: Estudar e Jogar 🎆</div>' +
+        '<div style="margin-top:4px">Como você pediu, agora tem um <b>widget grande ' +
+        'dois em um</b>, além dos dois separados: <b>Universo Incontrolável — Estudar e Jogar</b>. ' +
+        'A <b>metade Estudar</b> (“Vamos estudar o universo!”) abre os <b>Estudos</b> e a ' +
+        '<b>metade Jogar</b> (“Vamos brincar!” com o jogo do seu planeta) abre o <b>Jogar</b>. ' +
+        'A Luna chama alegre nas duas — <b>ainda dá tempo, não deixa para amanhã!</b> — e ' +
+        'depois de estudar ou jogar <b>aparecem fogos no céu</b> 🎆💖 ' +
+        '<b>Atualiza o aplicativo aqui no sininho</b>, instala até <b>Concluído</b>, abre o jogo ' +
+        'uma vez, depois segura um espaço vazio da tela inicial, toca em <b>Widgets</b> e ' +
+        '<b>arrasta</b> o dois em um para a tela.</div>';
+      caixa.parentNode.insertBefore(nota20, caixa.nextSibling);
+    }
+    if (!dialogo.querySelector('#notaV21')) {
+      var nota21 = document.createElement('div');
+      nota21.id = 'notaV21';
+      nota21.style.cssText = 'margin:0 0 14px;padding:14px;border-radius:18px;' +
+        'background:rgba(96,165,250,.16);border:2px solid rgba(96,165,250,.55);' +
+        'font-weight:700;line-height:1.45';
+      nota21.innerHTML = '<div style="font-size:17px;font-weight:900">📱 Widgets com borda verde, amarela e vermelha</div>' +
+        '<div style="margin-top:4px">Como você pediu: 🟢 <b>borda verde</b> é o normal — ' +
+        '<b>antes de 8 horas</b> sem a criança mexer, os widgets mostram <b>só as imagens</b> ' +
+        'da Luna e da Sirius, sem frases. 🟡 <b>Borda amarela a partir de 8 horas</b> sem ' +
+        'estudar ou jogar: aparecem as frases convidando — “<b>Vamos estudar o universo!</b>”, ' +
+        '“<b>Ainda dá tempo!</b>”, “<b>Não deixa para amanhã!</b>” e “<b>Vamos brincar!</b>” ' +
+        'com o jogo do planeta. 🔴 <b>Borda vermelha a partir de 12 horas</b> sem mexer: ' +
+        'a Luna manda <b>várias frases alternando</b>, chamando — sempre alegre 💜 ' +
+        'Estudou ou jogou hoje: borda verde, <b>Luna mais feliz com fogos no céu</b> 🎆💖 ' +
+        '<b>Atualiza o aplicativo aqui no sininho</b> e instala até <b>Concluído</b>.</div>';
+      caixa.parentNode.insertBefore(nota21, caixa.nextSibling);
+    }
     arrumarPainel(dialogo);
   }
 
@@ -464,7 +526,7 @@
       }).join('');
       return (semTitulo ? '' :
         '<div style="font-size:18px;font-weight:900">⬆️ Tem atualização do aplicativo</div>' +
-        '<div style="margin-top:4px">Versão nova: ' + alvo.versionName + '. O jogo já abre ' +
+        '<div style="margin-top:4px">Versão nova: ' + alvo.versionName + ' (instalada agora: código ' + versaoInstalada() + '). O jogo já abre ' +
         'atualizado do servidor; isto aqui atualiza o aplicativo instalado.</div>') +
         (notas ? '<ul style="margin:8px 0 8px 18px;padding:0">' + notas + '</ul>' : '') +
         '<a id="appUpdateBtn" href="' + urlNavegador(ORIGEM + '/baixar') + '" ' +
@@ -481,26 +543,30 @@
       var btn = caixa.querySelector('#appUpdateBtn');
       var msg = caixa.querySelector('#appUpdateMsg');
       if (!btn) return;
-      // Link grande tocável de verdade: abre no navegador do celular e
-      // baixa, igual ao /baixar do chat. Nunca trava nem bloqueia o toque.
+      // v19: UM download só, pelo endereço certo. Antes o toque baixava
+      // pelo /baixar de convidado (AndroidApp.baixar) E abria o link do
+      // Oliver no navegador ao mesmo tempo — dois arquivos iguais nos
+      // Downloads e risco de instalar o antigo.
+      var urlCerta = ORIGEM + '/baixar';
       if (oliver && codigoGuardado()) {
         verificarCodigo(codigoGuardado()).then(function (r) {
           if (r.ok && r.j && r.j.ok) {
             tokenOliver = r.j.token;
-            btn.href = urlNavegador(ORIGEM + '/atualizar/oliver?t=' +
-              encodeURIComponent(tokenOliver));
+            urlCerta = ORIGEM + '/atualizar/oliver?t=' + encodeURIComponent(tokenOliver);
+            btn.href = urlNavegador(urlCerta);
           }
         }).catch(function () { /* fica o /baixar, que também instala */ });
       }
-      btn.addEventListener('click', function () {
+      btn.addEventListener('click', function (ev) {
         try {
           if (window.AndroidApp && window.AndroidApp.baixar) {
-            window.AndroidApp.baixar(ORIGEM + '/baixar');
+            ev.preventDefault(); // só o DownloadManager, sem abrir navegador junto
+            window.AndroidApp.baixar(urlCerta);
           }
         } catch (e) {}
-        if (msg) msg.innerHTML = 'Abrindo o navegador do celular para baixar. ' +
-          'Quando terminar, toca no aviso de download e em <b>Instalar</b>. ' +
-          'Se não abrir nada, toca no link direto aqui em cima.';
+        if (msg) msg.innerHTML = 'Baixando a atualização. Quando terminar, toca no ' +
+          '<b>aviso de download</b> e em <b>Instalar</b> até aparecer <b>Concluído</b>. ' +
+          'Depois abre o jogo uma vez para o ícone novo e os widgets aparecerem.';
       });
     }
     function htmlVerificar() {

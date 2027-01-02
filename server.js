@@ -19,12 +19,14 @@ const APK_OLIVER_ENC = path.join(__dirname, 'private', 'universo-oliver.apk.enc'
 const OLIVER_SALT = Buffer.from('9f37cb12da710fc0eb2241b154df8bf7', 'hex');
 const OLIVER_HASH = Buffer.from('accbb15a50f63372c870348d5b5c99c0f438de1e4f6538b50cd3e29b7a60f7e2', 'hex');
 const APP_VERSION = {
-  convidado: { versionCode: 15, versionName: '1.9', notas: [
-    'Ícone um pouquinho maior: Luna e Sirius maiores na tela inicial, sem cortar ninguém 💜',
-    'Atualiza aqui no sininho e o ícone maior aparece na tela inicial do celular.'] },
-  oliver: { versionCode: 16, versionName: '1.9-oliver', notas: [
-    'Ícone um pouquinho maior, como você pediu: Luna + Sirius maiores, Compartilhar e Teste como sempre 💜',
-    'Atualiza aqui no sininho e o ícone maior aparece na tela inicial do celular.'] },
+  convidado: { versionCode: 21, versionName: '2.2', notas: [
+    'Widgets com borda: verde normal, só as imagens da Luna e da Sirius 📱💜',
+    'Amarela a partir de 8 horas sem mexer, com frases convidando; vermelha a partir de 12 horas, várias frases chamando; fez hoje, fogos no céu 🎆',
+    'Depois de baixar, toca no aviso e em Instalar até aparecer Concluído.'] },
+  oliver: { versionCode: 22, versionName: '2.2-oliver', notas: [
+    'Widgets com borda: verde normal, só as imagens da Luna e da Sirius 📱💜',
+    'Amarela a partir de 8 horas sem mexer, com frases convidando; vermelha a partir de 12 horas, várias frases chamando; fez hoje, fogos no céu; Compartilhar e Teste como sempre 🎆',
+    'Depois de baixar, toca no aviso e em Instalar até aparecer Concluído.'] },
 };
 const tokensOliver = new Map(); // token -> validade (ms)
 let apkOliverClaro = null;      // APK decifrado em memória após código certo
@@ -185,7 +187,7 @@ const server = http.createServer(async (req, res) => {
       // Download retomável (Range) e HEAD, para o navegador do celular
       // não travar nem recomeçar do zero se a conexão cair.
       const cabecalhos = { 'Content-Type': MIME['.apk'],
-        'Content-Disposition': 'attachment; filename="universo-incontrolavel.apk"',
+        'Content-Disposition': 'attachment; filename="universo-incontrolavel-v21.apk"',
         'Accept-Ranges': 'bytes', 'Cache-Control': 'no-store',
         'X-Content-Type-Options': 'nosniff' };
       let inicio = 0, fim = tamanho - 1, status = 200;
