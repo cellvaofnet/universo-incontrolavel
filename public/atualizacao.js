@@ -108,7 +108,36 @@
   var CHAVE_CODIGO = 'universo-oliver-codigo';
   // Pontinho do sininho (v12): identidade da novidade de conteúdo atual
   // e onde fica guardado, neste aparelho, o que já foi visto.
-  var NOVIDADE_CONTEUDO = 'v30-luna-estudar-rosto-fino-presilha-pessego';
+  var NOVIDADE_CONTEUDO = 'v31-sininho-sempre-visivel';
+
+  // Correção 02/01/2027 (relato do Oliver: "o sino não está vindo",
+  // só no aparelho dele): a barra do topo era flex-wrap:nowrap e, na
+  // versão dele, Compartilhar + Teste a mais empurravam o sininho
+  // (e o combustível) para fora da tela em retrato. No convidado,
+  // sem esses dois botões, cabia. Agora a barra quebra em duas
+  // linhas quando não couber e o sininho fica sempre visível e
+  // tocável, sem depender de atualização pendente.
+  (function garantirSininhoVisivel() {
+    try {
+      var st = document.createElement('style');
+      st.id = 'sininho-sempre-visivel';
+      st.textContent =
+        '.topbar{flex-wrap:wrap!important;max-width:100%;box-sizing:border-box}' +
+        '.topbar>*{min-width:0}' +
+        '#updatesBtn{display:inline-flex!important;align-items:center;' +
+        'justify-content:center;visibility:visible!important;opacity:1!important;' +
+        'flex:0 0 auto!important;min-width:44px;min-height:44px;' +
+        'position:relative;z-index:31;pointer-events:auto!important}' +
+        '@media (orientation:portrait){' +
+        '.topbar{gap:5px!important;padding:6px!important}' +
+        '.topbar .sound-btn,.topbar .theme-btn,.topbar .test-btn,' +
+        '.topbar .app-btn{padding:5px 8px!important;font-size:13px!important;' +
+        'min-height:38px!important}' +
+        '.topbar .fuel-bar{flex:1 1 80px!important;min-width:70px!important}' +
+        '}';
+      (document.head || document.documentElement).appendChild(st);
+    } catch (e) {}
+  })();
   var CHAVE_NOVIDADE_VISTA = 'universo-incontrolavel-novidade-vista';
   var CHAVE_APP_VISTO = 'universo-incontrolavel-app-atualizacao-vista';
   var CHAVE_VISTO_ANTIGO = 'universo-em-rede-updates-seen-v16'; // pontinho antigo do jogo
@@ -348,7 +377,7 @@
       el.style.touchAction = 'pan-y';
     });
 
-    var titulo = document.getElementById('updates-title');
+    var titulo = (document.getElementById('updates-title') || document.getElementById('updatesTitle'));
     var cabecalho = titulo && titulo.parentElement;
     if (cabecalho && cabecalho !== dialogo) {
       cabecalho.style.position = 'sticky';
@@ -394,7 +423,7 @@
       'font-weight:700;line-height:1.45';
     // Caixa logo depois do cabeçalho, antes de qualquer nota: o botão
     // grande Atualizar/Verificar é a primeira coisa do painel (v7).
-    var titulo = document.getElementById('updates-title');
+    var titulo = (document.getElementById('updates-title') || document.getElementById('updatesTitle'));
     var cabecalho = titulo && titulo.parentElement;
     if (cabecalho && cabecalho.parentNode === dialogo) {
       dialogo.insertBefore(caixa, cabecalho.nextSibling);
@@ -765,7 +794,7 @@
     pendente = true;
     setTimeout(function () {
       pendente = false;
-      var titulo = document.getElementById('updates-title');
+      var titulo = (document.getElementById('updates-title') || document.getElementById('updatesTitle'));
       if (titulo) {
         marcarNovidadeVista(); // abriu o painel: pontinho apaga na hora (v12)
         var dialogo = titulo.closest('[role="dialog"]') || titulo.parentElement;
