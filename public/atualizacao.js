@@ -1,4 +1,16 @@
-/* Universo Incontrolável — atualização pelo sininho (Oliver, 01/01/2027) v16.
+/* Universo Incontrolável — atualização pelo sininho (Oliver, 01/01/2027) v18.
+   Novidade v18 (pedido de Oliver 21h04): ícone do aplicativo um
+   pouquinho maior — Luna e Sirius maiores na tela inicial, sem
+   cortar ninguém (presilha de pêssego e coleira roxa inteiras).
+   Precisa atualizar o aplicativo pelo sininho para o ícone maior
+   aparecer na tela inicial do celular.
+   Novidade v17 (pedido de Oliver 21h02): Manual reorganizado —
+   primeiro todos os avisos/explicações gerais, cada um fechado
+   com setinha ▶ (tocar abre, tocar de novo fecha): estudar para
+   abrir, níveis, prêmios, exercícios 5 opções, widgets, como
+   funciona o jogo inteiro, rede e sininho. Depois os planetas,
+   cada um também com setinha abrindo as explicações dele. Nada
+   de lista toda aberta.
    Novidade v16 (joinha de Oliver 20h55): ícone novo do aplicativo
    em 3D — Luna Violeta de rosto grande abraçada com a Sirius
    Pinscher laranja de coleira roxa, roupa original e presilha de
@@ -76,7 +88,7 @@
   var CHAVE_CODIGO = 'universo-oliver-codigo';
   // Pontinho do sininho (v12): identidade da novidade de conteúdo atual
   // e onde fica guardado, neste aparelho, o que já foi visto.
-  var NOVIDADE_CONTEUDO = 'v16-icone-3d-novo';
+  var NOVIDADE_CONTEUDO = 'v18-icone-maior';
   var CHAVE_NOVIDADE_VISTA = 'universo-incontrolavel-novidade-vista';
   var CHAVE_APP_VISTO = 'universo-incontrolavel-app-atualizacao-vista';
   var CHAVE_VISTO_ANTIGO = 'universo-em-rede-updates-seen-v16'; // pontinho antigo do jogo
@@ -414,6 +426,33 @@
         '<b>Atualiza o aplicativo aqui no sininho</b> e o ícone novo aparece ' +
         'na tela inicial do celular.</div>';
       caixa.parentNode.insertBefore(notaI, caixa.nextSibling);
+    }
+    if (!dialogo.querySelector('#notaManualV17')) {
+      var notaM = document.createElement('div');
+      notaM.id = 'notaManualV17';
+      notaM.style.cssText = 'margin:0 0 14px;padding:14px;border-radius:18px;' +
+        'background:rgba(56,189,248,.16);border:2px solid rgba(56,189,248,.55);' +
+        'font-weight:700;line-height:1.45';
+      notaM.innerHTML = '<div style="font-size:17px;font-weight:900">📖 Manual arrumadinho, com setinhas ▶</div>' +
+        '<div style="margin-top:4px">O <b>Manual</b> ficou limpinho: primeiro vêm ' +
+        'todos os <b>avisos</b> — estudar para abrir, níveis, prêmios, exercícios, ' +
+        'widgets, rede e sininho — cada um <b>fechado com setinha</b>: tocou, abre; ' +
+        'tocou de novo, fecha. Depois vêm os <b>planetas</b>, também com setinha. ' +
+        'Nada de lista toda aberta!</div>';
+      caixa.parentNode.insertBefore(notaM, caixa.nextSibling);
+    }
+    if (!dialogo.querySelector('#notaIconeV18')) {
+      var notaI18 = document.createElement('div');
+      notaI18.id = 'notaIconeV18';
+      notaI18.style.cssText = 'margin:0 0 14px;padding:14px;border-radius:18px;' +
+        'background:rgba(192,132,252,.18);border:2px solid rgba(192,132,252,.55);' +
+        'font-weight:700;line-height:1.45';
+      notaI18.innerHTML = '<div style="font-size:17px;font-weight:900">💜 Ícone um pouquinho maior</div>' +
+        '<div style="margin-top:4px">Como você pediu, o <b>ícone ficou um pouquinho ' +
+        'maior</b>: a <b>Luna</b> e a <b>Sirius</b> maiores na tela inicial, sem ' +
+        'cortar ninguém. <b>Atualiza o aplicativo aqui no sininho</b> e o ícone ' +
+        'maior aparece na tela inicial do celular.</div>';
+      caixa.parentNode.insertBefore(notaI18, caixa.nextSibling);
     }
     arrumarPainel(dialogo);
   }

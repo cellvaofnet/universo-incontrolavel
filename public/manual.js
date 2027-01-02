@@ -1,11 +1,13 @@
 /* Universo Incontrolável — Manual (pedido de Oliver, 01/01/2027 19h53).
    Botão "📖 Manual" na primeira tela, para todos (convidado e Oliver).
-   Logo no início (pedido de Oliver 19h59): tem que estudar para
-   abrir, os níveis e os prêmios do fim de Plutão. Depois, os
-   planetas na ordem da viagem; cada um abre sua página explicando,
-   claro/simples/direto, o planeta, o jogo dele, como jogar e as
-   funcionalidades. Planeta ainda não pronto diz "em construção,
-   vem aí", sem inventar jogo pronto. */
+   Reorganizado na v17 (pedido de Oliver 21h02): primeiro todos os
+   avisos/explicações gerais, cada um fechado com setinha ▶ — tocar
+   abre, tocar de novo fecha — para não ficar toda aquela lista
+   aberta. Depois os planetas na ordem da viagem, também cada um
+   com setinha, abrindo as explicações dele: claro/simples/direto,
+   o planeta, o jogo dele, como jogar e as funcionalidades.
+   Planeta ainda não pronto diz "em construção, vem aí", sem
+   inventar jogo pronto. */
 (function () {
   'use strict';
 
@@ -222,19 +224,69 @@
       'touch-action:pan-y;padding:16px 14px 28px;box-sizing:border-box');
   }
 
-  function caixaInicio(titulo, fundo, borda, paragrafos) {
+  // Item fechado com setinha ▶ (pedido de Oliver 21h02): tocar abre,
+  // tocar de novo fecha. Nada nasce aberto — a tela fica limpa e a
+  // pessoa abre só o que quer ler.
+  function acordeao(titulo, fundo, borda, subtitulo, preencher) {
     var caixa = el('div',
-      'max-width:720px;margin:0 auto 14px;padding:16px;border-radius:24px;' +
+      'max-width:720px;margin:0 auto 12px;border-radius:24px;overflow:hidden;' +
       'background:' + fundo + ';border:3px solid ' + borda);
-    caixa.appendChild(el('div',
-      'font-size:20px;font-weight:900;line-height:1.3;margin-bottom:8px', titulo));
+    var cab = el('button',
+      'display:flex;align-items:center;gap:10px;width:100%;min-height:60px;' +
+      'box-sizing:border-box;padding:14px 16px;border:0;background:transparent;' +
+      'color:#fff;text-align:left;cursor:pointer;font-family:inherit');
+    cab.type = 'button';
+    cab.setAttribute('aria-expanded', 'false');
+    cab.setAttribute('aria-label', titulo + '. Toque para abrir ou fechar.');
+    var textos = el('span', 'flex:1;min-width:0');
+    textos.appendChild(el('span',
+      'display:block;font-size:19px;font-weight:900;line-height:1.3', titulo));
+    if (subtitulo) {
+      textos.appendChild(el('span',
+        'display:block;font-size:14px;font-weight:800;color:#ffd94d;line-height:1.3',
+        subtitulo));
+    }
+    var setinha = el('span',
+      'flex:0 0 auto;width:40px;height:40px;border-radius:50%;' +
+      'background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.4);' +
+      'font-size:17px;font-weight:900;line-height:36px;text-align:center', '▶');
+    setinha.setAttribute('aria-hidden', 'true');
+    cab.appendChild(textos);
+    cab.appendChild(setinha);
+    var conteudo = el('div', 'display:none;padding:2px 16px 16px');
+    conteudo.style.display = 'none'; // fechado: só o nome com a setinha
+    preencher(conteudo);
+    var aberto = false;
+    cab.addEventListener('click', function () {
+      aberto = !aberto;
+      conteudo.style.display = aberto ? 'block' : 'none';
+      setinha.textContent = aberto ? '▼' : '▶';
+      cab.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+    });
+    caixa.appendChild(cab);
+    caixa.appendChild(conteudo);
+    return caixa;
+  }
+
+  function paragrafosEm(caixa, paragrafos) {
     paragrafos.forEach(function (texto) {
       var p = el('p',
         'margin:6px 0;font-size:16.5px;font-weight:700;line-height:1.55');
       p.innerHTML = texto;
       caixa.appendChild(p);
     });
-    return caixa;
+  }
+
+  function aviso(titulo, fundo, borda, paragrafos) {
+    return acordeao(titulo, fundo, borda, null, function (conteudo) {
+      paragrafosEm(conteudo, paragrafos);
+    });
+  }
+
+  function rotuloSecao(texto) {
+    return el('div',
+      'max-width:720px;margin:22px auto 12px;font-size:21px;' +
+      'font-weight:900;line-height:1.3', texto);
   }
 
   function mostrarLista() {
@@ -242,23 +294,25 @@
     overlay.appendChild(cabecalho('📖 Manual do jogo', fechar));
     var corpo = corpoRolavel();
 
-    // Logo no início, antes dos planetas (pedido de Oliver 19h59):
-    // estudar para abrir, os níveis e os prêmios.
-    corpo.appendChild(caixaInicio(
+    // Pedido de Oliver 21h02: todos os avisos primeiro, cada um
+    // fechado com setinha; depois os planetas, também com setinha.
+
+    corpo.appendChild(rotuloSecao('📢 Avisos e explicações'));
+
+    corpo.appendChild(aviso(
       '📚 Primeiro estuda, depois abre o jogo!',
       'rgba(56,189,248,.16)', 'rgba(56,189,248,.55)', [
         'Neste jogo, <b>tem que estudar para abrir</b> cada planeta. É assim:',
-        '<b>1.</b> Escolha o seu <b>nível</b> (logo abaixo a gente explica).',
+        '<b>1.</b> Escolha o seu <b>nível</b> (na setinha dos níveis a gente explica).',
         '<b>2.</b> Leia o <b>estudo</b> do planeta — ou toque no botão de ouvir e a Luna lê para você.',
         '<b>3.</b> Responda as <b>5 perguntas</b> daquele planeta, <b>sem ajuda</b>. ' +
-        'Cada pergunta tem <b>5 opções</b> (A, B, C, D e E) e só uma é a certa. ' +
         'No nível Ajudante, você pode ouvir a pergunta; a resposta é sua!',
         '<b>4.</b> Passou? <b>Abre o jogo daquele planeta</b>, direto do exercício para a brincadeira. 🎮',
         'Terminou o jogo do planeta? Aí abre o <b>estudo do próximo</b>. ' +
         'Os planetas ficam com <b>cadeadinho 🔒 em sequência</b>: no começo só o Sol está aberto, ' +
         'e um vai abrindo o outro, até Plutão.'
       ]));
-    corpo.appendChild(caixaInicio(
+    corpo.appendChild(aviso(
       '🎚️ Os níveis: Ajudante, Físico e Astronauta',
       'rgba(167,139,250,.16)', 'rgba(167,139,250,.55)', [
         'O que muda de um nível para o outro é a <b>dificuldade das perguntas</b>:',
@@ -268,7 +322,7 @@
         'Você <b>escolhe o nível antes dos planetas</b>. Se mudar de nível, ' +
         'a viagem <b>volta ao começo</b>, lá no Sol, para fazer tudo no nível novo.'
       ]));
-    corpo.appendChild(caixaInicio(
+    corpo.appendChild(aviso(
       '🏆 Os prêmios no fim de Plutão',
       'rgba(255,217,77,.16)', 'rgba(255,217,77,.6)', [
         'Quem terminar a viagem inteira, até o fim de <b>Plutão</b>, ganha prêmio ' +
@@ -280,8 +334,18 @@
         'Plutão ainda está em construção 🚧, então os prêmios estão guardados para quando ele ficar pronto. ' +
         'A prévia da premiação só aparece no <b>modo Teste do Oliver</b>.'
       ]));
-
-    corpo.appendChild(caixaInicio(
+    corpo.appendChild(aviso(
+      '📝 Os exercícios: 5 opções',
+      'rgba(56,189,248,.16)', 'rgba(56,189,248,.55)', [
+        'São <b>5 perguntas</b> por planeta, no nível que você escolheu.',
+        'Cada pergunta tem <b>5 opções</b> (A, B, C, D e E) e <b>só uma é a certa</b>.',
+        'Responda <b>sem ajuda</b>: no nível Ajudante você pode <b>ouvir a pergunta</b>, ' +
+        'mas a resposta é sua!',
+        '🟡 No <b>Físico (médio)</b>, as perguntas pedem pensar, juntar as pistas do estudo e fazer continhas.',
+        '🔴 No <b>Astronauta (difícil)</b>, é raciocínio em dois passos, como missão espacial.',
+        'Passou nas perguntas? <b>Abre o jogo daquele planeta</b>, direto do exercício. 🎮'
+      ]));
+    corpo.appendChild(aviso(
       '📱 Widgets na tela inicial do celular',
       'rgba(52,211,153,.16)', 'rgba(52,211,153,.55)', [
         'Dá para colocar a Luna na <b>tela inicial</b> do celular, com dois widgets:',
@@ -301,77 +365,55 @@
         '<b>Widgets</b>, procura <b>Universo Incontrolável</b> e <b>arrasta</b> o Estudar ' +
         'e o Jogar para onde quiser. Se não aparecer, atualiza o aplicativo pelo sininho 🔔.'
       ]));
-    var intro = el('p',
-      'margin:0 auto 14px;max-width:720px;font-size:17px;font-weight:700;line-height:1.5',
-      'Agora toque num planeta para saber o que ele é, como é o jogo dele e como jogar. ' +
-      'A viagem vai do Sol até Plutão, e termina no Planeta Brilho! 🚀');
-    corpo.appendChild(intro);
+    corpo.appendChild(aviso(
+      '⭐ Como funciona o jogo inteiro',
+      'rgba(255,255,255,.08)', 'rgba(255,255,255,.35)', [
+        '📚 <b>Estudos primeiro:</b> tem que estudar e passar nas 5 perguntas ' +
+        'para abrir o jogo de cada planeta.',
+        '✈️ <b>Voo de nave:</b> antes das fases, você voa até o planeta, ' +
+        'passa pelos anéis e pousa. Quanto mais longe do Sol, mais longa a viagem.',
+        '⏸ <b>Pausa:</b> toque no meio da tela para pausar ' +
+        '(em Mercúrio o toque é a mira, então use o botão ⏸).',
+        '💾 <b>Guardado:</b> seu nome, sua foto e seus pontos ficam ' +
+        'guardados neste celular.'
+      ]));
+    corpo.appendChild(aviso(
+      '🌐 Jogar em rede com amigos',
+      'rgba(167,139,250,.16)', 'rgba(167,139,250,.55)', [
+        'Dá para jogar <b>em rede</b>: até <b>4 pessoas</b>, cada uma no seu celular, ' +
+        'de casas separadas.',
+        'Uma pessoa toca em <b>Criar minha sala</b> e manda o <b>convite</b>; ' +
+        'as outras entram com o <b>código</b> da sala.',
+        'Cada um escolhe sua personagem — pode até repetir, até quatro Lunas! 💜'
+      ]));
+    corpo.appendChild(aviso(
+      '🔔 O sininho de novidades',
+      'rgba(255,217,77,.16)', 'rgba(255,217,77,.6)', [
+        'O <b>sininho 🔔</b> fica no topo da primeira tela: é lá que chegam as ' +
+        '<b>novidades</b> e as <b>atualizações</b> do jogo.',
+        'Apareceu um <b>pontinho vermelho</b>? Tem novidade! Abre o sininho, lê, ' +
+        'e o pontinho <b>some</b>.',
+        'Planeta novo entra pelo sininho, sem baixar nada. Só quando muda o ' +
+        'aplicativo — tipo ícone novo ou widget novo — é que o sininho pede ' +
+        'para <b>atualizar e instalar</b>.'
+      ]));
 
-    var grade = el('div',
-      'display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));' +
-      'gap:12px;max-width:720px;margin:0 auto');
+    corpo.appendChild(rotuloSecao('🪐 Os planetas'));
+
     CORPOS.forEach(function (c) {
-      var btn = el('button',
-        'min-height:92px;padding:14px 10px;border:3px solid rgba(255,255,255,.3);' +
-        'border-radius:24px;background:linear-gradient(180deg,' + c.cor + '33,#141b4d);' +
-        'color:#fff;font-size:19px;font-weight:900;line-height:1.25;cursor:pointer;' +
-        'box-shadow:0 6px 0 rgba(0,0,0,.3)');
-      btn.type = 'button';
-      btn.setAttribute('aria-label', 'Manual de ' + c.nome + (c.pronto ? '' : ', em construção'));
-      btn.appendChild(el('span', 'display:block;font-size:34px;line-height:1.1', c.emoji));
-      btn.appendChild(el('span', 'display:block', c.nome));
-      if (!c.pronto) {
-        btn.appendChild(el('span',
-          'display:block;font-size:13px;font-weight:800;color:#ffd94d',
-          'em construção 🚧'));
-      }
-      btn.addEventListener('click', function () { mostrarPlaneta(c); });
-      grade.appendChild(btn);
+      corpo.appendChild(acordeao(
+        c.emoji + ' ' + c.nome,
+        'linear-gradient(180deg,' + c.cor + '33,#141b4d)',
+        'rgba(255,255,255,.3)',
+        c.pronto ? null : 'em construção 🚧',
+        function (conteudo) { conteudoPlaneta(c, conteudo); }));
     });
-    corpo.appendChild(grade);
 
-    var geral = el('div',
-      'max-width:720px;margin:18px auto 0;padding:16px;border-radius:24px;' +
-      'background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);' +
-      'font-size:16px;font-weight:700;line-height:1.55');
-    geral.innerHTML =
-      '<div style="font-size:19px;font-weight:900;margin-bottom:8px">⭐ Como funciona o jogo inteiro</div>' +
-      '<p style="margin:6px 0">📚 <b>Estudos primeiro:</b> como está explicado lá em cima, ' +
-      'tem que estudar e passar nas 5 perguntas para abrir o jogo de cada planeta.</p>' +
-      '<p style="margin:6px 0">✈️ <b>Voo de nave:</b> antes das fases, você voa até o planeta, ' +
-      'passa pelos anéis e pousa. Quanto mais longe do Sol, mais longa a viagem.</p>' +
-      '<p style="margin:6px 0">🌐 <b>Em rede:</b> até 4 pessoas, cada uma no seu celular, ' +
-      'de casas separadas. Uma cria a sala e manda o convite; as outras entram com o código.</p>' +
-      '<p style="margin:6px 0">⏸ <b>Pausa:</b> toque no meio da tela para pausar ' +
-      '(em Mercúrio o toque é a mira, então use o botão ⏸).</p>' +
-      '<p style="margin:6px 0">💾 <b>Guardado:</b> seu nome, sua foto e seus pontos ficam ' +
-      'guardados neste celular.</p>' +
-      '<p style="margin:6px 0">🔔 <b>Sininho:</b> é lá que chegam as novidades e as ' +
-      'atualizações do jogo.</p>';
-    corpo.appendChild(geral);
     overlay.appendChild(corpo);
     corpo.scrollTop = 0;
   }
 
-  function secao(titulo, itens) {
-    var caixa = el('div',
-      'margin:0 0 14px;padding:16px;border-radius:24px;' +
-      'background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18)');
-    caixa.appendChild(el('div',
-      'font-size:19px;font-weight:900;margin-bottom:8px', titulo));
-    itens.forEach(function (texto) {
-      caixa.appendChild(el('p',
-        'margin:6px 0;font-size:16.5px;font-weight:700;line-height:1.55', texto));
-    });
-    return caixa;
-  }
-
-  function mostrarPlaneta(c) {
-    overlay.innerHTML = '';
-    overlay.appendChild(cabecalho(c.emoji + ' ' + c.nome, mostrarLista));
-    var corpo = corpoRolavel();
-    var dentro = el('div', 'max-width:720px;margin:0 auto');
-
+  function conteudoPlaneta(c, dentro) {
     if (!c.pronto) {
       dentro.appendChild(el('div',
         'margin:0 0 14px;padding:14px;border-radius:24px;text-align:center;' +
@@ -395,9 +437,19 @@
         '🌐 Dá para jogar em rede com até 4 pessoas, cada uma no seu celular.'
       ]));
     }
-    corpo.appendChild(dentro);
-    overlay.appendChild(corpo);
-    corpo.scrollTop = 0;
+  }
+
+  function secao(titulo, itens) {
+    var caixa = el('div',
+      'margin:0 0 14px;padding:16px;border-radius:24px;' +
+      'background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18)');
+    caixa.appendChild(el('div',
+      'font-size:19px;font-weight:900;margin-bottom:8px', titulo));
+    itens.forEach(function (texto) {
+      caixa.appendChild(el('p',
+        'margin:6px 0;font-size:16.5px;font-weight:700;line-height:1.55', texto));
+    });
+    return caixa;
   }
 
   // ---------- botão na primeira tela ----------

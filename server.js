@@ -19,12 +19,12 @@ const APK_OLIVER_ENC = path.join(__dirname, 'private', 'universo-oliver.apk.enc'
 const OLIVER_SALT = Buffer.from('9f37cb12da710fc0eb2241b154df8bf7', 'hex');
 const OLIVER_HASH = Buffer.from('accbb15a50f63372c870348d5b5c99c0f438de1e4f6538b50cd3e29b7a60f7e2', 'hex');
 const APP_VERSION = {
-  convidado: { versionCode: 13, versionName: '1.8', notas: [
-    'Ícone novo em 3D: Luna Violeta de rosto grande abraçada com a Sirius Pinscher de coleira roxa 💜',
-    'Atualiza aqui no sininho e o ícone novo aparece na tela inicial do celular.'] },
-  oliver: { versionCode: 14, versionName: '1.8-oliver', notas: [
-    'Ícone novo em 3D aprovado: Luna + Sirius Pinscher, com Compartilhar e Teste como sempre 💜',
-    'Atualiza aqui no sininho e o ícone novo aparece na tela inicial do celular.'] },
+  convidado: { versionCode: 15, versionName: '1.9', notas: [
+    'Ícone um pouquinho maior: Luna e Sirius maiores na tela inicial, sem cortar ninguém 💜',
+    'Atualiza aqui no sininho e o ícone maior aparece na tela inicial do celular.'] },
+  oliver: { versionCode: 16, versionName: '1.9-oliver', notas: [
+    'Ícone um pouquinho maior, como você pediu: Luna + Sirius maiores, Compartilhar e Teste como sempre 💜',
+    'Atualiza aqui no sininho e o ícone maior aparece na tela inicial do celular.'] },
 };
 const tokensOliver = new Map(); // token -> validade (ms)
 let apkOliverClaro = null;      // APK decifrado em memória após código certo
