@@ -1,4 +1,12 @@
-/* Universo Incontrolável — atualização pelo sininho (Oliver, 01/01/2027) v21.
+/* Universo Incontrolável — atualização pelo sininho (Oliver, 01/01/2027) v22.
+   Correção v22 (Oliver 01/01 22h09, fotos: todas as telas sem
+   cadeado): cadeadinhos em sequência nos Estudos e no Jogar —
+   só o Estudo do Sol aberto; passou nas 5 perguntas, abre o jogo
+   do planeta; jogou até o fim, abre o Estudo do próximo. Tocar
+   no cadeadinho explica. No Teste do Oliver continua tudo aberto.
+   E saiu a segunda tela do Jogar (escolher nível): o nível é só
+   dos exercícios, Jogar vai direto para os planetas. Estudos
+   mantém escolher o nível antes.
    Novidade v20 (pedido de Oliver 21h28): widget dois em um grande,
    além dos dois separados — "Universo Incontrolável — Estudar e
    Jogar": metade Estudar abre os Estudos, metade Jogar abre o
@@ -100,7 +108,7 @@
   var CHAVE_CODIGO = 'universo-oliver-codigo';
   // Pontinho do sininho (v12): identidade da novidade de conteúdo atual
   // e onde fica guardado, neste aparelho, o que já foi visto.
-  var NOVIDADE_CONTEUDO = 'v21-widget-frases-8-horas';
+  var NOVIDADE_CONTEUDO = 'v22-cadeadinhos-sem-nivel-jogar';
   var CHAVE_NOVIDADE_VISTA = 'universo-incontrolavel-novidade-vista';
   var CHAVE_APP_VISTO = 'universo-incontrolavel-app-atualizacao-vista';
   var CHAVE_VISTO_ANTIGO = 'universo-em-rede-updates-seen-v16'; // pontinho antigo do jogo
@@ -497,6 +505,22 @@
         'uma vez, depois segura um espaço vazio da tela inicial, toca em <b>Widgets</b> e ' +
         '<b>arrasta</b> o dois em um para a tela.</div>';
       caixa.parentNode.insertBefore(nota20, caixa.nextSibling);
+    }
+    if (!dialogo.querySelector('#notaV22')) {
+      var nota22 = document.createElement('div');
+      nota22.id = 'notaV22';
+      nota22.style.cssText = 'margin:0 0 14px;padding:14px;border-radius:18px;' +
+        'background:rgba(52,211,153,.16);border:2px solid rgba(52,211,153,.55);' +
+        'font-weight:700;line-height:1.45';
+      nota22.innerHTML = '<div style="font-size:17px;font-weight:900">🔒 Cadeadinhos em sequência</div>' +
+        '<div style="margin-top:4px">Como você pediu: nos <b>Estudos</b> e no <b>Jogar</b>, ' +
+        'os planetas voltaram com <b>cadeadinho 🔒 em sequência</b> — no começo <b>só o ' +
+        'Estudo do Sol está aberto</b>. Passou nas <b>5 perguntas</b>, abre o <b>jogo daquele ' +
+        'planeta</b>; jogou até o fim, abre o <b>Estudo do próximo</b>. Tocar num cadeadinho ' +
+        'explica o que falta. No seu <b>🧪 Teste</b> continua <b>tudo aberto</b>. ' +
+        'E saiu a <b>segunda tela do Jogar</b> (escolher nível): o nível é só dos exercícios, ' +
+        'então <b>Jogar vai direto para os planetas</b>. Nos Estudos, escolher o nível continua.</div>';
+      caixa.parentNode.insertBefore(nota22, caixa.nextSibling);
     }
     if (!dialogo.querySelector('#notaV21')) {
       var nota21 = document.createElement('div');

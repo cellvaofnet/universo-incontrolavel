@@ -319,7 +319,7 @@
         '🟢 <b>Ajudante (fácil)</b> — perguntas fáceis, para começar a viagem.',
         '🟡 <b>Físico (médio)</b> — perguntas médias de verdade: tem que pensar, juntar as pistas do estudo e fazer continhas.',
         '🔴 <b>Astronauta (difícil)</b> — perguntas difíceis de verdade: raciocínio em dois passos, como missão espacial.',
-        'Você <b>escolhe o nível antes dos planetas</b>. Se mudar de nível, ' +
+        'Nos <b>Estudos</b>, você <b>escolhe o nível antes dos planetas</b>. No <b>Jogar</b> não tem tela de nível: vai direto para os planetas, porque o nível é só dos exercícios. Se mudar de nível nos Estudos, ' +
         'a viagem <b>volta ao começo</b>, lá no Sol, para fazer tudo no nível novo.'
       ]));
     corpo.appendChild(aviso(
